@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oAXuwpCpEMOKQHwqJIzOpYLVlBUZVGvyapvOGl1aB1c='; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>我的旅行</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e3a4d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="我的旅行">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;
+--sea:#2a7894;--deep:#0e3a4d;--land:#dcdbd2;--dim:#b9cbd0;--been:#f6c04a;--pass:#f5dfa0;--road:#ffffff;--edge:#8fa3a6;
+--bg:#ffffff;--ink:#17222a;--mute:#50626c;--line:#dfe5e7;--soft:#eef2f3;--link:#0e5a78;--bad:#b3261e;--tag:#0e3a4d;
+--gold:#f6c04a;--foot:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--sea:#164759;--land:#46565b;--dim:#2c4650;--been:#d9a23a;--pass:#85754a;--road:#93a3a8;--edge:#1b3a47;
+--bg:#0c2230;--ink:#eaf3f6;--mute:#a6bbc4;--line:#23414f;--soft:#173443;--link:#8fd0e8;--bad:#ffb4a8;--tag:#ffffff}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden;overflow-x:clip;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;padding:6px 14px;border-radius:22px;touch-action:manipulation;text-align:center}
+:is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--link)}
+img{display:block;max-width:100%}
+.go{background:var(--gold);color:#17222a;font-weight:700}
+.flat{background:var(--soft);font-weight:700}
+.text{color:var(--link);font-weight:700;padding-inline:10px}
+.big{width:100%;min-height:56px;border-radius:28px;font-size:18px}
+.mute{color:var(--mute)}
+.load{padding:40vh 16px 0;text-align:center;color:var(--mute)}
+.load button{margin-top:12px}
+
+.top{background:var(--deep);color:#fff;padding:20px 16px 14px}
+h1{font-size:clamp(34px,9vw,48px);font-weight:900;line-height:1.08;letter-spacing:.01em;text-wrap:balance}
+.sum{color:var(--gold);font-weight:700;font-size:17px;line-height:1.4;margin-top:4px}
+.atlas{background:var(--sea);color:#fff;position:relative}
+.chart{position:relative;overflow:hidden;background:var(--sea);user-select:none;-webkit-user-select:none}
+.chart canvas,.chart>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart>svg{pointer-events:none;font-family:inherit}
+.chart[data-live]{touch-action:none;cursor:grab}
+.atlas .chart{height:clamp(320px,92vw,470px);cursor:pointer}
+.seg{display:flex;gap:4px;background:#0e3a4d;border-radius:24px;padding:3px;margin-inline-start:auto;flex:none;box-shadow:inset 0 0 0 1.5px #ffffff3d}
+.seg button{color:#cfe2ea;min-height:44px;padding:4px 14px;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.under{background:var(--deep);color:#cfe2ea;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;font-size:15px;line-height:1.35}
+.under span{flex:1}.under button{color:var(--gold);font-weight:700;flex:none}
+.body{padding:20px 16px 40px;display:grid;gap:26px}
+.now{background:var(--gold);color:#17222a;border-radius:20px;padding:16px;display:grid;gap:10px}
+.now h2{font-size:24px;font-weight:900;line-height:1.2}
+.now .flat{background:#17222a;color:#fff}
+h2{font-size:25px;font-weight:900;line-height:1.2}
+.cards{display:grid;gap:20px;margin-top:12px}
+.card{display:block;width:100%;padding:0;border-radius:20px;overflow:hidden;text-align:start;background:var(--soft);color:var(--ink);min-height:0}
+.card .face{height:clamp(170px,48vw,260px);position:relative;background:var(--sea)}
+.card .face img{width:100%;height:100%;object-fit:cover}
+.card .face .chart{position:absolute;inset:0}
+.card .words{padding:12px 16px 14px;display:grid;gap:1px}
+.card b{font-size:24px;font-weight:900;line-height:1.25}
+.card span{color:var(--mute);font-size:15px}
+.card .left{color:var(--link);font-weight:700}
+footer{color:var(--mute);font-size:13px;line-height:1.6}
+
+.bar{display:flex;justify-content:space-between;background:var(--deep);color:#fff;padding:4px 4px}
+.bar button{color:#fff;font-weight:700}
+.back::before{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin:0 6px 1px 2px}
+.head{background:var(--deep);color:#fff;padding:6px 16px 16px;position:relative}
+.head.pic{padding:0}
+.head.pic>button{display:block;width:100%;padding:0;border-radius:0;min-height:0}
+.head.pic img{width:100%;height:clamp(240px,74vw,460px);object-fit:cover}
+.head.pic .words{position:absolute;inset:auto 0 0;padding:70px 16px 14px;background:linear-gradient(#0e3a4d00,#0e3a4dcc 45%,#0e3a4d);pointer-events:none}
+.head p{line-height:1.45}
+.head .when{color:#dcebf1}
+.trip .chart.all{height:clamp(250px,70vw,420px);cursor:pointer}
+.tap{position:absolute;right:10px;top:10px;z-index:2;background:#fff;color:var(--deep);font-weight:700;font-size:15px;min-height:40px;box-shadow:0 1px 6px #0005}
+.facts{padding:10px 16px 6px}
+.facts div{border-bottom:1px solid var(--line)}
+.facts button{width:100%;display:flex;gap:12px;padding:10px 0;border-radius:6px;text-align:start;min-height:52px;align-items:baseline}
+.facts dt,.facts span{flex:0 0 5em;color:var(--mute);font-size:15px}
+.facts b{flex:1;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+.asks{padding:12px 16px 0}.asks button{color:var(--link);font-weight:700}
+.tip{margin:16px 16px 0;border-radius:18px;background:var(--soft);padding:16px;display:grid;gap:10px}
+.tip b{font-size:18px;line-height:1.35}
+.tip .chips button{background:var(--bg);font-weight:700}.tip .chips .go{background:var(--gold);color:#17222a;padding-inline:20px}
+.day{padding:30px 16px 4px;scroll-margin-top:0}
+.day h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day h2 small{font-size:17px;font-weight:700;color:var(--mute)}
+.far{color:var(--mute);margin-top:2px;font-size:15px}.far span{display:inline-block;margin-right:.7em}
+.mini{height:clamp(190px,52vw,300px);margin:12px 0 0;border-radius:18px;cursor:pointer}
+.stops{margin-top:12px;position:relative}
+.stops li{position:relative;padding:0 0 4px 42px}
+.stops li::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:4px;background:var(--c)}
+.stops li:first-child::before{top:26px}.stops li:last-child::before{bottom:auto;height:26px}
+.stops li:only-child::before{display:none}
+.stops li.plan::before{background:repeating-linear-gradient(var(--c) 0 5px,transparent 5px 10px)}
+.at{position:relative;margin-left:-42px;padding-left:42px}
+.dot{position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;background:var(--c);color:var(--t,#fff);box-shadow:0 0 0 3px var(--bg)}
+.dot svg{width:17px;height:17px}
+.dot.home{background:#17222a;color:#fff;border-radius:9px;box-shadow:0 0 0 3px var(--bg),inset 0 0 0 1.5px #ffffff55}
+.plan .dot{background:var(--bg);color:var(--ink);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2.5px var(--c)}
+.row{display:flex;align-items:center;gap:8px}
+.name{flex:1;display:block;text-align:start;padding:7px 4px 7px 0;border-radius:8px;min-height:52px}
+.name b{display:block;font-weight:700;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+button.name b::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 0 2px 8px}
+.name small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.how{display:block;color:var(--mute);font-size:14px;padding:4px 10px 4px 0;min-height:32px;text-align:start;border-radius:8px}
+button.how{text-decoration:underline dotted;text-underline-offset:4px}
+button.say{display:block;width:100%;padding:0;text-align:start;border-radius:8px;margin-top:8px}
+.say{font-size:17px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere;margin:0 0 8px;max-width:36em}
+.pics{display:grid;gap:4px;margin:2px 0 12px}
+.pics div{display:flex;gap:4px}
+.pics button{padding:0;min-height:0;border-radius:6px;overflow:hidden;background:var(--soft);position:relative;display:block}
+.pics div:first-child button:first-child{border-top-left-radius:14px}.pics div:first-child button:last-child{border-top-right-radius:14px}
+.pics div:last-child button:first-child{border-bottom-left-radius:14px}.pics div:last-child button:last-child{border-bottom-right-radius:14px}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pics i{position:absolute;left:6px;bottom:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #17222a99}
+.more{margin:2px 0 0 32px}
+.spare{margin-top:14px}.spare p{margin-bottom:6px}
+.loose{padding:26px 16px 0}
+.loose p{margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:22px;background:var(--soft);color:var(--ink);font-weight:500;text-decoration:none}
+.chips [aria-pressed=true]{background:var(--gold);color:#17222a;font-weight:700}
+.chips button:disabled{cursor:default}
+.next{padding:36px 16px 10px}
+.next>p{margin-top:4px}
+.next .chart{height:clamp(260px,82vw,440px);border-radius:18px;margin:14px 0;cursor:pointer}
+.next li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;min-height:56px}
+.next li>span{flex:1}.next li b{display:block;line-height:1.35}.next li small{color:var(--mute);font-size:14px}
+.next li button{flex:none}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1}summary b{display:block;font-size:17px;line-height:1.35}summary small{color:var(--mute);font-size:14px}summary i{font-style:normal;color:var(--mute);font-size:14px;font-weight:700}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);margin-inline:4px 6px}
+details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.key{flex:none;width:32px;height:32px;border-radius:50%;display:grid!important;place-items:center;font-weight:900;font-size:15px!important;border:2px dashed currentColor;color:var(--tag)}
+details li:last-child{border:0}
+.trip footer{padding:26px 16px calc(150px + var(--foot))}
+.dock{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:10px 12px calc(10px + var(--foot));background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -8px 24px #0002;display:grid;gap:8px}
+.keys{display:flex;gap:10px}
+.dock button{flex:1;min-height:52px;border-radius:26px;font-weight:700;font-size:17px}
+.dock .go{flex:1.5}
+.dock .work{display:grid;gap:5px;align-content:center;min-height:52px;font-weight:700;line-height:1.3}
+.dock .work small{font-weight:400;color:var(--mute);font-size:14px}
+.dock .work u{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.dock .work u::before{content:"";display:block;height:100%;width:var(--p);background:var(--gold);transition:width .3s}
+
+.area .chart{height:clamp(300px,96vw,520px)}
+.area .body{padding-top:18px}
+
+#toast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(84px + var(--foot));margin-inline:auto;max-width:520px;background:#17222a;color:#fff;border-radius:16px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:8px;min-height:52px;box-shadow:0 6px 24px #0006}
+#toast span{flex:1;line-height:1.35;padding:6px 0}#toast button{color:var(--gold);font-weight:700;flex:none}
+.home #toast,.door #toast,dialog #toast{bottom:calc(16px + var(--foot))}#view #toast{bottom:calc(72px + var(--foot))}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;max-height:none}
+dialog::backdrop{background:#0a1c26aa}
+#sheet{position:fixed;inset:auto 0 0;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;overscroll-behavior:contain}
+.pane{padding:0 16px calc(22px + var(--foot));display:grid;gap:16px}
+.pane>header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:12px 0 6px;margin-bottom:-8px}
+.pane>header h2{flex:1;font-size:22px;overflow-wrap:anywhere}
+.close{flex:none;background:var(--soft);width:44px;padding:0;font-weight:700}
+.pane label{font-weight:700;display:grid;gap:6px}
+.pane label small,.pane p{font-weight:400;color:var(--mute);font-size:15px;line-height:1.5}
+.pane input:not([type=checkbox]),.pane textarea,.pane select{width:100%;min-height:50px;font-size:17px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:400}
+.pane textarea{min-height:96px;resize:vertical;line-height:1.55;field-sizing:content;max-height:46vh}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.line{display:grid;gap:8px}.line>span{font-weight:700;color:var(--mute);font-size:15px}
+.pick li button{width:100%;display:flex;align-items:center;gap:10px;text-align:start;border-radius:12px;padding:8px 12px;background:var(--soft);margin-bottom:6px}
+.pick li b{flex:1;font-weight:700;line-height:1.35}.pick li small{color:var(--mute);font-size:14px;flex:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.told li{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.told textarea{min-height:56px!important;grid-column:1/-1}.told .chips{grid-column:1/-1}
+.tag{justify-self:start;background:var(--gold);color:#17222a;font-weight:700;overflow-wrap:anywhere}.tag.none{background:var(--soft);color:var(--ink)}
+.tag::after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 8px}
+.warn{color:var(--bad)!important}
+#big{position:fixed;inset:0;width:100%;height:100vh;height:100dvh}
+#big[open]{display:flex;flex-direction:column}
+.views{display:flex;gap:6px;align-items:center;background:var(--deep);color:#fff;padding:6px 6px 6px 12px}
+.views div{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.views button{flex:none;color:#fff;font-weight:700}
+.views div button{border:1px solid #ffffff55;padding:4px 14px;font-weight:500}
+.views div button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}
+.stage{position:relative;flex:1;display:flex;min-height:0}.stage .chart{flex:1}
+.views span{flex:1;font-weight:700;line-height:1.3}.views .go{color:#17222a}
+#bigin,#viewin{flex:1;display:flex;flex-direction:column;min-height:0}
+.zoom{position:absolute;right:10px;bottom:calc(10px + var(--foot));display:grid;gap:6px;z-index:2}
+.zoom button{width:44px;padding:0;border-radius:12px;background:#fff;color:var(--deep);font-size:22px;font-weight:700;box-shadow:0 1px 5px #0006}
+.over{position:absolute;left:10px;right:64px;bottom:calc(10px + var(--foot));z-index:2;background:#fff;color:#17222a;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 12px #0007}
+.over span{flex:1;line-height:1.35}.over b{display:block}.over small{color:#50626c;font-size:14px}
+.over img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.aim{pointer-events:none;position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;z-index:2}
+#view{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#0a0f12;color:#fff}
+#view[open]{display:flex;flex-direction:column}
+.reel{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.reel figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;height:100%}
+.reel img{max-width:100%;max-height:100%;object-fit:contain;width:100%;height:100%}
+.cap{padding:10px 16px calc(12px + var(--foot));display:grid;gap:8px;background:#0a0f12}
+.cap p{color:#c4d2d8;font-size:15px}.cap .said{font-size:18px;color:#fff;white-space:pre-line;max-height:30vh;overflow:auto}
+.cap .chips button{background:#ffffff22;color:#fff}
+.shut{position:absolute;right:10px;top:10px;z-index:2;width:48px;height:48px;padding:0;border-radius:50%;background:#000a;color:#fff;font-weight:700;font-size:18px}
+.wide{display:none}
+
+.note{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45;color:var(--mute)}.note span{flex:1}.note button{flex:none}
+.note.bad{background:var(--soft);color:var(--ink);border-radius:16px;padding:10px 10px 10px 14px;font-size:15px}
+.steps{display:grid;gap:22px;margin-top:16px;counter-reset:n}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:12px}
+.steps i{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#17222a;font-style:normal;font-weight:900;font-size:19px;display:grid;place-items:center}
+.steps li>div{display:grid;gap:10px;padding-top:6px}.steps p{color:var(--ink)!important;font-size:17px!important}
+a.go{display:grid;place-items:center;text-decoration:none}
+.steps input{width:100%;min-height:50px;font-size:17px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.shape{display:grid;gap:6px;background:#fff;color:#1f2328;border:1px solid #d1d9e0;border-radius:10px;padding:12px 14px;font:14px/1.5 system-ui,sans-serif}
+.shape b{font-size:15px}.shape .o{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:8px}.shape .o::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid #818b98;box-sizing:border-box}
+.shape .on{background:#fff3c4;font-weight:700;box-shadow:0 0 0 2px var(--gold)}.shape .on::before{border:4.5px solid #0969da}
+.shape .pull{justify-self:start;margin-left:30px;border:1px solid #d1d9e0;border-radius:6px;background:#f6f8fa;padding:3px 10px}
+.shape .tick{justify-self:start;margin-left:30px;background:#fff3c4;border-radius:8px;box-shadow:0 0 0 2px var(--gold);padding:3px 10px;font-weight:700}.shape .tick::before{content:"✓ "}
+.shape .green{justify-self:start;background:#1f883d;color:#fff;border-radius:6px;padding:5px 14px;font-weight:700}
+.shape .code{display:flex;align-items:center;gap:10px;background:#dafbe1;border-radius:6px;padding:6px 10px;font-family:ui-monospace,Consolas,monospace}.shape u{display:grid;place-items:center;text-decoration:none;background:#fff3c4;box-shadow:0 0 0 2px var(--gold);border-radius:6px;padding:1px 8px;font-weight:700}
+.shape svg{width:20px;height:20px}
+.icon{display:inline-grid;vertical-align:-6px;width:28px;height:28px;border-radius:8px;background:var(--soft);place-items:center}.icon svg{width:20px;height:20px}
+.qr{justify-self:center;width:min(300px,78vw);background:#fff;border-radius:16px;padding:6px}.qr svg{display:block;width:100%}
+.door .body{max-width:620px;margin:0 auto}.door .top{padding-inline:max(16px,calc((100% - 588px)/2))}.body .tip{margin:0}.steps p b{white-space:nowrap}
+img[data-pic]:not([src]){background:var(--soft)}img[data-miss]{opacity:.5}
+@media(min-width:900px){
+.home .atlas{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.home .atlas .chart{flex:1;height:auto}
+.home #app{display:grid;grid-template:"map head" auto "map list" 1fr/minmax(0,1fr) minmax(400px,520px)}
+.home .top{grid-area:head;padding:26px 26px 18px}.home .atlas{grid-area:map}.home .body{grid-area:list;padding:24px 26px 40px}
+.trip #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,560px)}
+.wide{display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.narrow{display:none!important}
+.trip .dock{left:auto;width:clamp(420px,calc(50vw),560px)}
+.area #app{max-width:760px;margin:0 auto}
+#sheet{inset:0;margin:auto;width:min(560px,94vw);height:fit-content;max-height:88vh;border-radius:24px}
+#toast{left:auto;right:20px;width:420px}}
+@media(prefers-reduced-motion:no-preference){#sheet[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.3}}}
+</style>
+</head>
+<body class="door">
+<div id="app"><p class="load">打開你的旅行…</p></div>
+<div id="toast" hidden><span role="status"></span><button></button></div>
+<dialog id="sheet"><div id="sheetin"></div></dialog>
+<dialog id="big"><div id="bigin"></div></dialog>
+<dialog id="view"><div id="viewin"></div></dialog>
+<input type="file" id="pick" accept="image/*" multiple hidden aria-label="選照片">
+<script>
+{
+const REGIONS = [{"id":"penghu","file":"r-penghu.json","box":[119.294,23.167,119.747,23.808],"coast":["at~gAsdjMWU_@GyA]a@Dg@\\a@E_@A[\\i@Lc@BUVc@[Da@@g@R]X[Y[o@Mc@SMu@ZUj@g@\\c@ZW[a@i@EMa@Y_@e@VFc@@i@Q]i@]a@Ec@Fo@RBuAu@e@YZMg@g@[]]e@Ec@P]EEa@Ge@o@c@kALd@QEo@Oc@m@c@a@S_@MsBC_@Gc@Ae@?i@Ba@Fc@Ba@G]KWn@q@l@SVNYk@[g@?Wj@NXWd@a@Jm@?_@MYOq@H]E]Y_@Bw@Ic@?Nk@J_@Ja@ZM\\Cf@M~@s@RWDaALa@Vk@Hi@_@_@ZS]NB]H{@I]Rg@\\o@z@eBN]\\[RYZo@Kg@l@MRVNn@Xl@k@NI\\J^j@Vf@@RXb@Il@i@@e@iBUj@BD_@j@Gb@QVWVa@G]S[He@B]XOf@Ud@UXP^X`@Lm@@_@SAd@Lh@ZL\\AG\\Tf@?r@j@PN^XbAc@b@D^r@@G^`@[a@WZQj@YG_@YWS]QY@]ZO`@ITXf@T^PN`@MZOh@D\\VTF^B^F^\\Td@XXRZXZQc@eA@c@\\c@Q_AH_@C_@UY[M?g@^e@@i@Wc@y@?]UX[Ke@f@N\\Mh@a@XVdAR@d@Y\\~An@Ta@YOj@AN\\X}@f@Kh@@t@??^D`@b@RA\\JZYXg@TNb@a@VFj@?^Vj@M\\b@?f@Ph@Ab@XIn@Jd@A\\ZJo@BVVTXFn@A\\Cb@b@OXSHa@Eg@`@Kb@LL^`@?b@ENYAk@_@Y]YAa@Rb@d@B\\AZK`@O]Ko@NZ_@Ve@UWe@YGe@^a@\\[OYG]d@GNb@Gb@d@LZd@h@@E\\ZJn@?f@EtAN`@D\\O\\BBb@yArBQf@Rl@dA`@f@HPZQY]FPn@ZKAf@Eb@PXf@BA\\S\\UU[JXQ[Jm@YSXWSu@F{@y@Sd@s@d@NX_AZRXv@a@I^Wf@\\L`A?`Ce@P[Hp@Bb@_@Na@BVR\\B@\\m@LJZOYWY_@JK_@K`@q@FQt@e@Og@A]Im@Uq@La@Oa@Y_@@}@JE_@B]]\\Q\\a@INj@]Ee@Yc@Cs@l@L`@\\JE`@SZWVVT^SKZVTh@O^PLZUh@[h@^BMd@w@IL`@b@PD\\`@D`@SVSJ]XO\\Ff@^T]Z]r@@R\\Al@Dn@`@j@Rd@d@JNXNc@J_@XSAc@[KSYb@SH]B]n@Jn@ER]H]TXSVP`@b@Rh@[Rn@[Pv@Tl@YV]Dk@]QUa@N[Kc@\\Yf@Kp@]Mc@\\AK_@Gg@B_@Ha@\\MV]OY^b@Ah@ZXR\\\\CR\\H^Zb@Qr@[R_@H_@S[Oo@DM\\Lb@XPO\\y@?]ZO\\N`@SXSd@Yb@c@I_@Da@MO[y@?g@H[J]N[Z[x@Ol@h@p@RZAn@Qp@o@Pa@B_@Oa@Ys@B]C]C","uy|gAyykMk@Pg@Ha@Dg@VWXk@ZOl@D`@F`AH|@h@l@`@KF\\Vf@Rd@f@X^Pb@G\\@b@KP_@h@UT_@`@G\\RLd@PZR^VR`@H`@PZJ^Hl@f@N\\M`@a@Dg@Pk@M_@@s@Oe@U`@NKa@c@_@i@?h@Tg@?]Iu@Lg@Hc@IQ[G_@]Yk@Kg@C]LWb@]Qy@@eAVi@N[Lc@G_@AYSW_@TUb@?VSa@I`@@L]I]Qa@VSRoAHa@W_@_@AZl@_@]U_@Ge@f@m@Fc@Ti@e@y@g@G_@H]OYm@Ke@Yk@Jg@K[RYD]V]Lc@[SGg@?c@Za@Nc@c@]Va@Dc@\\[@{@]@k@y@M^k@CcAEk@AQ]]O_@Ee@IiA\\F_@[S?_@O[]ADe@`@GGa@Q]ZVRb@^L\\F`@F|@IR[h@N^Qj@_@@a@\\FXVp@_@@g@J_@ZW\\S`@^j@GR^N\\Ld@Df@J\\TZJn@ZLb@ANXJb@Lb@M^B`@UTIh@VR^PXXH\\Ub@WRg@V]H_@CWb@Ip@h@LXVD^ZVAb@ZNI^?l@c@VHb@h@Pl@J\\ITg@F_@p@@@\\?d@`@R","{x~gA_wlMWXB^Mj@M\\B\\^b@b@R\\TKZTVL`@@\\RXa@DWa@e@Ko@?g@N]R?^a@BEe@Y[]G?i@Xe@[YS][Qe@?_@OEa@ZKVU`@FTTZZ\\EPYb@S\\y@@i@s@I_@QTe@C]Aa@u@a@y@H]A_@EKZ[i@Ac@\\o@x@{@L_@?_@U[WUh@?^QHw@Oc@r@S\\QTUCc@TYf@I`@F\\NB`@h@D`@G`@MRWX[VY^Cn@Aj@P`@d@~@R~@Vj@Kc@DXTWR\\Qf@Cb@FjA?Ta@Ck@Vv@Eb@\\F`@Dp@B@^\\\\C^\\^^R[RAb@H\\c@A[Tc@HOd@UUa@@uAfA[O?_@]]Ok@Kg@i@W[Qg@IcBB[Ja@AA`@@^a@Fx@DF\\m@IWTP^I^[V[Rc@r@_@TF^k@b@m@T","sb}gAavgME]Cm@Kc@?_@\\SJa@ZJB`@d@DJZh@@ZKB]Ra@p@[H]t@CTZC^[PUVCd@[R]L?^Db@\\^XVP`@M\\[PL^K\\Hh@SWM\\TVJZKp@UZPZ^LTXTb@H^b@RH`@M^g@Na@Da@Gc@Aa@Mc@Hy@Ww@A]RI\\c@Qa@@c@HN_@^YVk@A_@H]B]YVFa@F_@c@W_@Dm@Og@ODa@R[O]Fa@F\\J\\b@J\\Bh@SGe@]a@^WD_A@k@\\OD]","yi{gAihdMS\\_@Vs@l@Af@?n@NZXNNXZPJZOY[S_@Ca@EC^PZ^Km@RI\\e@Ke@T[Je@Z?^]B@]U[T_@T[K]J]O[]ESWYQUWYW]J_@B]AYNE_@Ea@B]L_@U]Es@B]Ga@Yc@_@YM_@E]x@G^Ah@I`AJv@FdADl@Jh@J\\Bp@FZL^Fd@@`@Cf@^`@K]PXVL]\\@A`@O\\YNWVO\\","wf_hA_snM@u@S_@e@H_@GOY]EFo@Xw@T[f@U|@If@[Pa@VSZRE\\Zb@N\\^ZVl@VXXP^Ld@TZT\\h@A^YTc@@c@RUv@M^Bd@e@gAQYO[Se@g@]_CT^Yx@Mi@G`@K_@?]D_@D\\H]H","_f}gA}siM_@Cc@[i@Me@@c@GcAOa@@m@Ak@Y]Um@]g@[_@Og@I_AGLc@^M^QXQb@Vb@N\\G^Dr@BXRPZ\\J^?^B\\NA\\n@n@^MJ^d@@Ro@F]ZMb@JCp@L^?b@[\\_@D","{m}gAcfgMc@YNe@[SQ]]IYO]Us@Lw@Lg@Oe@Po@BTWb@OO_@B_@Po@h@Yh@G\\R\\Ab@HZVb@K^RXVWSSl@h@QQf@ZT`@Jd@Qd@?Tp@Y`@M\\s@D[P","_j`hA}~dMI]_@IP[H]?a@Wg@YSa@OS]A{@O[^c@v@B`@Cb@CZP\\@ZNH\\J^[ZWVHf@L]F^Vj@YTJ\\[MWRU^WXWX","wkygAc~gMF]e@Ne@AUW_@?_@I]C]KK[A]e@EU]F]\\S\\D^@J[`@MVSRW\\GVREb@F\\NZD`@\\@LZF\\C\\O\\KZ","e`_hAwblMQ[aADs@z@b@{@_@UUUU]Hk@@c@Ai@f@Ed@In@]P\\VRXTT\\^Df@@^ICd@u@f@q@\\OZO\\","gh_hAg_eMc@KIc@Ha@Q]O[ZKb@E`@Gb@J^ETV\\Dd@DC^[b@OXc@Na@H]Le@I","{k}gAg{lM[][YAg@Dc@^Kv@Df@L^Mj@NMf@c@BYVEd@[Li@@","ge}gAudeMWa@]Km@RGi@g@OQ]WYYSI]XSt@GZPZRL\\B\\Vb@XRb@Ag@D`@RH\\","mj}gAycjMc@MU]Dk@@c@^P\\H\\UVf@X\\F^o@Ja@A","oa`hAabmMv@Tm@GiAAWUg@KWWPY`@?f@G~@Jd@J\\\\KZ@][Pa@WMZ","ud}gAoleMM[C]Lo@j@O^A^ARZC\\[^k@Ju@B","oa~gAoanM[OI]T]Fa@WY@_@[K\\GFa@h@GVd@YX[JXNKZI`@PZJ^YN","gp_hA_ylM]S]U[MQ]I]`@M\\GZLFf@^\\_@A?`@d@G[L","cj~gAmglM`@?c@@S]Ha@H]T[ZZN^\\JWR]P]@","mxygAykfMg@WXc@Cm@XW\\T@b@Cd@]R","sa`hAaieM[LSa@Ia@XQf@DTTF\\[N","od_hAqcmMWc@O]U[WYKs@We@XZP^V^Rl@T^RX","anygAwrfMF\\RZYP]F]GZ_@XQ","eg}gA}sgMYQTW\\BC\\","u|}gAs}lMQYBb@RVy@}@_@a@h@d@ZK\\GB\\","{e`hAimmMa@ADa@H]@`@VT","qx}gAk_kMe@IJm@f@HIb@","cs}gAwwjM^O\\Aa@LA\\YU","ov_hAmbmMt@p@k@Wm@Ub@C","cb_hAyanM_@OHe@XZ","{u}gAaggM?c@^FQX","s}~gAi{nMRc@Jc@XQS`@Wp@","yq`hA_mlMe@GN[VV","ku_hAsilMa@UYQ^CZ`@","_~_hA_vmM?_@^QNZ_@L","}r~gAcujM@_@\\NKb@","i~~gAc|nMSYQYZXVR","}h`hAismMG`@W[^E","{y}gAe{lMe@KDa@ZP","mjahAktjM]A]LZM\\A","w}~gAceoM@i@XN[X","ar~gAszlMR]\\De@L","k_}gAszeMYOXS@^","s}~gAuqoMZJOXK_@","}c~gA{vmMA]Qc@^d@E^"]}];
+const $ = id => document.getElementById(id), app = $('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const still = matchMedia('(prefers-reduced-motion:reduce)'), wide = matchMedia('(min-width:900px)');
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), wait = ms => new Promise(r => setTimeout(r, ms));
+const tripId = from => `${from || today()}-${Math.random().toString(36).slice(2, 6)}`;
+const same = s => s.replace(/\s/g, '').replace(/臺/g, '台').toLowerCase(), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const HOUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.5H5V20h5v-5h4v5h5v-8.500h2.500z" fill="currentColor"/></svg>';
+const RIDE = {plane: 'M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z', boat: 'M2 20.500c2 1.300 4 1.300 6 0 2 1.300 6 1.300 8 0 2 1.300 4 1.300 6 0v2c-2 1-4 1-6 0-2 1-6 1-8 0-2 1-4 1-6 0zM4 18.500 2.200 12 5 11V5h4V2h6v3h4v6l2.800 1L20 18.500c-1.500 0-3-.700-4-1.700-2 2-6 2-8 0-1 1-2.500 1.700-4 1.700zM7 7v3.300L12 9l5 1.300V7z', train: 'M12 2C8 2 4 2.500 4 6v9.500A3.500 3.500 0 0 0 7.500 19L6 20.500v.500h2.200l2-2h3.600l2 2H18v-.500L16.500 19a3.500 3.500 0 0 0 3.500-3.500V6c0-3.500-4-4-8-4zM7.500 17a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zM11 10H6V6h5zm2 0V6h5v4zm3.500 7a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'};
+const rideOf = n => RIDE[/機場|航空/.test(n) ? 'plane' : /碼頭|港$/.test(n) ? 'boat' : 'train'], isRide = n => /(機場|航空站|車站|高鐵站|碼頭|轉運站)$/.test(n.trim());
+const HUES = ['#e0482f', '#e38f00', '#3a3fb0', '#1c7f4b', '#9b2fae', '#7a4a1f', '#c2255c'], inkOn = c => c === '#e38f00' ? '#17222a' : '#fff';
+const HOW = {car: '開車', moto: '騎機車', walk: '走路', bike: '騎腳踏車', bus: '搭公車', metro: '搭捷運', train: '搭火車', hsr: '搭高鐵', boat: '搭船', plane: '搭飛機'};
+
+const utc = s => new Date(s + (s.length === 7 ? '-15' : '') + 'T12:00Z'), iso = d => d.toISOString().slice(0, 10);
+const plus = (s, n) => iso(new Date(+utc(s) + n * 864e5)), gap = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const today = () => { const d = new Date(); return iso(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12))); };
+const md = s => `${utc(s).getUTCMonth() + 1}/${utc(s).getUTCDate()}`, mdw = s => `${md(s)}（${'日一二三四五六'[utc(s).getUTCDay()]}）`;
+const when = t => !t.from ? '' : t.from.length === 7 ? `${+t.from.slice(0, 4)} 年 ${+t.from.slice(5)} 月` : `${t.from.slice(0, 4)}/${mdw(t.from)}` + (t.to && t.to !== t.from ? `到 ${t.to.slice(0, 4) !== t.from.slice(0, 4) ? t.to.slice(0, 4) + '/' : ''}${mdw(t.to)}` : '');
+
+const S = {trips: new Map(), places: new Map(), been: new Map(), photos: new Map()}, GUIDE = new Map();
+let turn = 0, group = null, past = [], ready = false, trouble = '';
+function put(c, id, v, up) { const was = S[c].get(id) ?? null; group?.push([c, id, was]); v ? S[c].set(id, v) : S[c].delete(id); turn++; hold(c, id, v, was, up); }
+function act(text, f) {
+  group = []; f(); const g = group; group = null; if (g.length) { past.push(g); if (past.length > 30) past.shift(); }
+  render(); if (text) toast(text, g.length ? '復原' : '', () => undo(g));
+}
+function undo(g) {
+  past = past.filter(x => x !== g);
+  for (const [c, id, was] of g.slice().reverse()) { const now = S[c].get(id) ?? null, up = c === 'photos' && was && !now && unbin(was.trip, id); was ? S[c].set(id, was) : S[c].delete(id); hold(c, id, was, now, up); }
+  turn++; render(); toast('復原了');
+}
+let fade = 0;
+function toast(text, button, go) {
+  const t = $('toast'), b = t.lastElementChild; clearTimeout(fade); t.hidden = !text; if (!text) return;
+  (document.querySelector('dialog[open]') ?? document.body).append(t);
+  render(); t.firstElementChild.textContent = text; t.firstElementChild.onclick = () => toast(''); b.hidden = !button; b.textContent = button || ''; b.onclick = () => { toast(''); go?.(); };
+  fade = setTimeout(() => { t.hidden = true; }, button ? 9000 : 3500);
+}
+
+const tripOf = v => v.trip, byOrd = (a, b) => (a[1].ord ?? 0) - (b[1].ord ?? 0);
+const trips = () => [...S.trips].filter(([, t]) => !t.gone).sort((a, b) => (b[1].from || '').localeCompare(a[1].from || ''));
+const placesIn = id => [...S.places].filter(([, v]) => tripOf(v) === id);
+const stops = (id, d) => placesIn(id).filter(([, v]) => v.day === d && v.went !== 'before').sort(byOrd);
+const photosAt = f => [...S.photos].filter(([, v]) => f(v)).sort((a, b) => (a[1].t || '~').localeCompare(b[1].t || '~'));
+const ordAt = (id, d, i, me) => { const l = stops(id, d).filter(([k]) => k !== me), a = l[i - 1]?.[1].ord, b = l[i]?.[1].ord; return a == null ? b == null ? 1 : b - 1 : b == null ? a + 1 : (a + b) / 2; };
+const over = t => !!t.from && (t.from.length === 7 ? t.from < today().slice(0, 7) : (t.to || t.from) < today()), begun = t => !t.from || t.from <= today();
+const ahead = (t, day) => day?.date ? day.date > today() : !begun(t);
+const rode = (t, km) => km < 1 || t.by && t.by !== 'car' && t.by !== 'moto' ? '' : `${{car: '開了', moto: '騎了'}[t.by] ?? '路線'}約 ${Math.round(km)} 公里`;
+const count = v => v.went === true && !v.via && !v.home;
+function daysOf(id) {
+  const t = S.trips.get(id), dated = t.from?.length === 10; let n = dated ? gap(t.from, t.to || t.from) + 1 : 1;
+  for (const [, v] of placesIn(id)) n = Math.max(n, +v.day || 0); for (const [, v] of S.photos) if (v.trip === id) n = Math.max(n, +v.day || 0);
+  return Array.from({length: Math.min(90, n)}, (_, i) => { const date = dated ? plus(t.from, i) : null; return {d: String(i + 1), date, n: date ? mdw(date) : `第 ${i + 1} 天`, c: HUES[i % HUES.length]}; });
+}
+const nowTrip = () => trips().find(([, t]) => t.from?.length === 10 && t.from <= today() && (t.to || t.from) >= today());
+
+const REPO = 'lamp4615-design/my-trips', API = 'https://api.github.com', BRANCH = 'main';
+const disk = {
+  opened: null,
+  open: () => disk.opened ??= new Promise((ok, no) => {
+    const r = indexedDB.open('travel', 1); r.onupgradeneeded = () => { for (const s of ['kv', 'files', 'todo', 'pics']) r.result.createObjectStore(s); };
+    r.onsuccess = () => { const d = r.result; d.onclose = () => { disk.opened = null; }; d.onversionchange = () => { d.close(); disk.opened = null; }; ok(d); }; r.onerror = () => { disk.opened = null; no(r.error); };
+  }),
+  async run(stores, how, f, again = true) {
+    try { const d = await disk.open(); return await new Promise((ok, no) => { const t = d.transaction(stores, how), q = f(...stores.map(s => t.objectStore(s))); t.oncomplete = () => ok(Array.isArray(q) ? q.map(x => x.result) : q?.result); t.onabort = () => no(t.error); }); }
+    catch (e) { if (!again || e?.name === 'QuotaExceededError') throw e; disk.opened = null; return disk.run(stores, how, f, false); }
+  },
+  get: (s, k) => disk.run([s], 'readonly', o => o.get(k)), set: (s, k, v) => disk.run([s], 'readwrite', o => o.put(v, k)), del: (s, k) => disk.run([s], 'readwrite', o => o.delete(k)),
+  all: s => disk.run([s], 'readonly', o => [o.getAllKeys(), o.getAll()]).then(([k, v]) => new Map(k.map((x, i) => [x, v[i]]))),
+};
+let mykey = '', version = '', etag = '', line = Promise.resolve(), graph = true, batch = 2, timer = 0, busy = false, more = false, stale = false, tries = 0, edits = 0;
+const kept = new Map(), todo = new Map(), flying = new Set(), sent = new Map(), signal = {state: 'ok', text: '', until: 0};
+const pathOf = (trip, id, small) => `photos/${trip}/${small ? 's/' : ''}${id}.jpg`, both = (trip, id) => [pathOf(trip, id), pathOf(trip, id, true)], cut = k => { const i = k.indexOf('/'); return [k.slice(0, i), k.slice(i + 1)]; };
+const twin = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null), bare = v => { if (!v) return v; const {trip, ...o} = v; return o; };
+const other = 'BroadcastChannel' in self ? new BroadcastChannel('travel') : null;
+const later = f => line = line.then(f).catch(e => { console.error(e); Object.assign(signal, {state: 'full', text: e?.name === 'QuotaExceededError' ? '這支手機的空間滿了，新的東西存不進去，先清一點空間' : '這個瀏覽器存不了東西，換 Safari 或 Chrome 打開'}); render(); });
+
+function merge(was, now, v) {
+  if (!v || !was || !now || twin(was, now)) return v; const o = {...now};
+  for (const k of new Set([...Object.keys(was), ...Object.keys(v)])) if (!twin(was[k], v[k])) { if (v[k] === undefined) delete o[k]; else o[k] = v[k]; }
+  return o;
+}
+function hold(c, id, v, was, up) {
+  const k = c + '/' + id, old = todo.get(k), w = {n: uid(''), v: v ?? null, was: old ? old.was : was ?? null, trip: c === 'trips' ? id : (v ?? was)?.trip, ...(up || old?.up ? {up: true} : {})}; edits++;
+  if (!flying.has(k) && (w.v ? !w.up && twin(w.v, w.was) : !w.was)) { todo.delete(k); later(() => disk.del('todo', k)); } else { todo.set(k, w); later(() => disk.set('todo', k, w)); }
+  tell(); sync(2500);
+}
+function bin(trip, id) {
+  const k = 'photos/' + id, local = !!todo.get(k)?.up && !flying.has(k); edits++;
+  for (const p of both(trip, id)) { const w = {n: uid(''), after: Date.now() + 15000, trip, local}; todo.set('rm/' + p, w); later(() => disk.set('todo', 'rm/' + p, w)); } setTimeout(sync, 15300);
+}
+function unbin(trip, id) { let local = false; edits++; for (const p of both(trip, id)) { local ||= !!todo.get('rm/' + p)?.local; todo.delete('rm/' + p); later(() => disk.del('todo', 'rm/' + p)); } return local; }
+function project() {
+  const n = {trips: new Map(), places: new Map(), been: new Map(), photos: new Map()}; GUIDE.clear();
+  for (const [p, {data: d}] of kept) {
+    const id = p.slice(8, -5); if (id === 'been') { for (const k in d) n.been.set(k, d[k]); continue; } if (id.startsWith('guide-')) { GUIDE.set(id.slice(6), d); continue; }
+    if (d.trip) n.trips.set(id, d.trip); for (const c of ['places', 'photos']) for (const k in d[c] ?? {}) n[c].set(k, {...d[c][k], trip: id});
+  }
+  for (const [k, w] of todo) { const [c, id] = cut(k); if (c === 'rm') continue; const v = merge(w.was, n[c].get(id), w.v); v ? n[c].set(id, v) : n[c].delete(id); }
+  Object.assign(S, n); turn++;
+}
+async function reload() {
+  let f, w, k, n; do { n = edits; await line; [f, w, k] = await Promise.all([disk.all('files'), disk.all('todo'), disk.all('kv')]); } while (n !== edits);
+  kept.clear(); for (const x of f) kept.set(...x); todo.clear(); for (const x of w) todo.set(...x); version = k.get('version') ?? ''; mykey = k.get('key') ?? mykey; etag = ''; stale = false; ready ||= !!version; project(); return k;
+}
+let telling = 0; const tell = () => { clearTimeout(telling); telling = setTimeout(() => later(() => other?.postMessage(1)), 60); };
+if (other) other.onmessage = () => { stale = true; if (!busy) reload().then(() => { render(); sync(400); }, () => {}); };
+
+const oops = (code, more) => Object.assign(new Error(code), {code, ...more}), repo = '/repos/' + REPO, KIND = {json: 'application/vnd.github+json', raw: 'application/vnd.github.raw+json', sha: 'application/vnd.github.sha'};
+async function call(path, {method = 'GET', body, as = 'json', tag, long} = {}) {
+  const stop = new AbortController(), clock = setTimeout(() => stop.abort(), long ? 90000 : 25000), off = () => { throw oops('off'); };
+  try {
+    const r = await fetch(API + path, {method, cache: 'no-store', signal: stop.signal, headers: {Authorization: 'Bearer ' + mykey, Accept: KIND[as], ...(tag ? {'If-None-Match': tag} : {}), ...(body ? {'Content-Type': 'application/json'} : {})}, body: body && JSON.stringify(body)}).catch(off);
+    if (r.status === 304) return null; if (r.ok) return method === 'HEAD' ? true : as === 'sha' ? {text: (await r.text().catch(off)).trim(), tag: r.headers.get('etag')} : as === 'raw' ? await r.arrayBuffer().catch(off) : await r.json().catch(off);
+    const text = await r.text().catch(() => ''), left = +r.headers.get('retry-after') || (r.headers.get('x-ratelimit-remaining') === '0' ? Math.max(5, r.headers.get('x-ratelimit-reset') - Date.now() / 1000) : 0);
+    throw oops(r.status === 401 ? 'key' : r.status === 429 || r.status === 403 && (left || /rate limit|abuse/i.test(text)) ? 'slow' : r.status === 404 ? 'none' : r.status === 403 ? 'locked' : r.status > 499 ? 'sick' : 'odd', {status: r.status, text, left});
+  } finally { clearTimeout(clock); }
+}
+async function pull() {
+  const r = await call(`${repo}/commits/${BRANCH}`, {as: 'sha', tag: version && etag}); if (!r) return; if (r.text === version) { etag = r.tag; return; }
+  const t = await call(`${repo}/git/trees/${encodeURIComponent(r.text + ':records')}`).catch(e => { if (e.code === 'none') return {tree: []}; throw e; });
+  const l = await Promise.all(t.tree.filter(x => x.type === 'blob' && x.path.endsWith('.json')).map(async x => {
+    const p = 'records/' + x.path, old = kept.get(p); if (old?.sha === x.sha) return [p, old];
+    const s = new TextDecoder().decode(await call(`${repo}/git/blobs/${x.sha}`, {as: 'raw'})); try { return [p, {sha: x.sha, data: JSON.parse(s)}]; } catch { console.error('這個檔讀不懂', p); return old && [p, old]; }
+  }));
+  await line; kept.clear(); for (const x of l) if (x) kept.set(...x); version = r.text; etag = r.tag; project(); ready = true; retry(); render();
+  await disk.run(['files', 'kv'], 'readwrite', (f, kv) => { f.clear(); for (const [p, x] of kept) f.put(x, p); kv.put(version, 'version'); }); tell();
+}
+const rows = o => '{\n' + Object.entries(o).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n}';
+const paper = (p, d) => (p === 'records/been.json' ? rows(d) : `{\n"trip": ${JSON.stringify(d.trip ?? null)},\n"places": ${rows(d.places)},\n"photos": ${rows(d.photos)}\n}`) + '\n';
+async function shaOf(text) { const e = new TextEncoder(), b = e.encode(text), h = e.encode(`blob ${b.length}\0`), u = new Uint8Array(h.length + b.length); u.set(h); u.set(b, h.length); return [...new Uint8Array(await crypto.subtle.digest('SHA-1', u))].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const b64 = x => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => no(r.error); r.readAsDataURL(new Blob([x])); });
+function rest(k, w, now) {
+  if (now?.n === w.n) return null; if (k.startsWith('rm/')) return now ?? null; const v = now ? now.v : w.was;
+  return twin(v, w.v) ? null : {n: now?.n ?? uid(''), v, was: w.v, trip: w.trip};
+}
+async function push() {
+  const now = Date.now(), list = [], next = new Map(), add = [], del = []; let n = 0; await line;
+  for (const [k, w] of todo) if (!(w.after > now) && !(w.up && n++ >= batch)) list.push([k, w]); if (!list.length) return false; n = Math.min(n, batch);
+  for (const [k] of list) flying.add(k); const files = [], t0 = Date.now();
+  try {
+    for (const [k, w] of list) {
+      const [c, id] = cut(k); if (c === 'rm') { if (!w.local) del.push(id); continue; } const p = `records/${c === 'been' ? 'been' : w.trip}.json`;
+      if (!next.has(p)) next.set(p, c === 'been' ? {...kept.get(p)?.data} : {trip: null, places: {}, photos: {}, ...structuredClone(kept.get(p)?.data ?? {})}); const d = next.get(p);
+      if (c === 'trips') d.trip = merge(w.was, d.trip, w.v); else { const o = c === 'been' ? d : d[c], v = merge(bare(w.was), o[id], bare(w.v)); if (v) o[id] = v; else delete o[id]; }
+      if (w.up && w.v) for (const f of both(w.trip, id)) { const b = await disk.get('pics', f); if (b) add.push({path: f, contents: await b64(b)}); }
+    }
+    for (const [p, d] of next) { const text = paper(p, d), sha = await shaOf(text); if (sha === kept.get(p)?.sha) continue; files.push([p, {sha, data: JSON.parse(text)}]); add.push({path: p, contents: await b64(text)}); }
+    if (add.length || del.length) { const names = [...new Set(list.map(([, w]) => S.trips.get(w.trip)?.n).filter(Boolean))].join('、'); version = await commit(add, del, `${names || '旅行本'}：${n ? `放 ${n} 張照片` : '改紀錄'}`); etag = ''; }
+  } catch (e) { if (n && ['off', 'sick'].includes(e.code)) { if (batch === 1) graph = false; batch = 1; } throw e; } finally { flying.clear(); }
+  if (n) batch = Date.now() - t0 < 9000 ? Math.min(6, batch + 2) : Math.max(1, batch >> 1);
+  const gone = list.filter(([k]) => k.startsWith('rm/')).map(([k]) => k.slice(3)), old = list.filter(([, w]) => w.up && w.v).map(([k, w]) => pathOf(w.trip, cut(k)[1])), left = new Map();
+  await (line = line.then(() => disk.run(['files', 'kv', 'todo', 'pics'], 'readwrite', (f, kv, t, o) => {
+    for (const [p, x] of files) f.put(x, p); kv.put(version, 'version'); for (const p of gone) o.delete(p);
+    for (const [k, w] of list) { const q = t.get(k); q.onsuccess = () => { const x = rest(k, w, q.result); left.set(k, x); x ? t.put(x, k) : t.delete(k); }; }
+  })));
+  edits++; for (const x of files) kept.set(...x);
+  for (const [k, w] of list) { const now = todo.get(k), x = now && now.n !== w.n ? rest(k, w, now) : left.get(k); x ? todo.set(k, x) : todo.delete(k); if (now && now.n !== w.n) later(() => x ? disk.set('todo', k, x) : disk.del('todo', k)); }
+  for (const p of gone) if (urls.has(p)) { URL.revokeObjectURL(urls.get(p)); urls.delete(p); } sent.clear(); if (old.length) trim(old); tell(); render(); return true;
+}
+async function commit(add, del, text) {
+  if (graph) {
+    const r = await call('/graphql', {method: 'POST', long: true, body: {query: 'mutation($i:CreateCommitOnBranchInput!){createCommitOnBranch(input:$i){commit{oid}}}', variables: {i: {branch: {repositoryNameWithOwner: REPO, branchName: BRANCH}, message: {headline: text}, expectedHeadOid: version, fileChanges: {additions: add, deletions: del.map(path => ({path}))}}}}}).catch(e => { if (['key', 'locked', 'none', 'odd'].includes(e.code)) return {}; throw e; });
+    const id = r.data?.createCommitOnBranch?.commit?.oid, bad = r.errors?.[0]; if (id) return id; if (bad?.type === 'STALE_DATA') throw oops('stale'); if (/rate limit/i.test(bad?.message ?? '')) throw oops('slow', {left: 60});
+    if (bad?.type === 'NOT_FOUND' && del.length) return add.length ? commit(add, [], text) : version; graph = false;
+  }
+  const tree = []; for (const f of add) { if (!sent.has(f.path) || f.path.startsWith('records/')) sent.set(f.path, (await call(`${repo}/git/blobs`, {method: 'POST', long: true, body: {content: f.contents, encoding: 'base64'}})).sha); tree.push({path: f.path, mode: '100644', type: 'blob', sha: sent.get(f.path)}); }
+  for (const path of del) if (await call(`${repo}/contents/${path}?ref=${BRANCH}`, {method: 'HEAD'}).catch(e => { if (e.code !== 'none') throw e; })) tree.push({path, mode: '100644', type: 'blob', sha: null}); if (!tree.length) return version;
+  const t = await call(`${repo}/git/trees`, {method: 'POST', body: {base_tree: version, tree}}), c = await call(`${repo}/git/commits`, {method: 'POST', body: {message: text, tree: t.sha, parents: [version]}});
+  await call(`${repo}/git/refs/heads/${BRANCH}`, {method: 'PATCH', body: {sha: c.sha}}).catch(e => { throw e.status === 422 ? oops('stale') : e; }); return c.sha;
+}
+
+const unsent = () => { let photos = 0, rest = 0; for (const [k, w] of todo) w.up ? photos++ : k.startsWith('rm/') || rest++; return {photos, rest}; };
+function sync(ms = 0) { if (!mykey) return; clearTimeout(timer); timer = setTimeout(run, Math.max(ms, signal.until - Date.now(), 0)); }
+async function work() { if (stale) await reload(); for (let n = 0; ; n++) try { await pull(); while (await push()); return; } catch (e) { if (e.code !== 'stale' || n > 6) throw e; etag = ''; await wait(200 + 400 * n * Math.random()); } }
+async function run() {
+  if (busy) { more = true; return; } if (!mykey) return; if (signal.until > Date.now()) return sync(); busy = true; more = false; clearTimeout(timer);
+  try { await (navigator.locks ? navigator.locks.request('travel', {ifAvailable: true}, l => l && work()) : work()); Object.assign(signal, {state: 'ok', text: '', until: 0}); tries = 0; }
+  catch (e) { explain(e); }
+  finally { busy = false; render(); }
+  if (signal.state === 'key') return; const due = [...todo.values()].map(w => w.after ?? 0);
+  if (signal.state !== 'ok') sync([6, 15, 30, 60][Math.min(3, tries++)] * 1000); else if (more || stale) sync(300); else if (due.length) sync(Math.max(3000, Math.min(...due) - Date.now()));
+}
+function explain(e) {
+  const c = e?.code, say = (state, text, until = 0) => Object.assign(signal, {state, text, until}); if (!c) console.error(e);
+  if (c === 'key') say('key', '鑰匙不能用了，可能過期，或在 GitHub 上刪掉了'); else if (c === 'none') say('key', '這把鑰匙打不開 my-trips'); else if (c === 'locked') say('key', '這把鑰匙只能看，不能存');
+  else if (c === 'slow') say('slow', 'GitHub 說存得太快，等一下會自己接著存', Date.now() + Math.min(3600, e.left || 60) * 1000); else say('off', c === 'off' ? '現在連不上網路' : 'GitHub 現在沒有回應，等一下會自己再試');
+}
+addEventListener('online', () => { tries = 0; retry(); render(); sync(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (todo.size) run(); } else { tries = 0; retry(); render(); sync(); } });
+setInterval(() => { if (!document.hidden && !busy) sync(); }, 90000);
+
+const urls = new Map(), asks = []; let bigs = null, asking = 0;
+async function trim(l, b) {
+  bigs ??= await disk.get('kv', 'bigs') ?? []; bigs = [...bigs.filter(x => !l.includes(x)), ...l]; const out = bigs.length > 200 ? bigs.splice(0, bigs.length - 200) : [], hot = new Set([...todo].filter(([, w]) => w.up).map(([k, w]) => pathOf(w.trip, cut(k)[1])));
+  await disk.run(['pics', 'kv'], 'readwrite', (o, kv) => { if (b) o.put(b, l[0]); for (const x of out) if (!hot.has(x)) o.delete(x); kv.put(bigs, 'bigs'); }).catch(() => {});
+}
+const coming = new Map(), picture = p => { if (urls.has(p)) return urls.get(p); if (!coming.has(p)) coming.set(p, fetchPic(p).finally(() => coming.delete(p))); return coming.get(p); };
+async function fetchPic(p) {
+  let b = await disk.get('pics', p).catch(() => null);
+  if (!b) { b = await call(`${repo}/contents/${p}?ref=${BRANCH}`, {as: 'raw', long: true}); p.includes('/s/') ? disk.set('pics', p, b).catch(() => {}) : trim([p], b); }
+  if (!urls.has(p)) { urls.set(p, URL.createObjectURL(new Blob([b], {type: 'image/jpeg'}))); for (const x of [...urls.keys()].filter(x => !x.includes('/s/')).slice(0, -40)) { URL.revokeObjectURL(urls.get(x)); urls.delete(x); } } return urls.get(p);
+}
+async function showPic(im, first) {
+  asks[first ? 'unshift' : 'push']([im, im.dataset.pic]); if (asking > 5) return; asking++;
+  while (asks.length) { const [im, p] = asks.shift(); if (!im.isConnected || im.dataset.pic !== p) { if (im._pic === p) im._pic = null; continue; } try { const u = await picture(p); if (im.dataset.pic === p) { im.onerror = () => broken(im, p); im.src = u; delete im.dataset.miss; } } catch { if (im.dataset.pic === p) im.dataset.miss = ''; } }
+  asking--;
+}
+function broken(im, p) {
+  if (im.dataset.pic !== p || !im.src) return; im.dataset.miss = ''; const id = p.split('/').at(-1).slice(0, -4); if (todo.get('photos/' + id)?.up) return;
+  if (urls.has(p)) { URL.revokeObjectURL(urls.get(p)); urls.delete(p); } disk.del('pics', p).catch(() => {});
+}
+const retry = () => { for (const im of document.querySelectorAll('img[data-miss]')) { im._pic = null; delete im.dataset.miss; } };
+const seer = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { seer.unobserve(e.target); showPic(e.target); } }, {rootMargin: '900px 0px'});
+function pictures() { for (const im of document.querySelectorAll('img[data-pic]')) { const p = im.dataset.pic; if (im._pic === p) continue; im._pic = p; if (urls.has(p)) im.src = urls.get(p); else { im.removeAttribute('src'); im.closest('#view') ? showPic(im, true) : seer.observe(im); } } }
+const pic = (p, more = '') => `<img data-pic="${esc(p)}" ${more}>`, coverOf = (id, t) => pathOf(id, t.cover.id);
+
+const files = new Map(), KY = 110.57;
+function file(f) { if (!files.has(f)) files.set(f, fetch(f).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(e => { files.delete(f); throw e; })); return files.get(f); }
+function unpack(s) {
+  const out = []; let i = 0, x = 0, y = 0;
+  const get = () => { let r = 0, b, k = 0; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << k; k += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
+  while (i < s.length) { x += get(); y += get(); out.push([x, y]); }
+  return out;
+}
+const zones = new Map(), right = x => x < -26 ? x + 360 : x;
+function zone(code) {
+  if (zones.has(code)) return zones.get(code);
+  const b = code === 'TWN' ? [120.9, 23.7, 120.9, 23.7] : code === 'W' ? [140, 33, 140, 33] : WORLD.by.get(code).more[0], lon = (b[0] + b[2]) / 2, lat = (b[1] + b[3]) / 2, kx = 111.32 * Math.cos(lat * Math.PI / 180), tw = code === 'TWN';
+  const z = {code, xy: p => [((tw ? p[0] : right(p[0])) - lon) * kx, (lat - p[1]) * KY], ll: p => { const l = lon + p[0] / kx; return [+(l > 180 ? l - 360 : l).toFixed(5), +(lat - p[1] / KY).toFixed(5)]; }};
+  zones.set(code, z); return z;
+}
+const boxOf = pts => { const b = [1e9, 1e9, -1e9, -1e9]; for (const p of pts) { if (p[0] < b[0]) b[0] = p[0]; if (p[1] < b[1]) b[1] = p[1]; if (p[0] > b[2]) b[2] = p[0]; if (p[1] > b[3]) b[3] = p[1]; } return b; };
+const inBox = (p, b) => p[0] >= b[0] && p[1] >= b[1] && p[0] <= b[2] && p[1] <= b[3];
+const corners = b => [[b[0], b[1]], [b[2], b[3]]], hug = l => boxOf(l.flatMap(corners));
+const trace = (path, pts) => pts.forEach((p, i) => i ? path.lineTo(p[0], p[1]) : path.moveTo(p[0], p[1]));
+const inRing = (p, r) => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) on = !on; } return on; };
+const hitUnit = (list, p) => list.find(u => p[0] >= u.box[0] && p[0] <= u.box[2] && p[1] >= u.box[1] && p[1] <= u.box[3] && u.rings.filter(r => inRing(p, r)).length % 2);
+function shapes(raw, z, rows) {
+  const arc = raw.arcs.map(s => unpack(s).map(p => z.xy([p[0] / raw.q, p[1] / raw.q]))), owner = arc.map(() => []);
+  const list = rows.map(([code, n, par, lon, lat, refs, ...more]) => {
+    const u = {code: String(code), n, par, p: z.xy([lon, lat]), more, path: new Path2D()};
+    u.rings = refs.map(r => { const o = []; for (const i of r) { const a = arc[i < 0 ? -i - 1 : i]; owner[i < 0 ? -i - 1 : i].push(u); const q = i < 0 ? a.slice().reverse() : a; for (let j = o.length ? 1 : 0; j < q.length; j++) o.push(q[j]); } trace(u.path, o); u.path.closePath(); return o; });
+    u.box = hug(u.rings.map(boxOf)); return u;
+  });
+  return {list, arc, owner, by: new Map(list.map(u => [u.code, u]))};
+}
+let TW = null, WORLD = null; const PACK = new Map(), LAND = new Map();
+const bigBox = z => { const p = new Path2D(); p.rect(-900, -900, 1800, 1800); return p; };
+const loadTW = () => file('tw.json').then(raw => {
+  if (TW) return TW; const z = zone('TWN'), s = shapes(raw, z, raw.towns), town = new Path2D(), county = new Path2D(), isle = l => l.map(r => unpack(r).map(p => z.xy([p[0] / raw.q, p[1] / raw.q])));
+  s.arc.forEach((a, i) => { const o = s.owner[i]; if (o.length > 1) trace(o[0].par === o[1].par ? town : county, a); });
+  const counties = raw.counties.map(([code, n, lon, lat, land]) => ({code, n, p: z.xy([lon, lat]), towns: s.list.filter(t => t.par === code), box: boxOf(corners(land ?? REGIONS.find(g => inBox([lon, lat], g.box)).box).map(z.xy))}));
+  TW = {z, towns: s.list, by: s.by, counties, county: new Map(counties.map(c => [c.code, c])), lines: {town, county}, coast: isle(raw.coast), tiles: raw.tiles, spots: new Map()};
+  TW.seas = regions => { const p = bigBox(); for (const r of TW.coast) { trace(p, r); p.closePath(); } for (const g of REGIONS) for (const r of regions?.id === g.id ? regions.coast : isle(g.coast)) { trace(p, r); p.closePath(); } return p; };
+  TW.sea = TW.seas();
+  turn++; return TW;
+});
+const loadWorld = () => file('world.json').then(raw => {
+  if (WORLD) return WORLD; WORLD = {by: new Map(raw.units.map(u => [u[0], {more: u.slice(6)}])), raw};
+  Object.assign(WORLD, shapes(raw, zone('W'), raw.units)); WORLD.line = new Path2D(); for (const a of WORLD.arc) trace(WORLD.line, a); WORLD.all = new Path2D(); for (const u of WORLD.list) WORLD.all.addPath(u.path); turn++; return WORLD;
+});
+const band = (path, l, w) => { for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], d = far(a, b) || 1, x = (b[0] - a[0]) / d * w, y = (b[1] - a[1]) / d * w; path.moveTo(a[0] - x - y, a[1] - y + x); path.lineTo(a[0] - x + y, a[1] - y - x); path.lineTo(b[0] + x + y, b[1] + y - x); path.lineTo(b[0] + x - y, b[1] + y + x); path.closePath(); } };
+const mass = l => { const p = new Path2D(); for (const q of l) p.addPath(q.path); return p; };
+const loadNation = code => loadWorld().then(async w => {
+  if (PACK.has(code)) return PACK.get(code); const [m, no = -1] = w.by.get(code).more, z = zone(code), s = no < 0 ? null : await file(`w-${no}.json`).then(raw => shapes(raw, z, raw.units)), fine = new Set(s?.list.map(q => q.par));
+  const near = shapes(w.raw, z, w.raw.units.filter(({6: b}) => b[0] < m[2] + 25 && b[2] > m[0] - 25 && b[1] < m[3] + 18 && b[3] > m[1] - 18)), out = {z, code, line: new Path2D(), edge: new Path2D(), seam: {clip: new Path2D(), land: mass(near.list)}};
+  out.list = s ? s.list.filter(q => q.par === code) : near.list.filter(q => q.code === code).map(q => ({...q, par: code})); out.land = [mass(near.list.filter(q => !fine.has(q.code))), mass(s?.list ?? [])];
+  s?.owner.forEach((o, i) => { if (o.length < 2 || o[0].par !== o[1].par) trace(out.edge, s.arc[i]); else if (o[0].par === code) trace(out.line, s.arc[i]); });
+  near.owner.forEach((o, i) => { const n = o.filter(q => fine.has(q.code)).length; if (o.length && !n) trace(out.edge, near.arc[i]); else if (n && n < o.length) band(out.seam.clip, near.arc[i], 12); });
+  out.box = hug([corners(m).map(z.xy)].map(boxOf)); out.slack = s || far(...corners(out.box)) > 60 ? 0 : .9;
+   PACK.set(code, out); turn++; return out;
+});
+
+const inTW = at => at && at[0] > 118 && at[0] < 122.4 && at[1] > 21.7 && at[1] < 26.6, placed = new Map();
+const rim = (l, p, k = 1) => { let m = 1e9; for (const r of l) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[j], x = (r[i][0] - a[0]) * k, y = r[i][1] - a[1], u = (p[0] - a[0]) * k, v = p[1] - a[1], t = Math.max(0, Math.min(1, (u * x + v * y) / (x * x + y * y || 1))); m = Math.min(m, Math.hypot(u - t * x, v - t * y)); } return m; };
+function nations(at) {
+  const z = zone('W'), p = z.xy(at), k = Math.cos(at[1] * Math.PI / 180) / Math.cos(33 * Math.PI / 180), l = WORLD.list.filter(c => { const b = c.box; return p[0] > b[0] - 90 / k && p[0] < b[2] + 90 / k && p[1] > b[1] - 90 && p[1] < b[3] + 90; }).map(c => [hitUnit([c], p) ? 0 : rim(c.rings, p, k), c.code]).filter(x => x[0] < 90).sort((a, b) => a[0] - b[0]);
+  return l.filter((x, i) => !i || x[0] < 14).map(x => x[1]);
+}
+function locate(at) {
+  if (!at) return null; const k = at.join(); if (placed.has(k)) return placed.get(k); let out = null;
+  if (inTW(at)) {
+    if (!TW) return null; const p = TW.z.xy(at), t = hitUnit(TW.towns, p) ?? TW.towns.map(t => [far(t.p, p), t]).sort((a, b) => a[0] - b[0]).find(x => x[0] < 9)?.[1];
+    if (t) out = {zone: 'TWN', town: t.code, unit: t, county: t.par};
+  }
+  if (!out) {
+    if (!WORLD) { loadWorld().then(render, () => {}); return null; } const l = nations(at), miss = l.filter(c => !PACK.has(c)); if (!l.length) out = {zone: null};
+    else if (miss.length) { Promise.all(miss.map(loadNation)).then(render, () => {}); return {zone: l[0]}; }
+    else { const size = b => (b[2] - b[0]) * (b[3] - b[1]), best = l.map(c => { const n = PACK.get(c), q = n.z.xy(at), u = hitUnit(n.list, q) ?? (n.slack && Math.min(rim(n.list[0].rings, q), far(n.list[0].p, q)) < n.slack ? n.list[0] : null); return u ? [0, size(n.box), c, u] : [...n.list.map(u => [rim(u.rings, q), 0, c, u]).sort((a, b) => a[0] - b[0])[0]]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0]; out = {zone: best[2], town: best[3].code, unit: best[3]}; }
+  }
+  placed.set(k, out); return out;
+}
+let seenAt = -1, seenIs = null;
+function visited() {
+  if (seenAt === turn) return seenIs; const v = {towns: new Set(), counties: new Set(), zones: new Set(), list: [], hits: new Map()};
+  const mark = k => { if (TW?.county.has(k)) v.counties.add(k), v.zones.add('TWN'); else if (TW?.by.has(k)) v.towns.add(k), v.counties.add(TW.by.get(k).par), v.zones.add('TWN'); else if (/^[A-Z]{3}$/.test(k)) v.zones.add(k); else if (/^[A-Z]{3}-/.test(k)) v.towns.add(k), v.zones.add(k.slice(0, 3)); };
+  const see = at => { const l = locate(at); if (!l?.zone) return; v.zones.add(l.zone); if (l.town) v.towns.add(l.town); if (l.county) v.counties.add(l.county); };
+  for (const [, p] of S.places) if ((p.went === true || p.went === 'before') && p.at && !S.trips.get(tripOf(p))?.gone) { see(p.at); v.list.push(p); }
+  for (const [, t] of trips()) if (t.area && begun(t)) mark(t.area);
+  v.own = new Set([...v.towns, ...v.counties, ...v.zones]);
+  for (const [k] of S.been) mark(k);
+  seenAt = turn; return seenIs = v;
+}
+function beenTo(s) {
+  const v = S.places.get(s.id); if (v && (v.went === true || v.went === 'before') && !S.trips.get(tripOf(v))?.gone) return v;
+  const {list, hits} = visited(), k = s.id + s.n; if (!s.at || !s.n) return null; if (!hits.has(k)) { const n = same(s.n); hits.set(k, list.find(v => Math.abs(v.at[0] - s.at[0]) < .006 && Math.abs(v.at[1] - s.at[1]) < .006 && kmTo(v.at, s.at) < .6 && (q => q === n || Math.min(q.length, n.length) > 2 && (q.includes(n) || n.includes(q)))(same(v.n ?? ''))) ?? null); } return hits.get(k);
+}
+const SIDE = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'], side = (a, b) => SIDE[Math.round(Math.atan2(b[0] - a[0], a[1] - b[1]) / Math.PI * 4 + 8) % 8];
+const short = n => n.length > 2 ? n.replace(/[縣市府]$/, '') : n;
+function where(at, land) {
+  if (!at) return '還沒標位置'; const l = locate(at); if (!l?.unit) return ''; const z = zone(l.zone), p = z.xy(at), m = land?.guide?.center;
+  if (m) { const c = z.xy(m.at), km = far(c, p); return km < m.km ? m.n + '市區裡' : `${m.n}${side(c, p)}邊 ${Math.round(km)} 公里`; }
+  if (l.county) { const c = TW.county.get(l.county), b = c.box, mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; return `${l.unit.n}，在${short(c.n)}${far(mid, p) < Math.max(b[2] - b[0], b[3] - b[1]) * .13 ? '中間' : side(mid, p) + '邊'}`; }
+  return l.unit.n;
+}
+
+async function terrain(box) {
+  const own = REGIONS.find(g => box[0] >= g.box[0] && box[1] >= g.box[1] && box[2] <= g.box[2] && box[3] <= g.box[3]);
+  const mid = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], list = own ? [own.file] : TW.tiles.map((b, i) => [i, b]).filter(([, b]) => b[0] < box[2] + .04 && b[2] > box[0] - .04 && b[1] < box[3] + .04 && b[3] > box[1] - .04).sort((a, b) => far(mid, [(a[1][0] + a[1][2]) / 2, (a[1][1] + a[1][3]) / 2]) - far(mid, [(b[1][0] + b[1][2]) / 2, (b[1][1] + b[1][3]) / 2])).slice(0, 7).map(([i]) => `tw-${i}.json`);
+  const key = list.join(); if (LAND.has(key)) return LAND.get(key);
+  const parts = await Promise.all(list.map(file)), had = new Set(), out = {key, names: parts.flatMap(p => p.names), get guide() { return own ? GUIDE.get(own.id) ?? null : null; }, ...net(parts.flatMap(p => p.roads).filter(r => !had.has(r[2]) && had.add(r[2])))};
+  out.sea = own ? TW.seas({id: own.id, coast: parts[0].coast.map(s => unpack(s).map(p => TW.z.xy([p[0] / 1e5, p[1] / 1e5])))}) : TW.sea;
+  LAND.set(key, out); return out;
+}
+const COST = [.6, .75, 1, 1.12, 1.35, 1.7, 2.3, 3.3], KMH = [88, 62, 44, 41, 36, 30, 21, 12];
+function net(rows) {
+  const ids = new Map(), P = [], next = [], segs = [], path = COST.map(() => new Path2D()), fine = rows.some(r => r[0] > 4);
+  const node = q => { const k = q[0] * 1e7 + q[1]; let i = ids.get(k); if (i === undefined) { ids.set(k, i = P.length); P.push(zone('TWN').xy([q[0] / 1e5, q[1] / 1e5])); next.push([]); } return i; };
+  for (const [c, one, s] of rows) { let u = -1; for (const q of unpack(s)) { const v = node(q); u < 0 ? path[c].moveTo(...P[v]) : path[c].lineTo(...P[v]); if (u >= 0 && u !== v) { const w = far(P[u], P[v]) * COST[c]; next[u].push([v, w, c]); if (!one || !fine) next[v].push([u, w, c]); segs.push([u, v, c]); } u = v; } }
+  return {P, next, segs, path, memo: new Map(), reach: fine ? .6 : 5};
+}
+function leg(N, a, b, how) {
+  const road = !how || ['car', 'moto', 'bus', 'bike', 'walk'].includes(how); if (far(a, b) < .03) return {pts: [], km: 0};
+  if (!N?.segs.length || !road) return {pts: [a, b], km: far(a, b), air: true};
+  const key = a + '|' + b + (how === 'car' || how === 'bus' || !how ? '' : 's'); if (N.memo.has(key)) return N.memo.get(key);
+  const bar = key.endsWith('s') ? c => c > 0 : () => true;
+  const snap = p => { let m = {d: 1e9}; for (const [u, v, c] of N.segs) { if (!bar(c)) continue; const A = N.P[u], B = N.P[v], dx = B[0] - A[0], dy = B[1] - A[1], t = Math.max(0, Math.min(1, ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) / (dx * dx + dy * dy))), q = [A[0] + dx * t, A[1] + dy * t], d = far(p, q); if (d + (c < 2 ? .4 : 0) < m.d) m = {d: d + (c < 2 ? .4 : 0), u, v, c, q}; } return m; };
+  const s = snap(a), e = snap(b); let out = {pts: [a, b], km: far(a, b), air: true};
+  if (s.d < N.reach && e.d < N.reach) {
+    const g = new Float64Array(N.P.length).fill(1e9), from = new Int32Array(N.P.length).fill(-1), by = new Uint8Array(N.P.length), heap = [], h = p => far(p, e.q) * .6;
+    const push = (f, n) => { let i = heap.push([f, n]) - 1; while (i) { const j = i - 1 >> 1; if (heap[j][0] <= heap[i][0]) break; [heap[i], heap[j]] = [heap[j], heap[i]]; i = j; } };
+    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { let j = 2 * i + 1; if (j >= heap.length) break; if (j + 1 < heap.length && heap[j + 1][0] < heap[j][0]) j++; if (heap[i][0] <= heap[j][0]) break; [heap[i], heap[j]] = [heap[j], heap[i]]; i = j; } } return top; };
+    for (const n of [s.u, s.v]) { g[n] = far(s.q, N.P[n]) * COST[s.c]; by[n] = s.c; push(g[n] + h(N.P[n]), n); }
+    let goal = 1e9, end = -1; if (s.u === e.u && s.v === e.v) { goal = far(s.q, e.q) * COST[s.c]; end = -2; }
+    while (heap.length) {
+      const [f, n] = pop(); if (f >= goal) break; if (f - h(N.P[n]) > g[n] + 1e-9) continue;
+      if (n === e.u || n === e.v) { const c = g[n] + far(N.P[n], e.q) * COST[e.c]; if (c < goal) { goal = c; end = n; } }
+      for (const [m, w, c] of N.next[n]) if (bar(c) && g[n] + w < g[m]) { g[m] = g[n] + w; from[m] = n; by[m] = c; push(g[m] + h(N.P[m]), m); }
+    }
+    if (end !== -1) {
+      const pts = [e.q]; let km = 0, min = 0, last = e.q, c = e.c; const step = (p, c) => { const d = far(p, last); km += d; min += d / KMH[c] * 60; last = p; pts.push(p); };
+      for (let n = end; n >= 0; n = from[n]) { step(N.P[n], c); c = by[n]; } step(s.q, s.c);
+      const off = (far(a, s.q) + far(b, e.q)) * 1.3; pts.reverse(); if (far(a, s.q) > .25) pts.unshift(a); if (far(b, e.q) > .25) pts.push(b);
+      out = {pts, km: km + off, min: min + off / 24 * 60 + 1};
+    }
+  }
+  N.memo.set(key, out); return out;
+}
+const howLong = (l, how) => { const k = l.km < 1 ? Math.max(100, Math.round(l.km * 10) * 100) + ' 公尺' : (l.km < 10 ? +l.km.toFixed(1) : Math.round(l.km)) + ' 公里', m = how === 'walk' ? l.km / 4.5 * 60 : how === 'bike' ? l.km / 14 * 60 : l.min; if (l.air) return how ? HOW[how] : ''; return `${how ? HOW[how] + ' ' : ''}${k}` + (m && how && how !== 'bus' ? `，約 ${m >= 60 ? Math.floor(m / 60) + ' 小時' + (Math.round(m % 60) ? ' ' + Math.round(m % 60) + ' 分' : '') : Math.max(1, Math.round(m)) + ' 分'}` : ''); };
+
+const INK = {}, probe = document.body.appendChild(document.createElement('i')); probe.hidden = true;
+function colours() { for (const c of ['sea', 'land', 'dim', 'been', 'pass', 'road', 'edge']) { probe.style.color = `var(--${c})`; INK[c] = getComputedStyle(probe).color; } for (const c of charts) c.draw(); }
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', colours);
+const pen = document.createElement('canvas').getContext('2d'), wide1 = new Map(), charts = new Set();
+const width = (s, size) => { const k = size + s; if (!wide1.has(k)) { pen.font = `700 ${size}px system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`; wide1.set(k, pen.measureText(s).width); } return wide1.get(k); };
+document.fonts?.ready.then(() => { wide1.clear(); for (const c of charts) c.draw(); });
+const sizes = new ResizeObserver(l => { for (const e of l) e.target._c?.size(); }), eyes = new IntersectionObserver(l => { for (const e of l) if (e.target._c) { e.target._c.seen = e.isIntersecting; if (e.isIntersecting) e.target._c.draw(); } }, {rootMargin: '300px'});
+const clash = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+
+function chart(host, live) {
+  const base = document.createElement('canvas'), top = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), g = base.getContext('2d'), cam = {x: 0, y: 0, k: 1};
+  host.prepend(base, top); top.setAttribute('aria-hidden', 'true');
+  let W = 0, H = 0, D = 1, sc = null, hits = [], tick = 0, run = 0, boxes = [];
+  const o = host._c = {host, cam, seen: live, get scene() { return sc; }, size, draw, fly, show, home: () => fly(frame()), at: () => sc?.z.ll([cam.x, cam.y]), zoom: f => fly(zoomBy(f)), near: (p, k) => fly({x: p[0], y: p[1], k: Math.max(cam.k, k)})};
+  charts.add(o); sizes.observe(host); if (!live) eyes.observe(host);
+  function size() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || (w === W && h === H)) return; const first = !W; W = w; H = h; if (sc) first || !live ? fly(frame(), true) : draw(); }
+  function show(next) { if (!host.isConnected) { charts.delete(o); return; } if (!next) { sc = null; return; } const fit = !sc || sc.key !== next.key || !live && sc.box.join() !== next.box.join(), news = !sc || sc.sig !== next.sig, z = sc?.z !== next.z; sc = next; if (W && fit) fly(frame(), !live || z); else if (news) draw(); }
+  function frame() {
+    const b = sc.box, [l, t, r, d] = sc.pad ?? [42, 38, 42, 38], m = sc.min ?? 1.2;
+    const k = Math.min((W - l - r) / Math.max(b[2] - b[0], m), (H - t - d) / Math.max(b[3] - b[1], m), sc.max ?? 170);
+    return {x: (b[0] + b[2]) / 2 + (r - l) / 2 / k, y: (b[1] + b[3]) / 2 + (d - t) / 2 / k, k};
+  }
+  function fly(to, now) {
+    const from = {...cam}, t0 = performance.now(), me = ++run, k = Math.log(to.k / from.k);
+    if (now || !live || still.matches || document.hidden) { Object.assign(cam, {x: to.x, y: to.y, k: to.k}); return draw(); }
+    const step = t => {
+      if (me !== run) return; const a = Math.min(1, (t - t0) / 460), e = a < .5 ? 2 * a * a : 1 - (2 - 2 * a) ** 2 / 2, s = Math.abs(k) < .01 ? e : (1 - Math.exp(-k * e)) / (1 - Math.exp(-k));
+      cam.k = from.k * Math.exp(k * e); cam.x = from.x + (to.x - from.x) * s; cam.y = from.y + (to.y - from.y) * s; draw(); if (a < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function draw() { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (W && sc && o.seen) paint(); }); }
+  const px = p => [(p[0] - cam.x) * cam.k + W / 2, (p[1] - cam.y) * cam.k + H / 2];
+  const screen = () => g.setTransform(D, 0, 0, D, 0, 0), world = c => g.setTransform(D * c.k, 0, 0, D * c.k, D * (c.ox - c.x * c.k), D * (c.oy - c.y * c.k));
+  function ground(c) {
+    const k = c.k, tw = sc.z.code === 'TWN', wash = (p, col) => { g.fillStyle = col; g.fill(p, 'evenodd'); }, rule = (p, w, a) => { g.globalAlpha = a; g.lineWidth = w / k; g.stroke(p); g.globalAlpha = 1; };
+    const been = () => {
+      g.strokeStyle = INK.pass; g.lineWidth = Math.max(1.8, 9 / k); for (const d of sc.pass ?? sc.days ?? []) for (const l of d.legs) if (!l.air) { g.beginPath(); l.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
+      g.fillStyle = INK.been; for (const p of sc.spots ?? []) { g.beginPath(); g.arc(p[0], p[1], Math.max(1.3, 11 / k), 0, 7); g.fill(); }
+    };
+    world(c); g.lineCap = g.lineJoin = 'round';
+    if (tw) {
+      if (!TW) return; g.fillStyle = sc.focus ? INK.dim : INK.land; g.fillRect(-900, -900, 1800, 1800);
+      for (const [path, col] of sc.fill ?? []) wash(path, INK[col]); been(); wash(sc.sea ?? TW.sea, INK.sea);
+      g.save(); if (sc.lines !== false) { g.strokeStyle = INK.edge; g.globalCompositeOperation = 'source-over'; const land = sc.clip ??= landPath(sc.sea ?? TW.sea); g.clip(land, 'evenodd'); if (sc.lines === 'town' || k > 5) rule(TW.lines.town, k > 5 ? 1 : .7, .7); rule(TW.lines.county, sc.lines === 'town' ? 1.6 : 1.1, .95); } g.restore();
+      if (sc.roads) { g.strokeStyle = INK.road; world(c); [[2.6, 0, .95], [2.2, 0, .95], [1.9, 1.2, .9], [1.4, 4, .85], [1.2, 6, .8], [.9, 20, .75], [.8, 46, .65], [.6, 105, .5]].forEach(([w, min, a], i) => { if (k >= min) rule(sc.roads[i], w * (k > 100 ? 2 : k < 3 ? .6 : 1), a); }); }
+    } else {
+      screen(); g.fillStyle = INK.sea; g.fillRect(0, 0, W, H); world(c); const soil = INK[sc.focus ? 'dim' : 'land']; if (sc.seam) { g.save(); g.clip(sc.seam.clip); wash(sc.seam.land, soil); g.restore(); } for (const p of [sc.land].flat()) wash(p, soil); for (const [path, col] of sc.fill ?? []) wash(path, INK[col]);
+      if (sc.days) { g.save(); const all = new Path2D(); for (const p of [sc.land].flat()) all.addPath(p); g.clip(all); been(); g.restore(); }
+      g.strokeStyle = INK.edge; for (const [p, w] of sc.rules ?? []) rule(p, w, .9);
+    }
+  }
+  function paint() {
+    const dpr = Math.min(3, devicePixelRatio || 1); if (base.width !== Math.round(W * dpr) || base.height !== Math.round(H * dpr) || D !== dpr) { D = dpr; base.width = Math.round(W * D); base.height = Math.round(H * D); }
+    const main = {x: cam.x, y: cam.y, k: cam.k, ox: W / 2, oy: H / 2}; ground(main);
+    if (sc.insets) { world(main); g.fillStyle = INK.sea; for (const {box: b} of sc.insets) g.fillRect(b[0] - 3, b[1] - 3, b[2] - b[0] + 6, b[3] - b[1] + 6); }
+    screen(); boxes = [];
+    const k = cam.k, parts = {low: [], arrow: [], pin: [], tag: []}, track = [], heads = [], busy = [], days = sc.days ?? [], one = days.length === 1;
+    for (const n of sc.insets ?? []) {
+      const [x, y, w, h] = n.at(W, H, px), b = n.box, kk = Math.min((w - 10) / (b[2] - b[0]), (h - 10) / (b[3] - b[1])), c = {x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, k: kk, ox: x + w / 2, oy: y + h / 2};
+      g.save(); g.beginPath(); g.roundRect(x, y, w, h, 10); g.clip(); ground(c); g.restore(); screen(); g.strokeStyle = '#ffffff77'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 10); g.stroke();
+      boxes.push({n, x, y, w, h}); busy.push([x - 2, y - 2, x + w + 2, y + h + 18]); parts.low.push(`<text x="${x + w / 2}" y="${y + h + 11}" font-size="${n.on ? 16 : 13}" font-weight="${n.on ? 900 : 700}" text-anchor="middle" dominant-baseline="central" fill="#fff">${n.n}</text>`);
+    }
+    const shift = (pts, by) => { const q = []; for (const p of pts) { const s = px(p); if (!q.length || far(s, q.at(-1)) > 1.6) q.push(s); } return !by || q.length < 2 ? q : q.map((p, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = far(a, b) || 1; return [p[0] - (b[1] - a[1]) / l * by, p[1] + (b[0] - a[0]) / l * by]; }); };
+    days.forEach((d, i) => {
+      const w = one ? 3.4 : 2 + Math.min(3, days.length - 1 - i) * 1.7, cut = d.legs.filter(l => l.pts.length).map(l => [l, shift(l.pts, one && !l.air ? 2.8 : 0)]);
+      for (const [c, lw] of one || !i ? [['#fff', w + 2.4], [d.c, w]] : [[d.c, w]]) for (const [l, q] of cut) { if (q.length < 2) continue; g.setLineDash(l.air ? [5, 7] : []); g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); q.forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); }
+      g.setLineDash([]); const ends = d.way.map(w => px(w.p));
+      for (const [l, q] of cut) { let sum = 0, mark = 34; for (let j = 1; j < q.length; j++) { const s = far(q[j], q[j - 1]); while (sum + s >= mark && track.length < 4000) { const f = (mark - sum) / s, x = q[j - 1][0] + (q[j][0] - q[j - 1][0]) * f, y = q[j - 1][1] + (q[j][1] - q[j - 1][1]) * f; mark += 12; track.push([x, y]);
+        if (one && Math.round((mark - 46) / 12) % 7 === 0 && x > 0 && x < W && y > 0 && y < H && !ends.some(p => far(p, [x, y]) < 26)) { const a = q[Math.max(0, j - 2)], b = q[Math.min(q.length - 1, j + 1)]; heads.push([x, y]); parts.arrow.push(`<path d="M-5.500-5.500 6.500 0-5.500 5.500-2.500 0Z" fill="${d.c}" stroke="#fff" stroke-width="1.500" paint-order="stroke" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI).toFixed(0)}) scale(.86)"/>`); } } sum += s; } }
+    });
+    const list = (sc.pins ?? []).filter(q => !(q.zoom > k)).map(q => ({...q, xy: px(q.p), pr: q.id === sc.sel ? 99 : q.pr})).sort((a, b) => b.pr - a.pr), full = [], dark = '#0e3a4d'; hits = [];
+    const clear = (x, y) => !list.some(q => q.kind !== 'sight' && q.kind !== 'no' && far(q.xy, [x, y]) < 28), slide = f => f([0, 34, -34, 68, -68, 102, -102].find(d => clear(...f(d))) ?? 0);
+    const winds = sc.rose === false ? [] : [['北', ...slide(d => [W / 2 + d, 15])], ['南', ...slide(d => [W / 2 + d, H - 15])], ['西', ...slide(d => [15, H / 2 + d])], ['東', ...slide(d => [W - 15, H / 2 + d])]];
+    if (winds.length) busy.push(...winds.map(([, x, y]) => [x - 15, y - 15, x + 15, y + 15]), [0, H - 38, 104, H]);
+    if (live) busy.push([W - 60, H - 104, W, H]); if (sc.busy) busy.push(...sc.busy(W, H));
+    for (const q of list) {
+      const [x, y] = q.xy; if (x < -14 || y < -14 || x > W + 14 || y > H + 14) continue;
+      const small = q.kind === 'sight' || q.kind === 'no', r = small ? 6.5 : 12.5, hit = full.some(p => far(p.xy, q.xy) < r + p.r - 2); if (hit && small && full.some(p => far(p.xy, q.xy) < 9)) continue;
+      q.r = hit ? 4.5 : r; q.big = !hit; full.push(q); hits.push(q); if (hit) track.push([x, y], [x, y], [x, y]); else busy.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
+      const at = `cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"`;
+      parts.pin.push(hit ? `<circle ${at} r="4.500" fill="${small ? '#fff' : q.c}" stroke="${small ? dark : '#fff'}" stroke-width="1.500"/>`
+        : q.old && q.kind !== 'corner' ? `<circle ${at} r="7.500" fill="#f6c04a" stroke="${dark}" stroke-width="1.800"/><path d="M${x - 3.4} ${y}l2.500 2.700 4.500-5.200" fill="none" stroke="${dark}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+        : small ? `<circle ${at} r="${q.id === sc.sel ? 8 : 5}" fill="${q.kind === 'no' ? '#dcdbd2' : '#fff'}" stroke="${q.kind === 'no' ? '#50626c' : dark}" stroke-width="2"/>`
+        : q.kind === 'home' ? `<rect x="${x - 10}" y="${y - 10}" width="20" height="20" rx="6" fill="#17222a" stroke="#fff" stroke-width="2"/><path transform="translate(${x - 7} ${y - 7.4}) scale(.58)" d="M12 3 2.500 11.500H5V20h5v-5h4v5h5v-8.500h2.500z" fill="#fff"/>`
+        : q.kind === 'corner' ? `<circle ${at} r="12" fill="${q.old ? '#f6c04a' : '#fff'}" stroke="${dark}" stroke-width="2" stroke-dasharray="${q.old ? '' : '4 2.500'}"/><text x="${x}" y="${y + .5}" font-size="13.500" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${dark}">${q.t}</text>`
+        : q.ride ? `<circle ${at} r="11.500" fill="${q.c}" stroke="#fff" stroke-width="2.200"/><path transform="translate(${x - 7} ${y - 7}) scale(.583)" d="${q.ride}" fill="${inkOn(q.c)}"/>`
+        : q.kind === 'plan' ? `<circle ${at} r="11" fill="#fff" stroke="${q.c}" stroke-width="3" stroke-dasharray="4 2.500"/>`
+        : `${q.id === sc.sel ? `<circle ${at} r="17" fill="none" stroke="#fff" stroke-width="3"/>` : ''}<circle ${at} r="12" fill="${q.c}" stroke="#fff" stroke-width="2.200"/><text x="${x}" y="${y + .5}" font-size="13.500" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${inkOn(q.c)}">${q.t ?? ''}</text>`);
+    }
+    for (const q of full) {
+      if (!q.big || !q.n || q.tagAt > k && q.id !== sc.sel) continue; const small = q.kind === 'sight' || q.kind === 'no', size = small ? 13 : 13.5, w = width(q.n, size) + 15, h = size + 9.5, [x, y] = q.xy, r = q.r + 3; let best;
+      for (const [i, [dx, dy]] of [[r, -h / 2], [-r - w, -h / 2], [-w / 2, -r - h], [-w / 2, r], [r - 5, -h - 5], [r - 5, 5], [-r + 5 - w, -h - 5], [-r + 5 - w, 5]].entries()) {
+        const b = [x + dx, y + dy, x + dx + w, y + dy + h]; if (b[0] < 3 || b[1] < 3 || b[2] > W - 3 || b[3] > H - 3 || busy.some(p => clash(b, p))) continue;
+        const cost = i * .4 + track.filter(t => t[0] > b[0] && t[0] < b[2] && t[1] > b[1] && t[1] < b[3]).length * 3; if (!best || cost < best.cost) best = {cost, b};
+      }
+      if (!best) continue; const [bx, by] = best.b; busy.push(best.b); q.tag = best.b;
+      parts.tag.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="#fff" stroke="${q.c ?? dark}" stroke-width="${q.id === sc.sel ? 3 : 1.8}" ${!q.c && !q.old ? 'stroke-dasharray="3 2"' : ''}/><text x="${(bx + 7.5).toFixed(1)}" y="${(by + h / 2 + .5).toFixed(1)}" font-size="${size}" font-weight="700" dominant-baseline="central" fill="#17222a">${esc(q.n)}</text>`);
+    }
+    for (const {n, p, size = 14, from = 0, to = 1e9, soft, move} of sc.names ?? []) {
+      if (k < from || k > to) continue; const [x0, y0] = px(p), w = width(n, size) + 4; if (x0 < -40 || y0 < -40 || x0 > W + 40 || y0 > H + 40) continue; let best;
+      for (const [dx, dy] of move ? [[0, 0], [0, -20], [0, 20], [-28, 0], [28, 0], [-28, 18], [28, 18], [-28, -18], [28, -18], [-48, 0], [48, 0]] : [[0, 0], [0, -9], [0, 9]]) {
+        const x = x0 + dx, y = y0 + dy, b = [x - w / 2, y - size * .62, x + w / 2, y + size * .62]; if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || busy.some(q => clash(b, q))) continue;
+        const cost = Math.hypot(dx, dy) / 20 + track.filter(t => t[0] > b[0] - 5 && t[0] < b[2] + 5 && t[1] > b[1] - 5 && t[1] < b[3] + 5).length * 2; if (!best || cost < best.cost) best = {cost, x, y, b};
+      }
+      if (!best) continue; busy.push(best.b);
+      parts.low.push(`<text x="${best.x.toFixed(1)}" y="${best.y.toFixed(1)}" font-size="${size}" font-weight="${soft ? 700 : 900}" text-anchor="middle" dominant-baseline="central" fill="#fff" stroke="#0e3a4d" stroke-width="${size > 15 ? 3.5 : 3}" stroke-linejoin="round" paint-order="stroke" ${soft ? 'opacity=".82"' : ''}>${esc(n)}</text>`);
+    }
+    if (k > 8 && k < 260) for (const [n, p] of sc.signs ?? []) {
+      const [x, y] = px(p), w = width(n, 13) + 10, b = [x - w / 2, y - 10, x + w / 2, y + 10]; if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || busy.some(q => clash(b, q)) || heads.some(t => t[0] > b[0] - 7 && t[0] < b[2] + 7 && t[1] > b[1] - 7 && t[1] < b[3] + 7)) continue;
+      busy.push(b); parts.low.push(`<rect x="${b[0].toFixed(1)}" y="${b[1].toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#fff" stroke="#4a5a63" stroke-width="1.200"/><text x="${x.toFixed(1)}" y="${(y + .5).toFixed(1)}" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#17222a">${esc(n)}</text>`);
+    }
+    let rose = '';
+    if (sc.rose !== false) {
+      const km = [.1, .2, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(s => s * k > 38) ?? 2000, L = km * k;
+      rose = winds.map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="12.500" fill="#0e3a4d" stroke="#ffffffaa"/><text x="${x}" y="${y + .5}" font-size="14.500" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#ffd27a">${n}</text>`).join('')
+        + `<rect x="8" y="${H - 34}" width="${L + 14}" height="27" rx="7" fill="#0e3a4dcc"/><path d="M15 ${H - 13}h${L}" stroke="#fff" stroke-width="2.500"/><text x="15" y="${H - 21}" font-size="13" font-weight="700" fill="#fff">${km < 1 ? km * 1000 + ' 公尺' : km + ' 公里'}</text>`;
+    }
+    top.setAttribute('viewBox', `0 0 ${W} ${H}`); top.innerHTML = parts.arrow.join('') + parts.low.join('') + parts.pin.reverse().join('') + parts.tag.reverse().join('') + rose;
+  }
+  const spot = e => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function tap(p) {
+    if (!sc) return; const hit = hits.map(q => [q.tag && p[0] > q.tag[0] && p[0] < q.tag[2] && p[1] > q.tag[1] && p[1] < q.tag[3] ? 0 : far(q.xy, p) - q.r, q]).sort((a, b) => a[0] - b[0])[0]; if (hit && hit[0] < 16 && sc.onPin) return sc.onPin(hit[1]) ?? true;
+    const small = boxes.find(b => p[0] > b.x && p[0] < b.x + b.w && p[1] > b.y && p[1] < b.y + b.h + 18); if (small) return sc.onLand?.(null, small.n.n) ?? true;
+    if (sc.onLand) { sc.onLand([(p[0] - W / 2) / cam.k + cam.x, (p[1] - H / 2) / cam.k + cam.y], null, cam.k); return true; }
+  }
+  const zoomBy = (f, x = W / 2, y = H / 2) => { const k = Math.max(sc?.far ?? .02, Math.min(900, cam.k * f)); return {x: cam.x + (x - W / 2) * (1 / cam.k - 1 / k), y: cam.y + (y - H / 2) * (1 / cam.k - 1 / k), k}; };
+  if (!live) host.addEventListener('click', e => { if (!e.target.closest('button')) tap(spot(e)); });
+  else {
+    const touch = new Map(); let moved = false, start = null, pinch = null, last = 0;
+    host.addEventListener('pointerdown', e => { if (e.target.closest('button,.over')) return; touch.set(e.pointerId, spot(e)); run++; if (touch.size === 1) { moved = false; start = spot(e); } pinch = null; });
+    host.addEventListener('pointermove', e => {
+      if (!touch.has(e.pointerId)) return; const was = touch.get(e.pointerId), now = spot(e); touch.set(e.pointerId, now);
+      if (touch.size === 1) { if (!moved && far(now, start) > 6) { moved = true; try { host.setPointerCapture(e.pointerId); } catch {} } if (moved) { cam.x -= (now[0] - was[0]) / cam.k; cam.y -= (now[1] - was[1]) / cam.k; draw(); } }
+      else if (touch.size === 2) { moved = true; const [a, b] = [...touch.values()], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = far(a, b); if (pinch) { cam.x -= (mid[0] - pinch.mid[0]) / cam.k; cam.y -= (mid[1] - pinch.mid[1]) / cam.k; Object.assign(cam, zoomBy(d / pinch.d, ...mid)); draw(); } pinch = {mid, d}; }
+    });
+    const lift = e => { if (!touch.delete(e.pointerId)) return; pinch = null; if (touch.size || moved || e.type === 'pointercancel') return; const p = spot(e), t = Date.now(); if (tap(p)) return; if (t - last < 320) { last = 0; fly(zoomBy(2.2, ...p)); } else last = t; };
+    host.addEventListener('pointerup', lift); host.addEventListener('pointercancel', lift);
+    host.addEventListener('wheel', e => { e.preventDefault(); run++; Object.assign(cam, zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0022)), ...spot(e))); draw(); }, {passive: false});
+    host.addEventListener('gesturestart', e => e.preventDefault());
+  }
+  return o;
+}
+const landOf = new WeakMap();
+function landPath(sea) { if (!landOf.has(sea)) { const p = new Path2D(); p.rect(-900, -900, 1800, 1800); p.addPath(sea); landOf.set(sea, p); } return landOf.get(sea); }
+
+const tales = new Map(), lands = new Map();
+function spotsOf(id) { const t = S.trips.get(id), l = placesIn(id).filter(([, v]) => v.at && v.went !== 'before').map(([, v]) => v.at); if (t.home?.at) l.push(t.home.at); if (!l.length && t.at) l.push(t.at); return l; }
+function tale(id) {
+  const was = tales.get(id); if (was?.turn === turn) return was;
+  const t = S.trips.get(id), spots = spotsOf(id), days = daysOf(id), first = spots[0], T = {id, t, days, turn, km: 0, nums: new Map(), land: null, z: null};
+  if (first) {
+    const tw = spots.filter(inTW).length * 2 >= spots.length; if (tw) { if (TW) T.z = TW.z; T.zone = 'TWN'; } else { const l = locate(spots.find(p => !inTW(p))); T.zone = l?.zone ?? null; if (T.zone && PACK.has(T.zone)) { T.nation = PACK.get(T.zone); T.z = T.nation.z; } }
+    T.spots = spots.filter(p => inTW(p) === tw);
+  }
+  if (T.z && T.zone === 'TWN') {
+    const b = boxOf(T.spots), key = b.map(v => v.toFixed(2)).join(), L = lands.get(id);
+    if (L?.key !== key) { const now = {key, land: L?.land ?? null}; lands.set(id, now); terrain(b).then(l => { if (lands.get(id) === now) { now.land = l; turn++; render(); } }, () => { if (lands.get(id) === now) lands.delete(id); }); }
+    T.land = lands.get(id).land;
+  }
+  let bed = null, n = 0; const last = days.length - 1, done = over(t);
+  days.forEach((day, i) => {
+    day.all = stops(id, day.d); day.list = day.all.filter(([, v]) => v.went === true || v.went !== false && !done);
+    const night = day.list.filter(([, v]) => v.bed).at(-1), home = t.home?.at && T.z ? {home: true, p: T.z.xy(t.home.at), n: t.home.n} : null, way = [], on = day.list.some(([, v]) => v.went === true);
+    const link = i && !bed && on ? days[i - 1].way.at(-1) : null;
+    if (T.z && on) { if (i && bed) way.push(bed); else if (link) way.push({p: link.p, n: link.n ?? link.v?.n, link: true}); for (const [pid, v] of day.list) if (v.went === true && (v.at || v.home && home)) way.push({id: pid, v, p: v.home && home ? home.p : T.z.xy(v.at)}); }
+    const back = night?.[1].at && T.z ? {home: true, p: T.z.xy(night[1].at), n: night[1].n} : home;
+    day.from = i && bed && on ? bed : null; day.to = back && i < last && on && !night ? back : null; if (day.to) way.push(back); bed = back;
+    day.way = way; day.legs = T.zone === 'TWN' && !T.land ? [] : way.slice(1).map((w, j) => ({...leg(T.land, way[j].p, w.p, w.v?.how ?? t.by), to: w.id ?? 'home', how: w.v?.how ?? t.by}));
+    day.km = day.legs.reduce((k, l) => k + (l.air || !['car', 'moto', undefined].includes(l.how) ? 0 : l.km), 0); T.km += day.km;
+    for (const [pid, v] of day.list) if (count(v)) T.nums.set(pid, ++n);
+  });
+  T.count = placesIn(id).filter(([, v]) => count(v)).length;
+  T.left = placesIn(id).filter(([k, v]) => (v.went === false || v.went == null && done) && !beenTo({...v, id: k}));
+  if (T.zone === 'TWN' && TW) { const tally = {}; for (const p of T.spots) { const c = locate(p)?.county; if (c) tally[c] = (tally[c] || 0) + 1; } T.area = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0]; } else T.area = T.zone;
+  tales.set(id, T); return T;
+}
+const view = {at: 'all', sel: null, atlas: 'tw', aim: null};
+function townNames(T, box) {
+  if (T.land?.guide) return T.land.guide.names.map(([n, lo, la]) => ({n, p: T.z.xy([lo, la]), size: 17, from: 7, to: 75, move: true})).concat(T.land.names.filter(x => x[1] === '村' || x[1] === '島').map(([n, , lo, la]) => ({n, p: T.z.xy([lo, la]), size: 13, from: 30})));
+  if (T.zone === 'TWN') return [...TW.counties.map(c => ({n: c.n, p: c.p, size: 15, to: 3.2, move: true})), ...TW.towns.filter(t => t.p[0] > box[0] - 40 && t.p[0] < box[2] + 40 && t.p[1] > box[1] - 40 && t.p[1] < box[3] + 40).map(t => ({n: t.n, p: t.p, size: 15, from: 3.2, to: 90, move: true})), ...(T.land?.names ?? []).filter(x => x[1] === '村').map(([n, , lo, la]) => ({n, p: T.z.xy([lo, la]), size: 13, from: 34, soft: true}))];
+  return [...T.nation.list.map(u => ({n: u.n, p: u.p, size: 14, from: 1.2, to: 60, move: true})), ...(CITIES ?? []).filter(c => c[1] === T.zone).map(c => ({n: c[0], p: T.z.xy([c[2], c[3]]), size: 13, from: [.5, .8, 1.2, 2, 3, 4, 6, 8, 10, 12, 14][c[4]] ?? 14, soft: true, move: true}))];
+}
+let CITIES = null;
+function base(T) {
+  if (T.zone === 'TWN') return {z: T.z, sea: T.land?.sea, roads: T.land?.path, signs: T.land?.guide?.signs.map(([n, lo, la]) => [n, T.z.xy([lo, la])]), far: .5};
+  if (!CITIES) file('cities.json').then(c => { CITIES = c; turn++; render(); }, () => {});
+  return {z: T.z, land: T.nation.land, seam: T.nation.seam, rules: [[T.nation.edge, 1.4], [T.nation.line, .8]], far: .02};
+}
+function pinsOf(T, days) {
+  const out = [];
+  for (const day of days) {
+    if (days.length === 1 && day.way[0]?.link) out.push({id: 'link', p: day.way[0].p, pr: 12, kind: 'sight', n: day.way[0].n});
+    for (const w of [day.from, day.to]) if (w) out.push({id: 'home', p: w.p, pr: 50, kind: 'home', c: '#17222a', n: w.n});
+    for (const [id, v] of day.list) if (v.at && !v.home) out.push(v.went === true ? {id, p: T.z.xy(v.at), pr: v.via ? 30 : 40, t: T.nums.get(id), ride: v.via && rideOf(v.n), c: day.c, n: v.n} : {id, p: T.z.xy(v.at), pr: 35, kind: 'plan', c: day.c, n: v.n});
+  }
+  return out.filter((q, i) => q.id !== 'home' || out.findIndex(o => o.id === 'home' && far(o.p, q.p) < .05) === i);
+}
+function sightsOf(T, all) {
+  return (T.land?.guide?.sights ?? []).map(s => [s, beenTo(s)]).filter(([, v]) => !(v?.went === true && tripOf(v) === T.id)).map(([s, v]) => ({id: s.id, p: T.z.xy(s.at), pr: v ? 20 : 15, kind: 'sight', old: !!v, n: s.n, zoom: all ? 0 : 30, tagAt: all ? 0 : 24}));
+}
+function tripScene(id, at, big) {
+  const T = tale(id); if (!T.z || (T.zone !== 'TWN' && !T.nation)) return null; if (at === 'next') return nextScene(T, big);
+  const days = at === 'all' ? T.days : T.days.filter(d => d.d === at), pins = pinsOf(T, days), pts = [...pins.map(p => p.p), ...days.flatMap(d => d.legs.flatMap(l => l.pts))];
+  if (!pts.length) { if (at !== 'all') return null; const l = locate(T.spots[0]); pts.push(...(l?.unit && T.zone !== 'TWN' ? corners(l.unit.box) : l?.unit ? corners(TW.county.get(l.county).box) : T.spots.map(T.z.xy))); }
+  const box = boxOf(pts), spots = pins.filter(p => p.kind !== 'plan').map(p => p.p), show = days.filter(d => d.legs.length || d.way.length);
+  return {...base(T), key: id + at + (big ? 'b' : ''), sig: [id, at, turn, view.sel, big].join(), box, min: T.zone === 'TWN' ? 1.2 : 6, max: T.land?.reach === .6 ? 170 : 90, days: show, spots: [...spots, ...placesIn(id).filter(([, v]) => v.went === 'before' && v.at).map(([, v]) => T.z.xy(v.at))], pins: [...pins, ...(big ? sightsOf(T) : [])], names: townNames(T, box), sel: big ? view.sel : null};
+}
+function nextScene(T, big) {
+  if (!T.z) return null;
+  const g = T.land?.guide, sel = big ? view.sel : null;
+  if (g) { const around = boxOf(g.sights.map(s => T.z.xy(s.at))), mid = q => { const b = boxOf(g.sights.filter(s => s.k === q.k).map(s => T.z.xy(s.at))); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
+    const pins = !big ? g.groups.filter(q => q.k).map(q => ({id: q.k, p: mid(q), pr: 30, kind: 'corner', t: q.k, old: g.sights.some(s => s.k === q.k && beenTo(s)), n: q.n})) : [...sightsOf(T, true), ...T.left.filter(([, v]) => v.at).map(([id, v]) => ({id, p: T.z.xy(v.at), pr: 16, kind: 'no', n: v.n}))];
+    return {...base(T), key: T.id + 'next' + big, sig: ['next', T.id, turn, sel, big].join(), box: around, min: 1.2, spots: T.days.flatMap(d => d.way.map(w => w.p)).concat(visited().list.filter(v => inTW(v.at)).map(v => T.z.xy(v.at)).filter(p => p[0] > around[0] - 9 && p[0] < around[2] + 9 && p[1] > around[1] - 9 && p[1] < around[3] + 9)), days: [], pass: T.days, pins, names: big ? townNames(T) : [], sel, lines: false}; }
+  return areaScene(T.area, big, T.left.filter(([, v]) => v.at).map(([id, v]) => ({id, p: T.z.xy(v.at), pr: 16, kind: 'no', n: v.n})));
+}
+function areaScene(code, big, pins = []) {
+  const v = visited(), name = (u, size, from) => ({n: u.n, p: u.p, size, from, soft: !v.towns.has(u.code), move: true}), order = l => l.slice().sort((a, b) => v.towns.has(b.code) - v.towns.has(a.code));
+  if (TW?.county.has(code)) { const c = TW.county.get(code), many = c.towns.length > 20; return {z: TW.z, key: code + big, sig: [code, turn, big].join(), focus: true, fill: [...c.towns.map(t => [t.path, v.towns.has(t.code) ? 'been' : 'land'])], lines: 'town', box: c.box, min: 6, pad: [24, 30, 24, 30], max: 60, pins, names: order(c.towns).map(t => name(t, v.towns.has(t.code) ? 16 : many ? 13 : 14, 0)), far: .5}; }
+  const n = PACK.get(code); if (!n) { if (code && code !== 'TWN') loadNation(code).then(render, () => {}); return null; }
+  return {z: n.z, key: code + big, sig: [code, turn, big].join(), focus: true, land: n.land, seam: n.seam, fill: n.list.map(u => [u.path, v.towns.has(u.code) || n.list.length === 1 && v.zones.has(code) ? 'been' : 'land']), rules: [[n.edge, 1.2], [n.line, .8]], box: n.box, min: 20, pad: [16, 24, 16, 24], pins, names: order(n.list).map(u => name(u, v.towns.has(u.code) ? 16 : 13, 0)), far: .01};
+}
+function homeScene() {
+  const v = visited();
+  if (view.atlas === 'tw') {
+    if (!TW) return null; const kin = TW.county.get('TW-KIN').box, lie = TW.county.get('TW-LIE').box, pen = boxOf([TW.z.xy([119.455, 23.765]), TW.z.xy([119.725, 23.485])]), on = c => v.counties.has('TW-' + c), main = hug(TW.counties.filter(c => !['TW-KIN', 'TW-LIE'].includes(c.code)).map(c => c.box));
+    return {z: TW.z, key: 'tw', sig: 'tw' + turn, box: main, min: 10, pad: [12, 14, 12, 14], max: 4, rose: false, lines: 'county', fill: TW.counties.filter(c => v.counties.has(c.code)).flatMap(c => c.towns.map(t => [t.path, 'been'])),
+      insets: [{n: '馬祖', on: on('LIE'), box: lie, at: () => [14, 14, 62, 62]}, {n: '金門', on: on('KIN'), box: kin, at: () => [14, 102, 62, 50]},
+        {n: '澎湖', on: on('PEN'), box: pen, at: (W, H, px) => { const [x, y] = px([(pen[0] + pen[2]) / 2, (pen[1] + pen[3]) / 2]); const q = Math.max(80, Math.min(130, W * .17)); return [Math.max(14, x - q / 2 - 1), Math.max(178, y - q / 2), q, q]; }}],
+      names: TW.counties.slice().sort((a, b) => v.counties.has(b.code) - v.counties.has(a.code)).filter(c => !['TW-KIN', 'TW-LIE', 'TW-PEN'].includes(c.code)).map(c => ({n: short(c.n), p: c.p, size: v.counties.has(c.code) ? 17 : 13, soft: !v.counties.has(c.code), move: v.counties.has(c.code)})),
+      onLand: (p, n) => { const c = n ? TW.counties.find(c => c.n.startsWith(n === '馬祖' ? '連江' : n)) : nearCounty(p); if (c) go('a-' + c.code); }};
+  }
+  if (!WORLD) { loadWorld().then(render, () => {}); return null; }
+  const z = zone('W'), on = [...v.zones, 'TWN'].map(c => WORLD.by.get(c)).filter(Boolean), box = hug([[...z.xy([92, 47]), ...z.xy([152, -9])], ...on.map(u => { const b = u.more[0], q = [z.xy([b[0], b[3]]), z.xy([b[2], b[1]])]; return boxOf(q); })]);
+  return {z, key: 'w' + box.map(Math.round), sig: 'w' + turn, land: WORLD.all, fill: on.filter(u => v.zones.has(u.code)).map(u => [u.path, 'been']), rules: [[WORLD.line, .8]], box, min: 100, pad: [8, 10, 8, 10], rose: false,
+    names: WORLD.list.slice().sort((a, b) => v.zones.has(b.code) - v.zones.has(a.code) || (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]) - (a.box[2] - a.box[0]) * (a.box[3] - a.box[1])).map(u => ({n: u.n, p: u.p, size: v.zones.has(u.code) ? 17 : 13, soft: !v.zones.has(u.code), move: v.zones.has(u.code)})),
+    onLand: (p, n, k) => { const u = hitUnit(WORLD.list, p) ?? WORLD.list.map(u => [far(u.p, p), u]).sort((a, b) => a[0] - b[0]).find(x => x[0] < 24 / k)?.[1]; if (u) go('a-' + u.code); }};
+}
+function nearCounty(p) {
+  const t = hitUnit(TW.towns, p), small = TW.counties.filter(c => ['TW-HSZ', 'TW-CYI', 'TW-KEE'].includes(c.code)).find(c => far(c.p, p) < 9); if (small) return small;
+  if (t && inRing(p, TW.coast[0])) return TW.county.get(t.par); const c = TW.counties.map(c => [far(c.p, p), c]).sort((a, b) => a[0] - b[0])[0]; return c[0] < 40 ? c[1] : null;
+}
+
+const page = {h: null, at: 'home', trip: null, area: null}, scrolls = new Map();
+function patch(a, b) {
+  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+  for (const {name} of [...a.attributes]) if (!b.hasAttribute(name) && name !== 'open' && !(a.dataset.pic && a.dataset.pic === b.dataset.pic && ['src', 'data-miss'].includes(name))) a.removeAttribute(name);
+  for (const {name, value} of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  if (!('keep' in a.dataset)) kids(a, b);
+}
+const chartOf = el => (el.dataset?.chart ?? '').split(':')[0], like = (a, b) => a.nodeName === b.nodeName && chartOf(a) === chartOf(b);
+function kids(a, b) {
+  const named = new Map([...a.children].filter(c => c.dataset.k).map(c => [c.dataset.k, c])); let cur = a.firstChild;
+  for (const n of [...b.childNodes]) {
+    const k = n.dataset?.k, hit = k ? named.get(k) : cur && !cur.dataset?.k && like(cur, n) ? cur : null;
+    if (!hit) { a.insertBefore(n, cur); continue; } if (hit === cur) cur = cur.nextSibling; else a.insertBefore(hit, cur); patch(hit, n);
+  }
+  while (cur) { const x = cur.nextSibling; cur.remove(); cur = x; }
+}
+const fill = (el, html) => { const t = document.createElement('div'); t.innerHTML = html; kids(el, t); };
+let queued = 0, pane = null, bigPane = null, arrive = null;
+function render() { queued ||= requestAnimationFrame(renderNow); }
+function renderNow() {
+  cancelAnimationFrame(queued); queued = 0; const ok = ready; document.body.className = ok ? page.at : 'door';
+  fill(app, ok ? {home: homePage, trip: tripPage, area: areaPage}[page.at]() : keyPage());
+  const t = $('toast'), dock = app.querySelector('.dock'); t.style.bottom = dock && t.parentNode === document.body ? dock.offsetHeight + 8 + 'px' : '';
+  if (ok && pane) fill($('sheetin'), pane()); if (ok && bigPane) fill($('bigin'), bigPane()); if (ok && reel) caption();
+  if (ok && arrive) { const f = arrive; arrive = null; f(); }
+  for (const el of document.querySelectorAll('[data-chart]')) { el._c ??= chart(el, 'live' in el.dataset); try { el._c.show(sceneOf(el.dataset.chart)); } catch (e) { console.error('地圖畫不出來', el.dataset.chart, e); } }
+  pictures();
+}
+function sceneOf(name) {
+  const [kind, id, d] = name.split(':');
+  const sc = kind === 'home' ? homeScene() : kind === 'area' ? areaScene(id, d) : kind === 'next' ? nextScene(tale(id)) : kind === 'live' ? (view.aim && aimScene(id)) || tripScene(id, view.aim ? 'all' : view.at, true) : tripScene(id, d || 'all');
+  if (!sc) return null;
+  if (kind === 'area') sc.onLand = p => tapUnit(id, p); if (kind === 'live') { sc.onPin = q => { view.sel = q.id; render(); }; sc.sig += view.aim ? 'aim' : ''; if (view.aim) { sc.rose = false; sc.onPin = null; } }
+  if (kind === 'trip' || kind === 'day' || kind === 'next') sc.onPin = null, sc.onLand = () => openBig(id, kind === 'next' ? 'next' : d || 'all');
+  if (['trip', 'next', 'area'].includes(kind) && d !== 'b') sc.busy = W => [[W - 100, 0, W, 58]];
+  if (kind === 'card') sc.rose = false, sc.onLand = () => go('t-' + id);
+  return sc;
+}
+function go(h) { open(h); if (location.hash.slice(1) !== h) location.hash = h; }
+function open(h) {
+  if (page.h === h) return; if (page.h !== null) scrolls.set(page.h, scrollY);
+  const trip = h.startsWith('t-') ? h.slice(2) : null, area = h.startsWith('a-') ? h.slice(2) : null; shut(); $('big').close();
+  Object.assign(page, {h, at: trip ? 'trip' : area ? 'area' : 'home', trip, area}); Object.assign(view, {at: 'all', sel: null, aim: null}); if (area && !area.startsWith('TW-')) loadNation(area).then(render, () => {});
+  renderNow(); scrollTo(0, scrolls.get(h) ?? 0);
+}
+const btn = (act, text, cls = '', more = '') => `<button class="${cls}" data-do="${act}" ${more}>${text}</button>`;
+const HERE = matchMedia('(pointer:coarse)').matches ? '這支手機' : '這台電腦';
+function status() {
+  const n = unsent(), left = [n.photos ? `${n.photos} 張照片` : '', n.rest ? `${n.rest} 個改動` : ''].filter(Boolean).join('、'), {state, text} = signal;
+  if (state === 'key') return `<p class="note bad"><span>${esc(text)}。${left ? `${left}先收在${HERE}，` : ''}換一把就能繼續存</span>${btn('rekey', '換鑰匙', 'flat')}</p>`;
+  if (state === 'full') return `<p class="note bad"><span>${esc(text)}</span></p>`; if (!left) return '';
+  if (state !== 'ok') return `<p class="note"><span>${esc(text)}。${left}先收在${HERE}${state === 'off' ? '，連上會自己存' : ''}</span></p>`;
+  return n.photos ? `<p class="note" role="status"><span>正在存到 GitHub，還有 ${n.photos} 張照片。可以先去做別的，下次打開會接著存</span></p>` : '';
+}
+
+function homePage() {
+  const l = trips(), v = visited(), now = nowTrip(), tw = view.atlas === 'tw', abroad = [...v.zones].filter(z => z !== 'TWN').length, gone = [...S.trips].filter(([, t]) => t.gone);
+  return `<header class="top"><div class="row"><h1>我的旅行</h1><div class="seg" role="group" aria-label="地圖看哪裡"><button data-do="atlas" data-v="tw" aria-pressed="${tw}">台灣</button><button data-do="atlas" data-v="w" aria-pressed="${!tw}">世界</button></div></div><p class="sum">${l.length ? `記了 ${l.length} 趟` : '從第一趟開始記'}${v.counties.size ? `，台灣去過 ${v.counties.size} 個縣市` : ''}${abroad ? `，國外 ${abroad} 個國家` : ''}</p></header>
+<section class="atlas"><div class="chart" data-chart="home" data-keep role="img" aria-label="去過的地方是黃色"></div><div class="under"><span>黃色是去過的，點一塊看裡面</span>${btn('tick', '標以前去過的')}</div></section>
+<div class="body">${trouble ? `<p class="warn">${esc(trouble)}</p>` : ''}${status()}${pinTip()}${now ? `<section class="now"><h2>正在玩：${esc(now[1].n)}，第 ${gap(now[1].from, today()) + 1} 天</h2>${btn('trip', '打開，記今天的', 'flat big', `data-id="${now[0]}"`)}</section>` : ''}
+${btn('new', '＋ 新的一趟', 'go big')}
+${l.length ? `<section><h2>每一趟</h2><div class="cards">${l.map(([id, t]) => { const T = tale(id), n = T.days.length;
+    return `<button class="card" data-k="${id}" data-do="trip" data-id="${id}"><div class="face">${t.cover ? pic(coverOf(id, t), 'alt=""') : T.spots ? `<div class="chart" data-chart="card:${id}" data-keep></div>` : ''}</div><div class="words"><b>${esc(t.n)}</b><span>${when(t)}${t.from?.length === 10 && n > 1 ? `，${n} 天` : ''}</span>${T.count ? `<span>${begun(t) ? `去了 ${T.count} 個地方` : ''}</span>` : ''}${T.left.length ? `<span class="left">還有 ${T.left.length} 個地方留到下次</span>` : ''}</div></button>`; }).join('')}</div></section>` : `<p class="mute">以前的旅行也可以補：只記得年月也沒關係，選幾張照片就好。</p>`}
+${gone.length ? `<details><summary><span><b>拿掉的旅行</b></span></summary><ul class="next">${gone.map(([id, t]) => `<li><span><b>${esc(t.n)}</b><small>${when(t)}</small></span>${btn('bring', '放回來', 'flat', `data-id="${id}"`)}</li>`).join('')}</ul></details>` : ''}
+<div class="chips">${btn('phone', MOVE)}</div>
+<footer>紀錄和照片存在你私人的 GitHub 裡，沒有鑰匙的人打開這一頁是空的。海岸線、道路和地名 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a>，各國輪廓 Natural Earth</footer></div>`;
+}
+
+const FACT = {who: '跟誰去', by: '怎麼移動', best: '最好吃的', memo: '最難忘的'};
+const viewsBar = T => `<div role="group" aria-label="地圖看哪一天">${[['all', '全部'], ...(T.days.length > 1 ? T.days.filter(d => d.list.length).map(d => [d.d, d.date ? md(d.date) : d.n]) : []), ...(begun(T.t) ? [['next', '還沒去的']] : [])].map(([k, n]) => `<button data-do="look" data-v="${k}" aria-pressed="${view.at === k}">${n}</button>`).join('')}</div>`;
+const zoomers = `<div class="zoom">${btn('zin', '＋', '', 'aria-label="放大"')}${btn('zout', '－', '', 'aria-label="縮小"')}</div>`;
+function pinCard(T) {
+  const id = view.sel, s = T.land?.guide?.sights.find(s => s.id === id), v = s && beenTo(s) || S.places.get(id), then = v?.went === true && tripOf(v) !== T.id; if (!v && !s) return ''; const p = v && photosAt(p => p.place === id)[0], mine = v && tripOf(v) === T.id && v.went !== 'before';
+  return `<div class="over" data-k="over">${p ? pic(pathOf(p[1].trip, p[0], true), 'alt=""') : ''}<span><b>${esc(v?.n ?? s.n)}</b><small>${mine ? v.went === true ? T.days.find(d => d.d === v.day)?.n ?? '' : '還沒去' : v?.went === 'before' ? '以前去過' : then ? '去過了' : '還沒去'}${where(v?.at ?? s.at, T.land) ? '，' + where(v?.at ?? s.at, T.land) : ''}</small></span>${mine && v.went === true ? btn('see', '看這一站', 'flat', `data-id="${id}"`) : mine ? btn('stop', '改', 'flat', `data-id="${id}"`) : then ? btn('trip', '看那一趟', 'flat', `data-id="${tripOf(v)}"`) : btn('sight', v?.went === 'before' ? '沒去過' : '去過', 'flat', `data-id="${id}"`)}</div>`;
+}
+function tripPage() {
+  const id = page.trip, t = S.trips.get(id); if (!t || t.gone) return `<nav class="bar">${btn('home', '我的旅行', 'back')}</nav><div class="load"><p>找不到這一趟</p></div>`;
+  const T = tale(id), all = photosAt(v => v.trip === id), loose = all.filter(([, v]) => !v.day), map = !!T.spots, km = rode(t, T.km);
+  const words = `<h1>${esc(t.n)}</h1><p class="when">${when(t)}</p><p class="sum">${T.count ? `去了 ${T.count} 個地方` : begun(t) ? '還沒記地方' : '還沒出發'}${km ? '，' + km : ''}${all.length ? `，${all.length} 張照片` : ''}</p>`;
+  return `<div class="wide">${mapPart(id)}</div>
+<div class="list"><nav class="bar">${btn('home', '我的旅行', 'back')}${btn('set', '改這一趟')}</nav>
+${t.cover ? `<header class="head pic">${btn('photo', pic(coverOf(id, t), 'alt="封面照片"'), '', `data-id="${esc(t.cover.id)}" aria-label="看封面照片"`)}<div class="words">${words}</div></header>` : `<header class="head">${words}</header>`}
+${trouble ? `<p class="tip warn">${esc(trouble)}</p>` : ''}${map ? `<div class="chart all narrow" data-chart="trip:${id}:all" data-keep role="img" aria-label="整趟的路線">${btn('map', '放大看', 'tap', `data-id="${id}"`)}</div>` : ''}
+<dl class="facts">${Object.entries(FACT).filter(([k]) => t[k]).map(([k, n]) => `<div><button data-do="fact" data-f="${k}"><span>${n}</span><b>${esc(k === 'by' ? HOW[t.by] : t[k])}</b></button></div>`).join('')}</dl>${Object.keys(FACT).some(k => !t[k]) && begun(t) ? `<div class="chips asks">${Object.entries(FACT).filter(([k]) => !t[k]).map(([k, n]) => btn('fact', '＋ ' + n, '', `data-f="${k}"`)).join('')}</div>` : ''}
+${!all.length && begun(t) ? `<section class="tip"><b>把這趟拍的照片一次選進來</b><p>按下面的「放照片」，選很多張也可以。會照拍的時間排到每一天，照片裡有位置的，還會自己找到是哪一站。</p></section>` : ''}
+${T.days.map(d => dayPart(T, d)).join('')}
+${loose.length ? `<section class="loose" data-k="loose"><h2>不知道是哪一天的</h2><p class="mute">${loose.length} 張照片沒有日期，或不是這幾天拍的。放到：</p><div class="chips">${T.days.map(d => btn('looseday', d.n, '', `data-d="${d.d}"`)).join('')}</div><br>${gallery(loose)}</section>` : ''}
+${begun(t) && T.area ? nextPart(T) : ''}
+<footer>路線是照道路算的，不是 GPS 紀錄。海岸線、道路和地名 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a></footer>
+<div class="dock">${dock()}</div></div>`;
+}
+function gallery(l) {
+  if (!l.length) return ''; const rows = [], want = l.length < 3 ? 9 : 2.4; let row = [], sum = 0;
+  for (const p of l) { const r = Math.max(.55, Math.min(2.1, p[1].w / p[1].h || 1)); row.push([p, r]); sum += r; if (sum >= want) { rows.push([row, 0]); row = []; sum = 0; } }
+  if (row.length) rows.push([row, l.length > 2 && sum < 1.7 ? 2.4 - sum : 0]);
+  return `<div class="pics">${rows.map(([row, gapw]) => `<div>${row.map(([[id, v], r]) => `<button data-k="${id}" data-do="photo" data-id="${id}" style="flex:${r.toFixed(3)} ${r.toFixed(3)} 0;aspect-ratio:${r.toFixed(3)}" aria-label="${v.t ? v.t.slice(11, 16) + ' 的' : ''}照片${v.say ? '：' + esc(v.say) : ''}">${pic(pathOf(v.trip, id, l.length > 1), 'alt="" decoding="async"')}${v.say ? '<i></i>' : ''}</button>`).join('')}${gapw ? `<span style="flex:${gapw.toFixed(2)} ${gapw.toFixed(2)} 0"></span>` : ''}</div>`).join('')}</div>`;
+}
+function dayPart(T, d) {
+  const {id, t} = T, seen = d.list.filter(([, v]) => count(v) && v.at), center = T.land?.guide?.center ?? (T.spots && T.z ? {at: T.z.ll((b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])(boxOf(T.spots.map(T.z.xy))))} : null);
+  const out = T.land?.guide && seen.map(([, v]) => [far(T.z.xy(v.at), T.z.xy(center.at)), v]).sort((a, b) => b[0] - a[0])[0]?.[1], loose = photosAt(v => v.trip === id && v.day === d.d && !S.places.has(v.place));
+  const title = T.days.length === 1 && !d.date ? '去過的地方' : `第 ${d.d} 天`, rows = [];
+  if (d.from) rows.push(`<li data-k="from"><div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>${esc(d.from.n)}</b><small>出發</small></div></div></li>`);
+  for (const [pid, v] of d.list) rows.push(stopRow(T, d, pid, v));
+  if (d.to) { const l = d.legs.find(l => l.to === 'home'); rows.push(`<li data-k="to">${l && !l.air ? `<span class="how">${howLong(l, l.how)}</span>` : ''}<div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>回${esc(d.to.n)}</b></div></div></li>`); }
+  return `<section class="day" data-k="day${d.d}" id="d${d.d}" style="--c:${d.c};--t:${inkOn(d.c)}"><h2>${title}${d.date ? ` <small>${d.n}</small>` : ''}</h2>
+<p class="far">${out ? `<span>${far(T.z.xy(out.at), T.z.xy(center.at)) < center.km ? `都在${center.n}市區裡` : `最遠到${esc(out.n)}，${where(out.at, T.land)}`}</span>` : ''}${rode(t, d.km) ? `<span>${rode(t, d.km)}</span>` : ''}${!d.list.length && !loose.length ? `<span>${ahead(t, d) ? '還沒排' : '這天還沒記'}</span>` : ''}</p>
+${T.days.length > 1 && d.way.length > 1 ? `<div class="chart mini narrow" data-chart="day:${id}:${d.d}" data-keep role="img" aria-label="這天的路線"></div>` : ''}
+${t.notes?.[d.d] ? btn('note', esc(t.notes[d.d]), 'say', `data-d="${d.d}"`) : ''}${rows.length ? `<ol class="stops">${rows.join('')}</ol>` : ''}${loose.length ? `<div class="spare">${rows.length ? '<p class="mute">這天的其他照片，點一張可以搬到某一站</p>' : ''}${gallery(loose)}</div>` : ''}
+${btn('add', '＋ 加一個地方', 'more text', `data-d="${d.d}"`)}</section>`;
+}
+function stopRow(T, d, id, v) {
+  const on = v.went === true, l = d.legs.find(l => l.to === id), p = photosAt(p => p.place === id), at = p.map(([, p]) => p.t?.slice(11, 16)).filter(Boolean), how = l && (l === d.legs[0] && d.way[0].link ? `從${d.way[0].n}過來，` : '') + howLong(l, l.how), small = [v.home ? '中間回去一趟' : where(v.at, T.land), at.length ? at[0] + (at.at(-1) > at[0] ? ' 到 ' + at.at(-1) : '') : '', v.guess ? '名字是猜的' : ''].filter(Boolean).join('，');
+  return `<li data-k="${id}" id="s-${id}" class="${on ? '' : 'plan'}">${l ? btn('how', how || '怎麼去的？', 'how', `data-id="${id}"`) : ''}<div class="at"><i class="dot${v.home ? ' home' : ''}">${v.home || v.bed ? HOUSE : v.via ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${rideOf(v.n)}" fill="currentColor"/></svg>` : on ? T.nums.get(id) : ''}</i><div class="row">${btn('stop', `<b>${esc(v.n)}</b><small>${esc(small)}</small>`, 'name', `data-id="${id}"`)}${on ? '' : btn('here', '到了', 'go', `data-id="${id}"`)}</div></div>${v.say ? `<p class="say">${esc(v.say)}</p>` : ''}${gallery(p)}</li>`;
+}
+function nextPart(T) {
+  const g = T.land?.guide, c = T.zone === 'TWN' ? TW?.county.get(T.area) : null, v = visited(), n = c ? c.towns.filter(t => !v.towns.has(t.code)) : [], name = c ? short(c.n) : WORLD?.by.get(T.area)?.n ?? '';
+  return `<section class="next" id="next"><h2>下次去哪個角落</h2><p class="mute">黃色是去過的，其他還沒去。</p><div class="chart" data-chart="next:${T.id}" data-keep role="img" aria-label="去過和還沒去的地方">${btn('map', '放大看', 'tap', `data-id="${T.id}" data-v="next"`)}</div>
+${T.left.length ? `<ul>${T.left.map(([id, v]) => `<li data-k="${id}"><span><b>${esc(v.n)}</b><small>這次沒去，${where(v.at, T.land)}</small></span>${btn('did', '其實有去', 'flat', `data-id="${id}"`)}</li>`).join('')}</ul>` : ''}
+${g ? g.groups.map(q => { const l = g.sights.filter(s => s.k === q.k), k = l.filter(beenTo).length;
+    return `<details data-k="g${q.k}" name="corner"><summary><i class="key">${q.k || q.n[0]}</i><span><b>${esc(q.n)}</b><small>${esc(q.how)}</small></span><i>${k ? `去過 ${k} 個` : `${l.length} 個`}</i></summary><ul>${l.map(s => `<li data-k="${s.id}"><span><b>${esc(s.n)}</b><small>${where(s.at, T.land)}</small></span><span class="chips" style="flex:none">${beenTo(s)?.went === true ? `<button aria-pressed="true" disabled>${tripOf(beenTo(s)) === T.id ? '這次去了' : '去過了'}</button>` : btn('sight', '去過', '', `data-id="${s.id}" aria-pressed="${!!beenTo(s)}"`)}</span></li>`).join('')}</ul></details>`; }).join('')
+    : `<p class="mute">${n.length ? `${esc(name)}還有 ${n.length} 個鄉鎮區沒去過。` : ''}</p>${btn('area', `看${esc(name)}去過哪裡`, 'flat big', `data-id="${T.area}"`)}`}</section>`;
+}
+
+function areaPage() {
+  const code = page.area, tw = code.startsWith('TW-'), c = tw ? TW?.county.get(code) : PACK.get(code), bar = `<nav class="bar">${btn('home', '我的旅行', 'back')}</nav>`; if (!c) return bar + '<div class="load"><p>打開地圖…</p></div>';
+  const v = visited(), name = tw ? c.n : WORLD.by.get(code).n, all = (tw ? c.towns : c.list.length > 1 ? c.list : []).filter(u => u.n), yes = all.filter(u => v.towns.has(u.code)), no = all.filter(u => !v.towns.has(u.code)), own = tw ? v.own.has(code) : v.own.has(code), mark = S.been.has(code), kind = tw ? '個鄉鎮區' : '個省縣';
+  const here = trips().filter(([id]) => { const T = tale(id); return T.area === code || (T.spots ?? []).some(p => { const l = locate(p); return l?.county === code || l?.zone === code; }); });
+  return `${bar}<header class="head"><h1>${esc(name)}</h1><p class="sum">${yes.length ? `${all.length} ${kind}，去過 ${yes.length} 個` : own || mark ? '去過' : '還沒去過'}</p></header>
+<div class="chart" data-chart="area:${code}" data-keep role="img" aria-label="${esc(name)}的地圖，去過的是黃色">${btn('bigarea', '放大看', 'tap', `data-id="${code}"`)}</div>
+<div class="body">${here.length ? `<section><h2>來過這裡</h2><div class="chips" style="margin-top:10px">${here.map(([id, t]) => btn('trip', `${esc(t.n)}，${when(t)}`, '', `data-id="${id}"`)).join('')}</div></section>` : ''}
+${btn('new', '＋ 記一趟這裡的旅行', 'go big', `data-id="${code}" data-n="${esc(short(name))}"`)}
+${own ? '' : `<div class="chips">${btn('been', mark ? '以前去過' : '標成以前去過', '', `data-id="${code}" data-n="${esc(name)}" aria-pressed="${mark}"`)}</div>`}
+${yes.length ? `<section><h2>去過</h2><div class="chips" style="margin-top:10px">${yes.map(u => v.own.has(u.code) ? `<button aria-pressed="true" disabled>${esc(u.n)}</button>` : btn('been', esc(u.n), '', `data-id="${u.code}" data-n="${esc(u.n)}" aria-pressed="true"`)).join('')}</div></section>` : ''}
+${no.length ? `<section><h2>還沒去的角落</h2><p class="mute">以前去過的，點一下就變黃色。</p><div class="chips" style="margin-top:10px">${no.map(u => btn('been', esc(u.n), '', `data-id="${u.code}" data-n="${esc(u.n)}" aria-pressed="false"`)).join('')}</div></section>` : ''}</div>`;
+}
+function tapUnit(code, p) {
+  const list = code.startsWith('TW-') ? TW.county.get(code).towns : PACK.get(code).list, u = hitUnit(list, p); if (!u?.n || list.length < 2) return;
+  if (visited().own.has(u.code)) return toast(`${u.n}去過了，有旅行紀錄`); toggleBeen(u.code, u.n);
+}
+function toggleBeen(code, n) { const on = S.been.has(code); act(on ? `${n}：還沒去過` : `${n}：以前去過`, () => put('been', code, on ? null : {went: true, n})); }
+
+const pics = {jobs: [], done: 0, all: 0, busy: false, bad: 0};
+const p2 = n => String(n).padStart(2, '0'), stamp = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+function exif(buf) {
+  const b = new Uint8Array(buf), v = new DataView(buf), out = {}; let o = -1;
+  for (let i = 0; i < b.length - 16; i++) if (b[i] === 69 && b[i + 1] === 120 && b[i + 2] === 105 && b[i + 3] === 102 && !b[i + 4] && !b[i + 5] && (b[i + 6] === 73 && b[i + 7] === 73 || b[i + 6] === 77 && b[i + 7] === 77)) { o = i + 6; break; }
+  if (o < 0) return out; const le = b[o] === 73, u2 = p => v.getUint16(o + p, le), u4 = p => v.getUint32(o + p, le);
+  const text = (p, n) => String.fromCharCode(...b.subarray(o + p, o + p + n)).replace(/\0.*$/s, '');
+  const dir = p => { const tags = {}; for (let i = 0, n = u2(p); i < n; i++) { const e = p + 2 + i * 12, type = u2(e + 2), c = u4(e + 4), size = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8][type] ?? 1; tags[u2(e)] = {c, at: size * c > 4 ? u4(e + 8) : e + 8}; } return tags; };
+  try {
+    const top = dir(u4(4)), ex = top[0x8769] && dir(u4(top[0x8769].at)), gps = top[0x8825] && dir(u4(top[0x8825].at)), d = ex?.[0x9003] ?? ex?.[0x9004] ?? top[0x132];
+    const m = d && text(d.at, d.c).match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/); if (m && +m[1] > 1950 && +m[2]) out.t = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}`;
+    if (ex?.[0x9291]) out.sub = text(ex[0x9291].at, ex[0x9291].c).trim();
+    if (gps?.[2] && gps[4]) { const deg = q => [0, 1, 2].reduce((s, i) => s + u4(q.at + i * 8) / (u4(q.at + i * 8 + 4) || 1) / 60 ** i, 0), la = deg(gps[2]) * (text(gps[1].at, 1) === 'S' ? -1 : 1), lo = deg(gps[4]) * (text(gps[3].at, 1) === 'W' ? -1 : 1); if ((la || lo) && Math.abs(la) < 90 && Math.abs(lo) <= 180) out.at = [+lo.toFixed(5), +la.toFixed(5)]; }
+  } catch {}
+  return out;
+}
+async function meta(f) {
+  let m = {}; try { m = exif(await f.slice(0, 393216).arrayBuffer()); if (!m.t && /hei[cf]/i.test(f.type + f.name)) m = exif(await f.arrayBuffer()); } catch {}
+  if (!m.t) { const n = f.name.match(/(?:^|\D)(20\d\d)[-_.]?([01]\d)[-_.]?([0-3]\d)(?:\D{0,3}([0-2]\d)[-_.:]?([0-5]\d)[-_.:]?([0-5]\d))?/), e = f.name.match(/(?:^|\D)(1[5-9]\d{11})(?:\D|$)/); if (n && +n[2] > 0 && +n[2] < 13 && +n[3]) m.t = `${n[1]}-${n[2]}-${n[3]}T${n[4] ?? '12'}:${n[5] ?? '00'}:${n[6] ?? '00'}`; else if (e) m.t = stamp(new Date(+e[1])); }
+  if (!m.t && Date.now() - f.lastModified > 6e5) { m.t = stamp(new Date(f.lastModified)); m.weak = true; }
+  return {file: f, t: m.t ?? null, at: m.at ?? null, weak: !!m.weak, key: [m.t ?? f.name, m.sub ?? '', f.size].join('|')};
+}
+const dayDate = t => +t.slice(11, 13) < 4 ? plus(t.slice(0, 10), -1) : t.slice(0, 10);
+const kmTo = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * KY);
+const LIKE = {村: .35, 島: .5, 住宿: .15, 商店: .06, 小吃: .02, 公園: .03, 鄉鎮: .4, 區: .4, 市: .4, 山: .25, 廟: .04, 捷運站: .1, 車站: .02}, AROUND = ['景點', '古蹟', '瀑布', '海灘', '沙灘', '溫泉', '湖', '樂園', '自然保留區', '海岬', '碼頭', '漁港', '村', '車站', '廟'];
+function nearby(at, land, n = 6, max = .45) {
+  const l = [...(land?.guide?.sights ?? []).map(s => [s.n, '', ...s.at, s.id]), ...(land?.names ?? [])].map(s => [kmTo(at, [s[2], s[3]]) + (LIKE[s[1]] ?? 0) - (s[4] ? .06 : 0), s]).filter(x => x[0] < max).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const out = l.filter((s, i) => l.findIndex(o => same(o[0]) === same(s[0])) === i); return n > 1 && out.length < 3 && max < 2 ? nearby(at, land, n, 2.5) : out.slice(0, n);
+}
+function nameFor(at, land) {
+  const s = nearby(at, land, 1, .28)[0]; if (s) return [s[0], s[4]]; const l = locate(at);
+  if (inTW(at)) { const v = (land?.names ?? []).filter(x => AROUND.includes(x[1])).map(x => [kmTo(at, [x[2], x[3]]), x[0]]).sort((a, b) => a[0] - b[0])[0]; return [v && v[0] < 1.4 ? v[1] + '附近' : l?.unit ? l.unit.n : '這裡']; }
+  const c = (CITIES ?? []).filter(c => c[1] === l?.zone).map(c => [kmTo(at, [c[2], c[3]]), c[0]]).sort((a, b) => a[0] - b[0])[0]; return [c && c[0] < 15 ? c[1] : l?.unit?.n || WORLD?.by.get(l?.zone)?.n || '這裡'];
+}
+function arrange(id, list, land) {
+  const t = S.trips.get(id), n = daysOf(id).length, dated = t.from?.length === 10, fresh = [], home = [t.home?.at, ...placesIn(id).filter(([, v]) => v.bed && v.at).map(([, v]) => v.at)].filter(Boolean); list.sort((a, b) => (a.t ?? '~').localeCompare(b.t ?? '~'));
+  for (const m of list) {
+    m.day = m.place = null; if (!m.t || !dated) { if (!dated && n === 1) m.day = '1'; else continue; }
+    else { let k = gap(t.from, dayDate(m.t)) + 1; if (!k && m.t.slice(0, 10) === t.from) k = 1; if (k < 1 || k > n) continue; m.day = String(k); }
+    if (!m.at) continue;
+    const hit = [...stops(id, m.day).filter(([, v]) => v.went !== false && v.at).map(([k, v]) => [kmTo(m.at, v.at), k]), ...fresh.filter(f => f.v.day === m.day).map(f => [kmTo(m.at, f.v.at), f.id])].sort((a, b) => a[0] - b[0])[0];
+    if (hit && hit[0] < .35) m.place = hit[1]; else if (!home.some(h => kmTo(m.at, h) < .2)) { const f = {id: uid('x'), t: m.t ?? '', v: {trip: id, n: '', at: m.at, went: true, day: m.day, ord: 0, guess: true}}; fresh.push(f); m.place = f.id; }
+  }
+  const mins = (a, b) => Math.abs(new Date(a) - new Date(b)) / 6e4, mine = k => list.filter(m => m.place === k), had = photosAt(v => v.trip === id && v.t);
+  for (const f of [...fresh]) { const l = mine(f.id); if (l.length > 1 || !l[0].t) continue; const o = list.filter(m => m.place && m.place !== f.id && m.day === f.v.day && m.t && mins(m.t, l[0].t) < 20 && kmTo(m.at, l[0].at) < 1.5).sort((a, b) => mins(a.t, l[0].t) - mins(b.t, l[0].t))[0]; if (o) { l[0].place = o.place; fresh.splice(fresh.indexOf(f), 1); } }
+  for (const m of list) if (m.day && !m.place && !m.at && m.t && !m.weak) {
+    const o = [...list.filter(x => x.place && x.day === m.day && x.t).map(x => [mins(x.t, m.t), x.place]), ...had.filter(([, v]) => v.place && v.day === m.day).map(([, v]) => [mins(v.t, m.t), v.place])].sort((a, b) => a[0] - b[0])[0]; if (o && o[0] < 20) m.place = o[1];
+  }
+  const taken = new Set(S.places.keys());
+  for (const f of fresh) { const [name, sid] = nameFor(f.v.at, land); f.v.n = name; if (isRide(name)) f.v.via = true; if (sid && !taken.has(sid)) { taken.add(sid); for (const m of mine(f.id)) m.place = sid; f.id = sid; } }
+  for (const f of fresh.sort((a, b) => a.t.localeCompare(b.t))) {
+    const line = [...stops(id, f.v.day).filter(([k, v]) => v.went !== false && k !== f.id).map(([k, v]) => ({k, at: v.at, ord: v.ord ?? 0, via: v.via, t: [...had.filter(([, p]) => p.place === k).map(([, p]) => p.t), ...mine(k).map(m => m.t)].filter(Boolean).sort()[0]})), ...fresh.filter(x => x.ok && x.v.day === f.v.day).map(x => ({k: x.id, at: x.v.at, ord: x.v.ord, t: x.t}))].sort((a, b) => a.ord - b.ord), n = line.length;
+    let lo = f.t ? line.findLastIndex(x => x.t && x.t <= f.t) + 1 : n, hi = line.findIndex((x, i) => i >= lo && x.t && x.t > f.t); if (hi < 0) hi = n; if (!lo && n > 1 && line[0].via && !line[0].t) lo = 1; if (hi === n && n > 1 && line.at(-1).via) hi = Math.max(lo, n - 1);
+    const d = (a, b) => a?.at && b?.at ? kmTo(a.at, b.at) : 0, me = {at: f.v.at}; let i = lo, least = 1e9; for (let j = lo; j <= hi; j++) { const c = d(line[j - 1], me) + d(me, line[j]) - d(line[j - 1], line[j]); if (c <= least + .05) { least = Math.min(c, least); i = j; } }
+    const a = line[i - 1]?.ord, b = line[i]?.ord; f.v.ord = a == null ? b == null ? 1 : b - 1 : b == null ? a + 1 : (a + b) / 2; f.ok = true;
+  }
+  return fresh;
+}
+function spanOf(list) {
+  const d = list.filter(m => m.t && !m.weak).map(m => dayDate(m.t)).sort(), runs = []; for (const x of d.length ? d : list.filter(m => m.t).map(m => dayDate(m.t)).sort()) { const r = runs.at(-1); if (r && gap(r.at(-1), x) <= 3) r.push(x); else runs.push([x]); }
+  const r = runs.sort((a, b) => b.length - a.length)[0]; return r ? [r[0], r.at(-1)] : null;
+}
+async function take(files, to) {
+  const l = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|hei[cf])$/i.test(f.name)); if (!l.length) return toast('沒有選到照片');
+  if (pics.busy) return toast('上一批還在傳，等一下再選'); Object.assign(pics, {busy: true, all: l.length, done: 0, step: 'read', bad: 0}); shut(); render();
+  try {
+    const list = []; for (const f of l) { list.push(await meta(f)); pics.done++; if (!(pics.done % 5)) render(); }
+    let id = to.trip; const spots = list.map(m => m.at).filter(Boolean); await loadTW().catch(() => {}); if (spots.some(p => !inTW(p))) await Promise.all([loadWorld(), file('cities.json').then(c => { CITIES = c; })]).catch(() => {});
+    if (WORLD) await Promise.all([...new Set(spots.filter(p => !inTW(p)).flatMap(nations))].map(c => loadNation(c).catch(() => {}))); placed.clear();
+    const span = spanOf(list);
+    if (!id) {
+      const twin = span && trips().find(([, t]) => t.from?.length === 10 && t.from <= span[1] && (t.to || t.from) >= span[0]);
+      id = twin ? await choose(`這些照片是 ${md(span[0])}${span[1] > span[0] ? ' 到 ' + md(span[1]) : ''} 拍的，跟「${twin[1].n}」同一段時間`, [[`放到「${twin[1].n}」`, twin[0]], ['開新的一趟', '']]) : ''; if (id === null) return;
+      if (!id) { id = tripId(span?.[0]); const p = spots.filter((p, i) => spots.findIndex(q => q.join() === p.join()) === i), a = nameTrip(p, span); put('trips', id, {n: a.n, ...(span ? {from: span[0], to: span[1]} : {}), ...(p.length ? {at: p[p.length >> 1]} : {})}); }
+      go('t-' + id);
+    } else { const t = S.trips.get(id); if (span && t.from?.length !== 10) put('trips', id, {...t, from: span[0], to: span[1]}); }
+    const had = new Set(photosAt(v => v.trip === id).map(([, v]) => v.key)), fresh = list.filter(m => !had.has(m.key) && had.add(m.key)), twice = list.length - fresh.length;
+    if (!fresh.length) return toast(`${twice} 張都放過了，沒有重複放`);
+    let news = [];
+    if (to.place) { const v = S.places.get(to.place); for (const m of fresh) Object.assign(m, {place: to.place, day: v.day}); }
+    else { const tw = spots.filter(inTW), all = [...tw, ...spotsOf(id).filter(inTW)]; news = arrange(id, fresh, tw.length ? await terrain(boxOf(all)).catch(() => null) : null); const now = daysOf(id).find(d => d.date === today())?.d; if (now) for (const m of fresh) if (!m.day && !m.t) m.day = now; }
+    pics.jobs = fresh.map(m => ({...m, trip: id, news: news.find(f => f.id === m.place)})); Object.assign(pics, {all: fresh.length, done: 0, step: 'send', twice, made: news.length}); render(); await send();
+  } catch (e) { console.error(e); toast('照片沒有放成功，再選一次試試'); } finally { pics.busy = false; render(); }
+}
+function nameTrip(spots, span) {
+  const n = {}; for (const p of spots) { const l = locate(p), k = l?.county ? short(TW.county.get(l.county).n) : l?.unit?.n ? short(l.unit.n) : l?.zone ? WORLD.by.get(l.zone)?.n : null; if (k) n[k] = (n[k] || 0) + 1; }
+  const top = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 2).filter((x, i, a) => !i || x[1] > a[0][1] * .4).map(x => x[0]); return {n: top.join('、') || (span ? `${+span[0].slice(5, 7)} 月的旅行` : '新的旅行')};
+}
+async function shrink(f) {
+  const url = URL.createObjectURL(f), im = new Image(); im.src = url;
+  try {
+    await im.decode().catch(() => new Promise((ok, no) => { if (im.complete && im.naturalWidth) ok(); else { im.onload = ok; im.onerror = no; } })); const W = im.naturalWidth, H = im.naturalHeight; if (!W) throw 0;
+    const cut = async (max, q) => { const k = Math.min(1, max / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); const s = [c.width, c.height]; c.width = c.height = 0; if (!b) throw 0; return [b, ...s]; };
+    return {big: await cut(1600, .82), small: await cut(520, .78)};
+  } finally { URL.revokeObjectURL(url); }
+}
+async function send() {
+  let lock = null; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  let spill = 0;
+  while (pics.jobs.length) {
+    const j = pics.jobs.shift(); let s;
+    try { s = await shrink(j.file); } catch { pics.bad++; pics.all--; render(); continue; }
+    const id = uid('p'), [p, q] = both(j.trip, id), [big, small] = await Promise.all([s.big[0].arrayBuffer(), s.small[0].arrayBuffer()]);
+    try { await disk.run(['pics'], 'readwrite', o => { o.put(big, p); o.put(small, q); }); } catch (e) { console.error(e); spill = pics.jobs.length + 1; pics.jobs = []; break; }
+    urls.set(q, URL.createObjectURL(s.small[0])); if (j.news && !j.news.saved) { j.news.saved = true; if (S.places.get(j.news.id)?.went !== true) put('places', j.news.id, j.news.v); } const at = S.places.get(j.place); if (at && at.went == null) put('places', j.place, {...at, went: true});
+    put('photos', id, {trip: j.trip, day: j.day, place: at ? j.place : null, w: s.big[1], h: s.big[2], t: j.weak && !j.day ? null : j.t, at: j.at, key: j.key}, true);
+    const t = S.trips.get(j.trip), tall = s.big[2] >= s.big[1]; if (t && (!t.cover || t.cover.auto && t.cover.tall && !tall)) put('trips', j.trip, {...t, cover: {id, auto: true, tall}});
+    pics.done++; render();
+  }
+  try { await lock?.release(); } catch {}
+  toast([`${pics.done} 張放好了`, pics.made ? `新加了 ${pics.made} 個地方` : '', pics.twice ? `${pics.twice} 張之前放過` : '', pics.bad ? `${pics.bad} 張打不開，用手機選就可以` : '', spill ? `還有 ${spill} 張放不下，手機先清一點空間再選一次` : ''].filter(Boolean).join('，')); sync(300);
+}
+function dropPhoto(id) {
+  const v = S.photos.get(id), t = S.trips.get(v.trip); bin(v.trip, id);
+  act('刪掉一張', () => { put('photos', id, null); if (t?.cover?.id === id) { const n = photosAt(p => p.trip === v.trip)[0]; put('trips', v.trip, {...t, cover: n ? {id: n[0], auto: true, tall: n[1].h >= n[1].w} : null}); } });
+}
+const dock = () => {
+  if (pics.busy) { const p = pics.all ? Math.round(pics.done / pics.all * 100) : 0; return `<div class="work" role="status" style="--p:${p}%"><span>${pics.step === 'read' ? '看照片是哪一天、在哪裡拍的' : '把照片放進來'} ${pics.done}／${pics.all}</span><u></u><small>先別關掉這一頁，等一下就好</small></div>`; }
+  return `${status()}<div class="keys">${btn('pick', '放照片', 'go')}${btn('say', '說一段', 'flat')}</div>`;
+};
+
+const door = {busy: false, err: '', raw: ''}, agent = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(agent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, solo = () => navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
+const inside = /\bLine\//i.test(agent) ? 'LINE' : /FBA[NV]|FB_IAB/.test(agent) ? '臉書' : /Instagram/.test(agent) ? 'IG' : '', phone = matchMedia('(pointer:coarse)').matches, MOVE = phone ? '放到另一支手機或電腦' : '放到手機或另一台電腦';
+const FORM = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({name: '我的旅行', description: '手機打開旅行本用的，只能開 my-trips', target_name: REPO.split('/')[0], expires_in: 'none', contents: 'write'})}`;
+async function enter(raw) {
+  if (door.busy) return; const k = raw.match(/github_pat_\w{20,}/)?.[0]; door.raw = raw; if (!k) { door.err = !raw.trim() ? '還沒複製到東西。回 GitHub 那一頁，按那串字旁邊的複製' : /\bgh[a-z]_/.test(raw) ? '這是另一種鑰匙，能開的範圍太大。用第 1 步的按鈕重做一把' : '這串不像鑰匙。要 github_pat_ 開頭，整串都要複製到'; return render(); }
+  const was = mykey; Object.assign(door, {busy: true, err: ''}); mykey = k; clearTimeout(timer); render();
+  try {
+    await call(repo); await call(`${repo}/git/blobs`, {method: 'POST', body: {content: '', encoding: 'utf-8'}});
+    const all = await call('/user/repos?visibility=private&affiliation=owner&per_page=100').catch(() => []), others = Array.isArray(all) ? all.filter(r => r.full_name !== REPO).slice(0, 3) : [];
+    if ((await Promise.all(others.map(r => call(`/repos/${r.full_name}/contents/`).catch(() => null)))).some(Boolean)) throw oops('wide');
+  } catch (e) {
+    mykey = was; door.err = {key: 'GitHub 說沒有這把鑰匙。回去把整串重新複製一次', none: '這把鑰匙沒有選到 my-trips。回 GitHub 那一頁，照第 2 步選好再貼一次', locked: '這把鑰匙只能看，不能存。用第 1 步的按鈕重做一把，權限會先填好', wide: '這把鑰匙連你其他的東西都開得了，太大了。回 GitHub 把 Repository access 改成只選 my-trips，再貼一次', slow: 'GitHub 要我們等一下，一分鐘後再貼一次'}[e.code] ?? '現在連不上 GitHub，看一下網路再貼一次';
+    door.busy = false; return render();
+  }
+  Object.assign(door, {busy: false, raw: ''}); Object.assign(signal, {state: 'ok', text: '', until: 0}); const seen = await disk.get('kv', 'seen').catch(() => null) ?? []; later(() => disk.set('kv', 'key', k)); later(() => disk.set('kv', 'seen', [...seen, k].slice(-8))); navigator.storage?.persist?.().catch(() => {});
+  if (form?.key) shut(); toast(ready ? '鑰匙換好了' : ''); render(); sync();
+}
+const step = (n, html) => `<li data-k="step${n}"><i>${n}</i><div>${html}</div></li>`;
+const COPY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 6.750C0 5.784.784 5 1.750 5h1.500a.75.75 0 0 1 0 1.500h-1.500a.25.25 0 0 0-.250.250v7.500c0 .138.112.250.250.250h7.500a.25.25 0 0 0 .250-.250v-1.500a.75.75 0 0 1 1.500 0v1.500A1.75 1.75 0 0 1 9.250 16h-7.500A1.75 1.75 0 0 1 0 14.250z" fill="#59636e"/><path d="M5 1.750C5 .784 5.784 0 6.750 0h7.500C15.216 0 16 .784 16 1.750v7.500A1.75 1.75 0 0 1 14.250 11h-7.500A1.75 1.75 0 0 1 5 9.250zm1.750-.250a.25.25 0 0 0-.250.250v7.500c0 .138.112.250.250.250h7.500a.25.25 0 0 0 .250-.250v-7.500a.25.25 0 0 0-.250-.250z" fill="#59636e"/></svg>';
+const keySteps = () => `<ol class="steps">${step(1, `<p>到 GitHub，用你的帳號登入。名字和權限都先填好了。</p><a class="go big" href="${esc(FORM)}" target="_blank" rel="noopener">到 GitHub 做鑰匙</a>`)}
+${step(2, `<p>往下找到這一塊，選第三個，再選 <b>my-trips</b>。</p><div class="shape" aria-hidden="true"><b>Repository access</b><span class="o">Public repositories</span><span class="o">All repositories</span><span class="o on">Only select repositories</span><span class="pull">Select repositories ▾</span><span class="tick">my-trips</span></div>`)}
+${step(3, `<p>到最下面按綠色按鈕，跳出來再按一次。出現一串字，按旁邊兩張紙的圖示複製。</p><div class="shape" aria-hidden="true"><span class="green">Generate token</span><span class="code">github_pat_…<u>${COPY}</u></span></div>`)}
+${step(4, `<p>回來這裡貼上。</p>${door.busy ? '<p role="status"><b>試開看看…</b></p>' : `${btn('paste', '貼上鑰匙', 'go big')}<input id="keyin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${phone ? '或在這裡長按貼上' : '或點這裡，按 Ctrl + V'}" aria-label="鑰匙">`}${door.err ? `<p class="warn" role="alert">${esc(door.err)}</p>${/github_pat_/.test(door.raw) ? btn('reopen', '再試一次', 'flat') : ''}` : ''}`)}</ol>`;
+function keyPage() {
+  if (mykey && !door.busy && signal.state !== 'key') return `<div class="load"><p>${signal.state === 'ok' ? '拿你的旅行紀錄…' : esc(signal.text) + '，連上就會自己打開'}</p></div>`; if (!woke) return '<div class="load"><p>打開你的旅行…</p></div>';
+  return `<header class="top"><h1>我的旅行</h1><p class="sum">${HERE}第一次打開，要放一次鑰匙。之後點開就能用。</p></header><div class="body">${signal.state === 'key' ? `<p class="warn">${esc(signal.text)}</p>` : ''}
+${inside ? `<section class="tip"><b>先換到${apple ? ' Safari ' : ' Chrome '}打開</b><p>你現在是在 ${inside} 裡面看，關掉就會忘記。找「用瀏覽器開啟」，換過去再放鑰匙。</p></section>` : ''}
+${phone ? `<section class="tip"><b>電腦上已經放過鑰匙了？</b><p>在電腦打開這一頁，按「放到手機」，用這支手機的相機掃一下就好，下面都不用做。</p></section>` : ''}
+<section><h2>做一把鑰匙</h2><p class="mute">只要做一次。沒有鑰匙的人打開這一頁，什麼都看不到。</p>${keySteps()}</section></div>`;
+}
+const keyPane = () => `${head('換一把鑰匙')}<p>記過的東西都還在，換好會接著存。</p>${keySteps()}`;
+
+const site = () => location.origin + location.pathname, keyLink = () => `${site()}#k=${mykey}`;
+const phonePane = () => `${head(MOVE)}<p>用${phone ? '另一支' : ''}手機的相機對著掃，打開就能用。</p><div class="qr">${qr(keyLink())}</div><p class="warn">這張圖就是鑰匙，不要拍給別人。</p><p>要放到另一台電腦，就複製鑰匙，到那台打開這一頁貼上。</p>${btn('copykey', '複製鑰匙', 'flat big')}`;
+
+let install = null, pinned = true; addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; render(); });
+const pinTip = () => pinned || solo() || inside ? '' : !phone ? `<section class="tip"><b>接著放到手機</b><p>用手機的相機掃一下就能用，不用再做一把鑰匙。</p><div class="chips">${btn('phone', '放到手機', 'go')}${btn('nopin', '不用', '')}</div></section>`
+  : `<section class="tip"><b>把它放到手機主畫面</b><p>以後像 App 一樣點一下就開，不用找網址。</p><div class="chips">${btn('pin', '教我放', 'go')}${btn('nopin', '不用', '')}</div></section>`;
+const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M7 10.500H5V21h14V10.500h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pinPane = () => `${head('放到主畫面')}<ol class="steps">${apple ? step(1, `<p>按 Safari 的分享 <span class="icon">${SHARE}</span>。沒看到的話，先按「⋯」。</p>`) + step(2, '<p>往下滑，選<b>「加入主畫面」</b>。</p>') + step(3, '<p>右上角按<b>「加入」</b>。以後從主畫面的圖示打開。</p>') : step(1, '<p>按 Chrome 右上角的「⋮」。</p>') + step(2, '<p>選<b>「加到主畫面」</b>，再按「安裝」。</p>')}</ol>${apple ? '<p>這時候的網址裡有鑰匙，只拿來加到主畫面，不要傳給別人。</p>' : ''}${btn('pindone', '放好了', 'go big')}`;
+function clean() { if (location.hash.startsWith('#k=')) history.replaceState(null, '', location.pathname + (page.h ? '#' + page.h : '')); }
+function pin() {
+  if (!apple && install) { install.prompt(); install.userChoice.then(c => { install = null; if (c.outcome === 'accepted') unpin(); }); return; }
+  if (apple) history.replaceState(null, '', '#k=' + mykey); sheet(pinPane); const s = $('sheet'), f = form, end = () => { if (form === f && s.open) return; s.removeEventListener('close', end); clean(); }; s.addEventListener('close', end);
+}
+function unpin() { pinned = true; later(() => disk.set('kv', 'pinned', true)); shut(); render(); }
+
+function qr(text) {
+  const data = [...new TextEncoder().encode(text)], EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346], room = v => ALL[v] - EC[v] * BL[v];
+  let v = 1; while (v < 11 && room(v) < data.length + (v > 9 ? 3 : 2)) v++; if (v > 10) return ''; const size = v * 4 + 17, bits = [], put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, v > 9 ? 16 : 8); for (const b of data) put(b, 8); put(0, Math.min(4, room(v) * 8 - bits.length)); while (bits.length % 8) bits.push(0); const code = []; for (let i = 0; i < bits.length; i += 8) code.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 236; code.length < room(v); p ^= 253) code.push(p);
+  const mul = (a, b) => { let r = 0; for (let i = 7; i >= 0; i--) { r = r << 1 ^ (r >> 7) * 285; if (b >> i & 1) r ^= a; } return r; }, gen = Array(EC[v]).fill(0); gen[EC[v] - 1] = 1; for (let i = 0, root = 1; i < EC[v]; i++, root = mul(root, 2)) for (let j = 0; j < EC[v]; j++) { gen[j] = mul(gen[j], root); if (j + 1 < EC[v]) gen[j] ^= gen[j + 1]; }
+  const base = Math.floor(ALL[v] / BL[v]) - EC[v], longs = ALL[v] % BL[v], parts = []; for (let i = 0, k = 0; i < BL[v]; i++) { const d = code.slice(k, k += base + (i >= BL[v] - longs ? 1 : 0)), r = Array(EC[v]).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); gen.forEach((g, j) => { r[j] ^= mul(g, f); }); } parts.push([d, r]); }
+  const out = []; for (let i = 0; i <= base; i++) for (const [d] of parts) if (i < d.length) out.push(d[i]); for (let i = 0; i < EC[v]; i++) for (const [, r] of parts) out.push(r[i]);
+  const m = Array.from({length: size}, () => Array(size).fill(0)), fix = m.map(r => r.map(() => 0)), set = (x, y, on) => { if (x >= 0 && y >= 0 && x < size && y < size) { m[y][x] = +on; fix[y][x] = 1; } };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); } for (const [cx, cy] of [[3, 3], [size - 4, 3], [3, size - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(cx + x, cy + y, d !== 2 && d !== 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, size - 7] : [6, (size - 1) / 2, size - 7]; mid.forEach((cx, i) => mid.forEach((cy, j) => { if (!(i === 0 && j === 0 || i === 0 && j === mid.length - 1 || i === mid.length - 1 && j === 0)) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(cx + x, cy + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); }));
+  const note = mask => { let r = mask; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const b = (mask << 10 | r) ^ 21522, bit = i => b >> i & 1; for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i)); for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i)); set(8, size - 8, 1); };
+  note(0); if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const x = size - 11 + i % 3, y = Math.floor(i / 3); set(x, y, b >> i & 1); set(y, x, b >> i & 1); } }
+  let k = 0; for (let right = size - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let n = 0; n < size; n++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) === 0 ? size - 1 - n : n; if (!fix[y][x]) { m[y][x] = k < out.length * 8 ? out[k >> 3] >> 7 - (k & 7) & 1 : 0; k++; } } }
+  const MASK = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2], flip = i => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fix[y][x] && !MASK[i](x, y)) m[y][x] ^= 1; };
+  const bad = () => { let s = 0, dark = 0; for (const g of [m, m[0].map((_, x) => m.map(r => r[x]))]) for (const r of g) { const t = r.join(''); for (const q of t.match(/0{5,}|1{5,}/g) ?? []) s += q.length - 2; for (let i = 0; i + 11 <= size; i++) { const q = t.slice(i, i + 11); if (q === '10111010000' || q === '00001011101') s += 40; } } for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { dark += m[y][x]; if (x && y && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) s += 3; } return s + Math.floor(Math.abs(dark / size / size - .5) * 20) * 10; };
+  let best = [1e9, 0]; for (let i = 0; i < 8; i++) { flip(i); note(i); const s = bad(); if (s < best[0]) best = [s, i]; flip(i); } flip(best[1]); note(best[1]);
+  return `<svg viewBox="-4 -4 ${size + 8} ${size + 8}" role="img" aria-label="QR code" shape-rendering="crispEdges"><path fill="#fff" d="M-4-4h${size + 8}v${size + 8}H-4z"/><path fill="#000" d="${m.flatMap((r, y) => r.map((on, x) => on ? `M${x} ${y}h1v1h-1z` : '')).join('')}"/></svg>`;
+}
+
+let form = null;
+const X = btn('shut', '✕', 'close', 'aria-label="關掉"'), head = t => `<header><h2>${t}</h2>${X}</header>`;
+const chip = (act, text, on, more = '') => btn(act, text, '', `aria-pressed="${!!on}" ${more}`);
+const field = (c, id, f, v, ph = '') => `<input data-doc="${c}" data-id="${id}" data-f="${f}" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done">`;
+const words = (c, id, f, v, ph = '') => `<textarea data-doc="${c}" data-id="${id}" data-f="${f}" placeholder="${esc(ph)}">${esc(v)}</textarea>`;
+function sheet(f, state, focus) {
+  shut(); form = state ?? {}; pane = () => `<div class="pane">${f()}</div>`; $('sheet').showModal(); renderNow(); $('sheet').scrollTop = 0; if (focus) $('sheet').querySelector(focus)?.focus();
+}
+function shut() { const s = $('sheet'); keep(); if (s.open) s.close(); pane = form = null; $('sheetin').replaceChildren(); }
+let typing = 0, draft = null;
+function keep() {
+  clearTimeout(typing); const d = draft; draft = null; if (!d) return; const {c, id, f, value} = d, was = S[c].get(id), v = value.trim(); if (!was) return;
+  if (f === 'n' && !v) return; const next = {...was}; if (f === 'home') { if (v) next.home = {...was.home, n: v}; else delete next.home; } else if (f.startsWith('note')) next.notes = {...was.notes, [f.slice(4)]: v}; else next[f] = v;
+  if (c === 'places' && f === 'n') delete next.guess; if (JSON.stringify(next) !== JSON.stringify(was)) { put(c, id, next); render(); }
+}
+document.addEventListener('input', e => { const {doc: c, id, f} = e.target.dataset ?? {}; if (!c) return; if (draft && (draft.id !== id || draft.f !== f)) keep(); draft = {c, id, f, value: e.target.value}; clearTimeout(typing); typing = setTimeout(keep, 1200); });
+document.addEventListener('change', e => { if (e.target.dataset?.doc) keep(); });
+addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
+function choose(text, list) {
+  return new Promise(ok => { sheet(() => `${head(esc(text))}${list.map(([n, v], i) => btn('answer', esc(n), i ? 'flat big' : 'go big', `data-v="${esc(v)}"`)).join('')}`, {answer: ok}); const s = $('sheet'), f = form, end = () => { if (form === f) return; s.removeEventListener('close', end); ok(f.said ?? null); }; s.addEventListener('close', end); });
+}
+
+function stopPane() {
+  const {id} = form, v = S.places.get(id); if (!v) return head('這一站拿掉了'); const trip = tripOf(v), T = tale(trip), list = T.days.find(d => d.d === v.day)?.list ?? [], i = list.findIndex(([k]) => k === id), on = v.went === true, how = v.how ?? T.t.by, first = !T.days.some(d => d.legs.some(l => l.to === id));
+  const near = v.guess && v.at ? nearby(v.at, T.land).map(s => s[0]).filter(n => n !== v.n) : [];
+  return `${head(esc(v.n))}<label>記一句${words('places', id, 'say', v.say, '好吃嗎？好玩嗎？發生什麼事？')}</label>
+${v.home ? '' : `<label>這裡叫什麼${field('places', id, 'n', v.n)}</label>${near.length ? `<div class="line"><span>是不是這裡</span><div class="chips">${near.map(n => btn('rename', esc(n), '', `data-n="${esc(n)}"`)).join('')}</div></div>` : ''}`}
+${btn('pickto', '放照片到這一站', 'flat big', `data-id="${id}"`)}
+<div class="line"><span>有去嗎</span><div class="chips">${chip('went', '有去', on, 'data-v="1"')}${chip('went', '這次沒去', v.went === false, 'data-v=""')}</div></div>
+${T.days.length > 1 ? `<div class="line"><span>哪一天</span><div class="chips">${T.days.map(d => chip('today', d.n, d.d === v.day, `data-d="${d.d}"`)).join('')}</div></div>` : ''}
+${on && list.length > 1 ? `<div class="line"><span>這天的第 ${i + 1} 個，共 ${list.length} 個</span><div class="chips">${btn('move', '往前', '', `data-v="-1" ${i < 1 ? 'disabled' : ''}`)}${btn('move', '往後', '', `data-v="1" ${i > list.length - 2 ? 'disabled' : ''}`)}</div></div>` : ''}
+${on && !first ? `<div class="line"><span>怎麼到這裡的</span><div class="chips">${Object.entries(HOW).map(([k, n]) => chip('sethow', n, k === how, `data-v="${k}"`)).join('')}</div></div>` : ''}
+<div class="line"><span>${v.home ? '' : esc(v.at ? where(v.at, T.land) : '地圖上還沒有位置')}</span><div class="chips">${v.home ? '' : btn('aim', v.at ? '改位置' : '在地圖上標位置')}${on && !v.home ? chip('bed', '那晚住這裡', v.bed) + chip('via', '只是經過', v.via) : ''}${v.at ? `<a href="${esc(/^https:\/\//.test(v.url) ? v.url : `https://www.google.com/maps/search/?api=1&query=${v.at[1]},${v.at[0]}`)}" target="_blank" rel="noopener">Google 地圖</a>` : ''}${btn('drop', '拿掉這一站')}</div></div>`;
+}
+const howPane = () => { const v = S.places.get(form.id); return `${head(`怎麼到「${esc(v.n)}」`)}<div class="chips">${Object.entries(HOW).map(([k, n]) => chip('sethow', n, k === (v.how ?? S.trips.get(tripOf(v)).by), `data-v="${k}"`)).join('')}</div>`; };
+
+function findSpots(q, T) {
+  q = same(q); if (!q) return []; const rate = n => { n = same(n); return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : q.includes(n) && n.length > 1 ? 3 : 9; };
+  const all = [...(T.land?.guide?.sights ?? []).map(s => [s.n, '景點', ...s.at, s.id]), ...(T.land?.names ?? []), ...(T.zone && T.zone !== 'TWN' ? (CITIES ?? []).filter(c => c[1] === T.zone).map(c => [c[0], '城市', c[2], c[3]]) : [])];
+  return all.map(s => [rate(s[0]) + (s[4] ? -.2 : 0) + s[0].length / 100, s]).filter(x => x[0] < 8).sort((a, b) => a[0] - b[0]).map(x => x[1]).filter((s, i, l) => l.findIndex(o => same(o[0]) === same(s[0]) && kmTo([o[2], o[3]], [s[2], s[3]]) < .5) === i).slice(0, 7);
+}
+function addPane() {
+  const T = tale(page.trip), q = form.q ?? '', d = T.days.find(d => d.d === form.d), found = findSpots(q, T), plan = ahead(T.t, d), left = q || plan ? [] : T.left.filter(([, v]) => v.went === false).slice(0, 8);
+  return `${head(`${d.n}，${plan ? '想去哪裡' : '還去了哪裡'}`)}<label>名字<input data-in="q" value="${esc(q)}" placeholder="店名、景點、什麼都可以" autocomplete="off" enterkeyhint="done"></label>
+${q.trim() ? `<ul class="pick">${found.map((s, i) => `<li>${btn('addthis', `<b>${esc(s[0])}</b><small>${esc([s[1], where([s[2], s[3]], T.land)].filter(Boolean).join('，'))}</small>`, '', `data-i="${i}"`)}</li>`).join('')}<li>${btn('addthis', `<b>就叫「${esc(q.trim())}」</b><small>位置之後再標</small>`)}</li></ul>` : left.length ? `<div class="line"><span>原本想去的，後來有去？</span><div class="chips">${left.map(([k, v]) => btn('did', esc(v.n), '', `data-id="${k}" data-d="${form.d}"`)).join('')}</div></div>` : ''}`;
+}
+
+const NEXT = /^(然後|接著|後來|再來|再去|最後|之後|隔天|早上|上午|中午|下午(?!茶)|傍晚|晚上|半夜|回程|回來)/;
+function overlap(a, b) { let best = ''; for (let i = 0; i < a.length; i++) for (let j = i + best.length + 1; j <= a.length && b.includes(a.slice(i, j)); j++) best = a.slice(i, j); return best; }
+function saidWhere(text, T, here) {
+  const area = (TW?.county.get(T.area)?.towns ?? []).concat(TW?.county.get(T.area) ?? []).map(u => same(u.n)), q = same(text), hits = here.map(s => [overlap(same(s.n), q), s]).filter(x => !area.some(n => n.startsWith(x[0]))).filter(x => x[0].length > 1).sort((a, b) => b[0].length - a[0].length), top = hits[0]; if (top && !here.some(s => s !== top[1] && same(s.n).includes(top[0]))) return top[1];
+  const l = [...(T.land?.guide?.sights ?? []).map(s => s.n), ...(T.land?.names ?? []).filter(x => x[0].length > 2).map(x => x[0])].filter(n => q.includes(same(n))).sort((a, b) => b.length - a.length)[0]; return l ? {n: l} : null;
+}
+function sayPane() {
+  const T = tale(page.trip), f = form;
+  if (f.told) return `${head('分好了，看一下對不對')}<p>放錯站的，點上面的站名改。</p><ul class="told">${f.told.map((x, i) => `<li data-k="t${x.k}"><button class="tag${x.n ? '' : ' none'}" data-do="retell" data-i="${i}" aria-expanded="${f.at === i}">${esc(x.n || (f.d === 'all' ? '整趟' : '這天，不分站'))}${x.n && !x.id ? '（新的一站）' : ''}</button>${btn('untold', '✕', 'close', `data-i="${i}" aria-label="不要這一段"`)}${f.at === i ? `<div class="chips">${T.days.filter(d => f.d === 'all' || d.d === f.d).flatMap(d => d.list).map(([id, v]) => chip('tellto', esc(v.n), x.id === id, `data-id="${id}"`)).join('')}${chip('tellto', f.d === 'all' ? '整趟，不分站' : '這天，不分站', !x.n)}</div>` : ''}<textarea data-told="${i}" data-f="say" aria-label="說了什麼">${esc(x.say)}</textarea></li>`).join('')}</ul>${btn('saytold', '記下來', 'go big')}${btn('sayagain', '回去改', 'text')}`;
+  return `${head('說一段')}<p>想到什麼就說什麼，講到哪一站就會放到哪一站。按鍵盤上的麥克風，用講的就好。</p><textarea data-in="text" aria-label="說一段" style="min-height:170px" placeholder="早上在老街喝到很濃的豆漿。下午走了一段山路，風景很好，晚上的夜市最好逛">${esc(f.text)}</textarea>
+${T.days.length > 1 ? `<div class="line"><span>說的是</span><div class="chips">${T.days.map(d => chip('sayday', d.n, f.d === d.d, `data-d="${d.d}"`)).join('')}${chip('sayday', '整趟', f.d === 'all', 'data-d="all"')}</div></div>` : ''}
+${f.err ? `<p class="warn">${esc(f.err)}</p>` : ''}${btn('saygo', '分到每一站', 'go big')}${btn('sayall', f.d === 'all' ? '不用分，寫在這趟的「最難忘的」' : '不用分，整段放在這天', 'text')}`;
+}
+function split() {
+  const f = form, T = tale(page.trip), text = (f.text ?? '').trim(); if (!text) { f.err = '先說一段'; return render(); }
+  const here = T.days.filter(d => f.d === 'all' || d.d === f.d).flatMap(d => d.list.map(([id, v]) => ({id, n: v.n, day: d.d}))), told = [];
+  for (const bit of text.replace(/([^。！？!?；;，,、\s一整個半每這那當天日午晚])(?=(然後|接著|後來|下午(?!茶)|晚上|中午|傍晚)[^。！？!?；;，,、\s]{2})/g, '$1\n').replace(/([天日午晚])(?=(然後|接著|後來|晚上的)[^。！？!?；;，,、\s]{2})/g, '$1\n').match(/[^。！？!?；;，,、\s]+[。！？!?；;，,、\s]*/g) ?? []) {
+    const hit = saidWhere(bit, T, here), now = told.at(-1), fresh = NEXT.test(bit); if (!now || fresh && (now.hit || now.fresh) || hit && (now.hit ? hit.n !== now.hit.n : /[。！？!?\n]\s*$/.test(now.say))) told.push({k: told.length, say: bit, hit, fresh}); else { now.say += bit; now.hit ??= hit; }
+  }
+  const out = []; for (const x of told) { const last = out.at(-1), say = x.say.replace(/[，,、\s]+$/, m => /\n/.test(m) ? '\n' : '，'); if (last && (x.hit?.n ?? '') === last.n && (x.hit || !x.fresh)) last.say += say; else out.push({k: x.k, id: x.hit?.id ?? null, n: x.hit?.n ?? '', day: x.hit?.day ?? f.d, say}); }
+  for (const x of out) x.say = x.say.trim().replace(/，$/, '。'); if (!out.some(x => x.n)) { f.err = '沒有聽到是哪一站。講到店名或景點的名字就分得開，或先整段放著'; return render(); } f.err = ''; f.told = out; f.at = null; $('sheetin').replaceChildren(); render(); $('sheet').scrollTop = 0;
+}
+function tellAll() {
+  const {told, d: said} = form, trip = page.trip, T = tale(trip); let made = 0; shut();
+  act('', () => { for (const x of told) {
+    const say = x.say.trim(), join = old => [old, say].filter(Boolean).join('\n'); if (!say) continue; const t = S.trips.get(trip), d = x.day === 'all' ? '1' : x.day, plan = ahead(t, T.days.find(q => q.d === d)) ? {} : {went: true}, v = x.id && S.places.get(x.id);
+    if (v) put('places', x.id, {...v, ...plan, day: v.day ?? d, say: join(v.say)}); else if (!x.n) put('trips', trip, said === 'all' ? {...t, memo: join(t.memo)} : {...t, notes: {...t.notes, [said]: join(t.notes?.[said])}});
+    else { const s = findSpots(x.n, T).find(s => same(s[0]) === same(x.n)), id = s?.[4] && !S.places.has(s[4]) ? s[4] : uid('x'); made++; put('places', id, {trip, n: x.n, at: s ? [s[2], s[3]] : null, ...plan, day: d, ord: tailOrd(trip, d), say, ...(isRide(x.n) ? {via: true} : {})}); }
+  } }); toast(made ? `記好了，新加了 ${made} 個地方` : '記好了', '復原', () => undo(past.at(-1)));
+}
+const tailOrd = (trip, d) => { const l = stops(trip, d), k = l.length && l.at(-1)[1].via && l.length > 1 ? l.length - 1 : l.length; return ordAt(trip, d, k); };
+
+function factPane() {
+  const id = page.trip, t = S.trips.get(id), {f} = form;
+  if (f === 'by') return `${head('大部分怎麼移動')}<div class="chips">${Object.entries(HOW).map(([k, n]) => chip('fact2', n, t.by === k, `data-v="${k}"`)).join('')}</div><p>中間有一段不一樣，點那一站上面寫幾公里的那行字，可以單獨改。</p>`;
+  if (f === 'who') { const old = [...new Set(trips().map(([, t]) => t.who).filter(w => w && w !== t.who))].slice(0, 8); return `${head('跟誰去')}<label>名字或稱呼${field('trips', id, 'who', t.who, '家人、朋友、自己一個人')}</label>${old.length ? `<div class="chips">${old.map(w => btn('fact2', esc(w), '', `data-v="${esc(w)}"`)).join('')}</div>` : ''}`; }
+  if (f === 'best') return `${head('最好吃的')}<label>哪一家、哪一道${words('trips', id, 'best', t.best, '牛肉麵，湯很濃、肉很嫩')}</label><div class="chips">${tale(id).days.flatMap(d => d.list).filter(([, v]) => count(v)).map(([, v]) => chip('fact2', esc(v.n), t.best === v.n, `data-v="${esc(v.n)}"`)).join('')}</div>`;
+  return `${head('最難忘的')}<label>下次翻到想看到的那一刻${words('trips', id, 'memo', t.memo, '用講的也可以，按鍵盤上的麥克風')}</label>`;
+}
+const notePane = () => `${head(`${tale(page.trip).days.find(d => d.d === form.d).n}`)}<label>這天發生的事${words('trips', page.trip, 'note' + form.d, S.trips.get(page.trip).notes?.[form.d])}</label>`;
+function setPane() {
+  const id = page.trip, t = S.trips.get(id), m = form.month ?? t.from?.length === 7;
+  return `${head('改這一趟')}<label>名字${field('trips', id, 'n', t.n)}</label>
+<div class="line"><span>日期${m ? '（只記得年月）' : ''}</span>${m ? monthRow(t.from) : `<div class="two"><input type="date" id="d1" aria-label="哪天去" value="${t.from?.length === 10 ? t.from : ''}"><input type="date" id="d2" aria-label="哪天回" value="${t.to ?? (t.from?.length === 10 ? t.from : '')}"></div>`}<div class="chips">${btn('dates', '改成這個日期')}${btn('month', m ? '我記得哪幾天' : '只記得年月')}</div></div>
+<label>住哪裡<small>每天的路線會從這裡出發、回到這裡。換地方住的話，在那一站按「那晚住這裡」。</small>${field('trips', id, 'home', t.home?.n, '民宿或飯店的名字')}</label>
+${t.home ? `<div class="chips">${btn('aimhome', t.home.at ? '改住的位置' : '在地圖上標住的位置')}</div>` : ''}
+<div class="chips">${btn('dropall', '拿掉這一趟')}</div>`;
+}
+const monthRow = v => { const y = new Date().getFullYear(), [a, b] = (v || `${y}-01`).split('-'); return `<div class="two"><select id="m1" aria-label="哪一年">${Array.from({length: 70}, (_, i) => `<option ${y + 1 - i === +a ? 'selected' : ''}>${y + 1 - i}</option>`).join('')}</select><select id="m2" aria-label="哪個月">${Array.from({length: 12}, (_, i) => `<option value="${p2(i + 1)}" ${i + 1 === +b ? 'selected' : ''}>${i + 1} 月</option>`).join('')}</select></div>`; };
+
+const KNOWN = {墾丁: '恆春鎮', 日月潭: '魚池鄉', 太魯閣: '秀林鄉', 九份: '瑞芳區', 清境: '仁愛鄉', 合歡山: '仁愛鄉', 小琉球: '琉球鄉', 馬祖: 'TW-LIE', 金門: 'TW-KIN', 澎湖: 'TW-PEN', 溪頭: '鹿谷鄉', 知本: '卑南鄉', 平溪: '平溪區', 野柳: '萬里區', 拉拉山: '復興區', 北投: '北投區', 淡水: '淡水區', 鹿港: '鹿港鎮', 池上: '池上鄉', 礁溪: '礁溪鄉'};
+function guess(q) {
+  q = same(q); if (q.length < 2 || !TW) return []; const out = [], add = (code, n, ll) => { if (!out.some(o => o.code === code && o.n === n)) out.push({code, n, at: ll}); }, tw = u => TW.z.ll(u.p);
+  for (const [k, c] of Object.entries(KNOWN)) if (q.includes(k)) { const u = TW.county.get(c) ?? TW.towns.find(t => t.n === c); if (u) add(u.code, u.par ? `${short(TW.county.get(u.par).n)}${u.n}` : u.n, tw(u)); }
+  for (const c of TW.counties) if (q.includes(same(short(c.n)))) add(c.code, c.n, tw(c));
+  for (const t of TW.towns) { const n = same(t.n); if (q.includes(n) || n.length > 2 && q.includes(n.slice(0, -1)) && !TW.counties.some(c => same(c.n).startsWith(n.slice(0, -1)))) add(t.code, `${short(TW.county.get(t.par).n)}${t.n}`, tw(t)); }
+  if (WORLD) { const z = zone('W'); for (const u of WORLD.list) if (u.n.length > 1 && u.code !== 'TWN' && q.includes(same(u.n))) add(u.code, u.n, z.ll(u.p));
+    for (const c of (CITIES ?? [])) { if (c[1] === 'TWN') continue; const n = short(same(c[0])); if (n.length > 1 && q.includes(n)) add(c[1], `${WORLD.by.get(c[1])?.n ?? ''}${c[0]}`, [c[2], c[3]]); } }
+  return out.slice(0, 5);
+}
+function newPane() {
+  const f = form, l = f.code ? [] : guess(f.n ?? ''), i = Math.min(f.i ?? 0, l.length - 1);
+  return `${head('新的一趟')}${btn('picknew', '選照片，自動排好', 'go big')}<p>選這趟拍的照片就好。哪幾天、去了哪裡、先後順序，都照照片排。</p><div class="or">沒有照片，自己寫</div>
+<label>去哪裡<input data-in="n" value="${esc(f.n)}" placeholder="花蓮、京都、阿嬤家" autocomplete="off" enterkeyhint="done"></label>
+${l.length ? `<div class="line"><span>在地圖上的</span><div class="chips">${l.map((g, k) => chip('newat', esc(g.n), k === i, `data-i="${k}"`)).join('')}${chip('newat', '都不是', i < 0, 'data-i="-1"')}</div></div>` : ''}
+<div class="line"><span>什麼時候</span>${f.month ? monthRow() : `<div class="two"><label><small>哪天去</small><input type="date" id="d1"></label><label><small>哪天回</small><input type="date" id="d2"></label></div>`}<div class="chips">${btn('month', f.month ? '我記得哪幾天' : '只記得年月')}</div></div>
+${f.err ? `<p class="warn">${esc(f.err)}</p>` : ''}${btn('make', '開始記', 'flat big')}`;
+}
+function dates() {
+  if ($('m1')) return {from: `${$('m1').value}-${$('m2').value}`}; let a = $('d1')?.value, b = $('d2')?.value; if (!a && !b) return {}; a ||= b; b ||= a; if (a > b) [a, b] = [b, a]; if (gap(a, b) > 89) return null; return {from: a, to: b};
+}
+
+const POP = 'JPN KOR CHN HKG MAC THA VNM SGP MYS IDN PHL KHM MMR IND NPL TUR ARE EGY USA CAN GBR FRA DEU ITA ESP NLD BEL CHE AUT CZE GRC AUS NZL PLW GUM'.split(' ');
+function tickPane() {
+  const v = visited(), tw = view.atlas === 'tw', q = same(form.q ?? ''), l = tw ? TW.counties : !WORLD ? [] : q ? WORLD.list.filter(u => same(u.n).includes(q)) : [...POP.map(c => WORLD.by.get(c)).filter(Boolean), ...WORLD.list.filter(u => v.zones.has(u.code) && !POP.includes(u.code) && u.code !== 'TWN')], on = u => tw ? v.counties.has(u.code) : v.zones.has(u.code);
+  return `${head(tw ? '以前去過哪些縣市' : '以前去過哪些國家')}<p>點一下就變黃色。有旅行紀錄的會自己亮。</p>${tw ? '' : `<input data-in="q" value="${esc(form.q)}" placeholder="找其他國家" aria-label="找國家" autocomplete="off">`}<div class="chips">${l.map(u => v.own.has(u.code) ? `<button aria-pressed="true" disabled>${esc(u.n)}</button>` : chip('been', esc(u.n), on(u), `data-id="${u.code}" data-n="${esc(u.n)}"`)).join('')}</div>`;
+}
+function movePane() {
+  const v = S.photos.get(form.id); if (!v) return head('照片刪掉了'); const T = tale(v.trip), rest = restOf(form.id);
+  return `${head('這張是在哪裡拍的')}${rest.length > 1 ? `<div class="chips">${chip('moveall', '只有這張', !form.all, 'data-v=""')}${chip('moveall', `這張和後面還沒分的，共 ${rest.length} 張`, form.all, 'data-v="1"')}</div>` : ''}${T.days.map(d => `<div class="line"><span>${d.n}</span><div class="chips">${d.list.map(([k, p]) => chip('moveto', esc(p.n), k === v.place, `data-id="${k}" data-d="${d.d}"`)).join('')}${chip('moveto', '這天，不分站', v.day === d.d && !v.place, `data-d="${d.d}"`)}</div></div>`).join('')}`;
+}
+const restOf = id => { const v = S.photos.get(id), l = photosAt(p => p.trip === v.trip && p.day === v.day && !S.places.has(p.place)).map(([k]) => k), i = l.indexOf(id); return i < 0 ? [id] : l.slice(i); };
+
+const cross = '<svg class="aim" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="none" stroke="#17222a" stroke-width="6"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#17222a" stroke-width="6"/><circle cx="32" cy="32" r="13" fill="none" stroke="#f6c04a" stroke-width="3"/><path d="M32 3v17M32 44v17M3 32h17M44 32h17" stroke="#f6c04a" stroke-width="3"/></svg>';
+function mapPart(id, close) {
+  const T = tale(id), a = view.aim;
+  return `<div class="views">${a ? `<span>拖地圖，把十字對準${a.home ? '住的地方' : `「${esc(a.n)}」`}</span>${btn('aimok', '標在這裡', 'go')}${btn('aimno', '取消')}` : viewsBar(T) + (close ? btn('unbig', '關掉') : '')}</div><div class="stage"><div class="chart" data-chart="live:${id}" data-live data-keep></div>${zoomers}${a ? cross : pinCard(T)}</div>`;
+}
+function openBig(id, at, aim) {
+  shut(); Object.assign(view, {at, sel: null, aim: aim ?? null}); if (!wide.matches || page.at !== 'trip') openPane(() => mapPart(id, true)); renderNow(); if (aim?.at) setTimeout(() => { const c = live(); c?.near(c.scene?.z.xy(aim.at) ?? [0, 0], 60); }, 60);
+}
+function openPane(f) { bigPane = f; const b = $('big'); if (!b.open) { $('bigin').replaceChildren(); b.showModal(); } }
+const live = () => (($('big').open ? $('big') : app).querySelector('[data-live]'))?._c;
+const closeBig = () => { view.aim = null; if ($('big').open) $('big').close(); };
+function aimScene(id) {
+  if (!TW) return null; const T = tale(id), at = view.aim?.at; if (T.z && (T.zone === 'TWN' || T.nation)) return null;
+  return {z: TW.z, key: 'aim' + id, sig: 'aim' + turn, box: hug(TW.counties.filter(c => !['TW-KIN', 'TW-LIE'].includes(c.code)).map(c => c.box)), lines: 'county', names: [...TW.counties.map(c => ({n: c.n, p: c.p, size: 15, to: 3.2, move: true})), ...TW.towns.map(t => ({n: t.n, p: t.p, size: 14, from: 3.2, move: true}))], far: .5};
+}
+
+let reel = null;
+function photoList(trip) { const T = tale(trip), l = []; for (const d of T.days) { for (const [k] of d.list) l.push(...photosAt(p => p.place === k)); l.push(...photosAt(p => p.trip === trip && p.day === d.d && !d.list.some(([k]) => k === p.place))); } const had = new Set(l.map(p => p[0])); return [...l, ...photosAt(p => p.trip === trip).filter(p => !had.has(p[0]))].map(p => p[0]); }
+function lookAt(id) {
+  const list = photoList(S.photos.get(id)?.trip ?? page.trip); if (!list.includes(id)) return; reel = {list, i: list.indexOf(id)}; const v = $('view');
+  $('viewin').innerHTML = `${btn('unview', '✕', 'shut', 'aria-label="關掉"')}<div class="reel" tabindex="0" aria-label="左右滑看照片">${list.map(k => `<figure data-id="${k}"></figure>`).join('')}</div><div class="cap"></div>`;
+  if (!v.open) v.showModal(); const r = v.querySelector('.reel'); r.scrollLeft = r.clientWidth * reel.i; r.focus(); let t = 0; r.onscroll = () => { t ||= requestAnimationFrame(() => { t = 0; const i = Math.round(r.scrollLeft / r.clientWidth); if (reel && i !== reel.i) { reel.i = i; caption(); } }); }; caption();
+}
+function caption() {
+  if (!reel || !$('view').open) return; const v = $('view'), figs = v.querySelectorAll('figure'); reel.list.forEach((k, i) => { const f = figs[i], p = S.photos.get(k), near = Math.abs(i - reel.i) < 3; if (near && p && !f.firstChild) f.innerHTML = pic(pathOf(p.trip, k), `alt="${esc(p.say ?? '')}"`); else if (!near && f.firstChild) f.replaceChildren(); });
+  pictures(); const id = reel.list[reel.i], p = S.photos.get(id); if (!p) return; const T = tale(p.trip), d = T.days.find(d => d.d === p.day), at = S.places.get(p.place)?.n;
+  fill(v.querySelector('.cap'), `<p>${[at, d?.n, p.t?.slice(11, 16)].filter(Boolean).map(esc).join('，') || '還不知道是哪一天'}，第 ${reel.i + 1}／${reel.list.length} 張</p>${p.say ? `<p class="said">${esc(p.say)}</p>` : ''}<div class="chips">${btn('psay', p.say ? '改這句話' : '寫一句')}${btn('pmove', '換地方')}${T.t.cover?.id === id ? '<button aria-pressed="true" disabled>封面</button>' : btn('pcover', '當封面')}${btn('pdrop', '刪掉')}</div>`);
+}
+
+const edit = (c, id, text, change) => { const was = S[c].get(id); if (was) act(text, () => put(c, id, Object.fromEntries(Object.entries({...was, ...change}).filter(([, v]) => v !== undefined)))); };
+let picking = null;
+const pickFiles = to => { picking = to; const p = $('pick'); p.value = ''; p.click(); };
+$('pick').addEventListener('change', e => { const f = [...e.target.files]; if (f.length) take(f, picking ?? {}); });
+const DO = {
+  atlas: d => { view.atlas = d.v; if (d.v === 'w') loadWorld().then(render, () => toast('世界地圖沒載入，看一下網路')); render(); },
+  home: () => go(''), trip: d => go('t-' + d.id), area: d => go('a-' + d.id), shut, unbig: closeBig, unview: () => $('view').close(),
+  tick: () => { if (view.atlas === 'w') loadWorld().then(render, () => {}); sheet(tickPane); }, been: d => toggleBeen(d.id, d.n),
+  zin: () => live()?.zoom(1.8), zout: () => live()?.zoom(1 / 1.8), look: d => { view.at = d.v; view.sel = null; render(); },
+  map: d => openBig(d.id, d.v || 'all'), bigarea: d => { openPane(() => `<div class="views"><span>點一塊，標成以前去過</span>${btn('unbig', '關掉')}</div><div class="stage"><div class="chart" data-chart="area:${d.id}:b" data-live data-keep></div>${zoomers}</div>`); renderNow(); },
+  see: d => { closeBig(); view.sel = null; renderNow(); $('s-' + d.id)?.scrollIntoView({block: 'center', behavior: still.matches ? 'auto' : 'smooth'}); },
+  pick: () => pickFiles({trip: page.trip}), pickto: d => pickFiles({trip: tripOf(S.places.get(d.id)), place: d.id}), picknew: () => pickFiles({}), answer: d => { form.said = d.v; shut(); },
+  say: () => { const T = tale(page.trip), now = T.days.find(d => d.date === today()), old = over(T.t); sheet(sayPane, {text: '', d: now?.d ?? (old && T.days.length > 1 ? 'all' : T.days[0].d)}, 'textarea'); },
+  sayday: d => { form.d = d.d; render(); }, saygo: split, saytold: tellAll, retell: d => { form.at = form.at === +d.i ? null : +d.i; render(); }, tellto: d => { const x = form.told[form.at], v = d.id && S.places.get(d.id); Object.assign(x, {id: d.id ?? null, n: v?.n ?? '', day: v?.day ?? form.d}); form.at = null; render(); }, sayagain: () => { form.told = null; $('sheetin').replaceChildren(); render(); },
+  untold: d => { form.told.splice(+d.i, 1); form.at = null; if (!form.told.length) form.told = null; $('sheetin').replaceChildren(); render(); },
+  sayall: () => { const f = form, text = (f.text ?? '').trim(), t = S.trips.get(page.trip); if (!text) { f.err = '先說一段'; return render(); } shut(); f.d === 'all' ? edit('trips', page.trip, '記好了', {memo: [t.memo, text].filter(Boolean).join('\n')}) : edit('trips', page.trip, '記好了', {notes: {...t.notes, [f.d]: [t.notes?.[f.d], text].filter(Boolean).join('\n')}}); },
+  note: d => sheet(notePane, {d: d.d}, 'textarea'), stop: d => { closeBig(); sheet(stopPane, {id: d.id}); }, how: d => sheet(howPane, {id: d.id}),
+  sethow: d => { const v = S.places.get(form.id), only = pane && !$('sheetin').querySelector('label'); edit('places', form.id, only ? '改好了' : '', {how: d.v === S.trips.get(tripOf(v)).by ? undefined : d.v}); if (only) shut(); },
+  went: d => { const v = S.places.get(form.id); edit('places', form.id, d.v ? `有去${v.n}` : `${v.n}留到下次`, {went: !!d.v, day: v.day ?? '1'}); }, here: d => { const v = S.places.get(d.id), l = stops(tripOf(v), v.day).filter(([k, w]) => k !== d.id && w.went === true); edit('places', d.id, `到了${v.n}`, {went: true, ord: l.length ? Math.max(v.ord ?? 0, l.at(-1)[1].ord + .01) : v.ord}); },
+  did: d => { const v = S.places.get(d.id), day = d.d ?? v.day ?? '1'; shut(); edit('places', d.id, `${v.n}有去`, {went: true, day, ord: d.d && d.d !== v.day ? tailOrd(tripOf(v), day) : v.ord}); },
+  today: d => { const v = S.places.get(form.id); act('', () => { put('places', form.id, {...v, day: d.d, ord: tailOrd(tripOf(v), d.d)}); for (const [k, p] of photosAt(p => p.place === form.id)) put('photos', k, {...p, day: d.d}); }); },
+  move: d => { const v = S.places.get(form.id), T = tale(tripOf(v)), all = T.days.find(x => x.d === v.day).list.map(([k]) => k), i = all.indexOf(form.id), rest = stops(tripOf(v), v.day).filter(([k]) => k !== form.id), next = all[i + +d.v], j = rest.findIndex(([k]) => k === next); if (j >= 0) edit('places', form.id, '', {ord: ordAt(tripOf(v), v.day, +d.v > 0 ? j + 1 : j, form.id)}); },
+  via: () => { const v = S.places.get(form.id); edit('places', form.id, '', {via: v.via ? undefined : true}); },
+  bed: () => { const v = S.places.get(form.id); edit('places', form.id, '', {bed: v.bed ? undefined : true}); }, rename: d => { const {id} = form; $('sheetin').replaceChildren(); edit('places', id, '', {n: d.n, guess: undefined}); },
+  aim: () => { const {id} = form, v = S.places.get(id), trip = tripOf(v); openBig(trip, 'all', {c: 'places', id, n: v.n, at: v.at}); }, aimhome: () => { const t = S.trips.get(page.trip); openBig(page.trip, 'all', {c: 'trips', id: page.trip, home: true, at: t.home.at}); },
+  aimok: () => { const at = live()?.at(), a = view.aim; if (!at) return; closeBig(); a.home ? edit('trips', a.id, '位置標好了', {home: {...S.trips.get(a.id).home, at}}) : edit('places', a.id, '位置標好了', {at}); }, aimno: () => { closeBig(); render(); },
+  drop: () => { const {id} = form, v = S.places.get(id); shut(); act(`拿掉${v.n}`, () => { for (const [k, p] of photosAt(p => p.place === id)) put('photos', k, {...p, place: null}); put('places', id, null); }); },
+  add: d => sheet(addPane, {d: d.d, q: ''}, 'input'),
+  addthis: d => { const T = tale(page.trip), q = form.q.trim(), s = d.i ? findSpots(form.q, T)[+d.i] : null, day = form.d, had = s?.[4] && S.places.get(s[4]), id = s?.[4] && (!had || tripOf(had) === page.trip && had.went !== true) ? s[4] : uid('x'), n = s?.[0] ?? q; shut(); act('', () => put('places', id, {trip: page.trip, n, at: s ? [s[2], s[3]] : null, ...(ahead(T.t, T.days.find(x => x.d === day)) ? {} : {went: true}), day, ord: tailOrd(page.trip, day), ...(isRide(n) ? {via: true} : {})})); s ? toast(`加了${n}`, '寫一句', () => sheet(stopPane, {id}, 'textarea')) : toast(`加了${n}`, '在地圖上標', () => openBig(page.trip, 'all', {c: 'places', id, n})); $('s-' + id)?.scrollIntoView({block: 'center', behavior: still.matches ? 'auto' : 'smooth'}); },
+  sight: d => { const s = tale(page.trip).land.guide.sights.find(s => s.id === d.id), v = S.places.get(d.id), on = v?.went === 'before'; act(on ? `${s.n}：還沒去過` : `${s.n}：去過`, () => put('places', d.id, on ? v.day ? {...v, went: false} : null : v ? {...v, went: 'before'} : {trip: page.trip, n: s.n, at: s.at, went: 'before'})); },
+  looseday: d => { const l = photosAt(p => p.trip === page.trip && !p.day); act(`${l.length} 張放到這一天`, () => { for (const [k, p] of l) put('photos', k, {...p, day: d.d}); }); },
+  fact: d => sheet(factPane, {f: d.f}, d.f === 'by' ? null : 'input,textarea'), fact2: d => { const {f} = form; shut(); edit('trips', page.trip, '記好了', {[f]: d.v}); }, set: () => sheet(setPane), month: () => { form.month = !(form.month ?? S.trips.get(page.trip)?.from?.length === 7); render(); },
+  dates: () => {
+    const id = page.trip, t = S.trips.get(id), d = dates(); if (!d?.from) return toast(d ? '還沒選日期' : '一趟最多 90 天'); const move = t.from?.length === 10 && d.from.length === 10 && d.to === t.to ? gap(d.from, t.from) : 0, n = d.from.length === 10 ? gap(d.from, d.to) + 1 : 90;
+    act('日期改好了', () => { put('trips', id, {...t, from: d.from, to: d.to ?? null}); if (move) for (const c of ['places', 'photos']) for (const [k, v] of [...S[c]]) if (tripOf(v) === id && v.day) put(c, k, {...v, day: String(Math.min(n, Math.max(1, +v.day + move)))}); });
+  },
+  dropall: () => { const id = page.trip, t = S.trips.get(id); shut(); go(''); act(`拿掉「${t.n}」，在首頁最下面可以找回來`, () => put('trips', id, {...t, gone: true})); }, bring: d => edit('trips', d.id, '放回來了', {gone: undefined}),
+  new: d => { loadWorld().then(render, () => {}); file('cities.json').then(c => { CITIES = c; render(); }, () => {}); sheet(newPane, {n: d.n ?? '', code: d.id}); }, newat: d => { form.i = +d.i; render(); },
+  make: () => {
+    const f = form, n = (f.n ?? '').trim(), d = dates(), l = f.code ? [] : guess(n), g = l[Math.min(f.i ?? 0, l.length - 1)]; if (!n) { f.err = '寫一下去哪裡'; return render(); } if (!d) { f.err = '一趟最多 90 天'; return render(); }
+    const at = f.code ? TW.county.has(f.code) ? TW.z.ll(TW.county.get(f.code).p) : zone('W').ll(WORLD.by.get(f.code).p) : g?.at, id = tripId(d.from); shut(); act('', () => put('trips', id, {n, ...d, ...(at ? {at, area: f.code || g.code} : {})})); go('t-' + id);
+  },
+  photo: d => lookAt(d.id), psay: () => { const id = reel.list[reel.i]; sheet(() => `${head('這張照片')}<label>寫一句${words('photos', id, 'say', S.photos.get(id)?.say)}</label>`, {}, 'textarea'); }, pmove: () => sheet(movePane, {id: reel.list[reel.i]}), moveall: d => { form.all = !!d.v; render(); },
+  moveto: d => { const {id, all} = form, l = all ? restOf(id) : [id], n = d.id ? S.places.get(d.id).n : '這一天'; shut(); act(`${l.length} 張放到${n}`, () => { for (const k of l) put('photos', k, {...S.photos.get(k), day: d.d, place: d.id ?? null}); }); },
+  pcover: () => { const id = reel.list[reel.i], p = S.photos.get(id); edit('trips', p.trip, '換成這張封面', {cover: {id}}); },
+  pdrop: () => { const id = reel.list[reel.i]; dropPhoto(id); reel.list.splice(reel.i, 1); if (!reel.list.length) return $('view').close(); lookAt(reel.list[Math.min(reel.i, reel.list.length - 1)]); },
+  reopen: () => enter(door.raw), rekey: () => { door.err = ''; sheet(keyPane, {key: true}); }, paste: () => { navigator.clipboard?.readText ? navigator.clipboard.readText().then(enter, () => { $('keyin')?.focus(); door.err = '手機沒有讓我貼。在下面的格子長按，選「貼上」'; render(); }) : $('keyin')?.focus(); },
+  phone: () => { if (!phone && !pinned) { pinned = true; later(() => disk.set('kv', 'pinned', true)); } sheet(phonePane); }, copykey: () => navigator.clipboard.writeText(mykey).then(() => toast('鑰匙複製好了，只貼在自己的電腦'), () => toast('這個瀏覽器不能複製')), pin, pindone: unpin, nopin: unpin,
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-do]'); if (b) { if (!b.disabled) DO[b.dataset.do]?.(b.dataset); return; }
+  if (e.target === $('sheet')) shut();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'keyin') { const {value} = e.target; if (value.length > 19 || e.inputType === 'insertFromPaste') { e.target.value = ''; enter(value); } return; } const d = e.target.dataset ?? {}; if (d.in) { form[d.in] = e.target.value; if (d.in !== 'text') { form.i = 0; if (d.in === 'n') form.code = null; if (!e.isComposing || d.in === 'q') render(); } form.err = ''; } else if (d.told) form.told[+d.told][d.f] = e.target.value;
+});
+document.addEventListener('compositionend', () => render());
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches?.('input:not([type=date])') && !e.isComposing) { if (pane && e.target.dataset.in === 'q' && form?.d) DO.addthis({}); else e.target.blur(); }
+  if (reel && $('view').open && !$('sheet').open && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { const r = $('view').querySelector('.reel'); r.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth, behavior: 'smooth'}); e.preventDefault(); }
+});
+for (const id of ['sheet', 'big', 'view']) $(id).addEventListener('close', () => { ($(id === 'sheet' && $('view').open ? 'view' : 'sheet').open ? $(id === 'sheet' ? 'view' : 'sheet') : document.body).append($('toast')); if (id === 'sheet') { keep(); if (pane && !$('sheet').open) { pane = form = null; } } if (id === 'big' && !$('big').open) { bigPane = null; view.aim = null; $('bigin').replaceChildren(); } if (id === 'view' && !$('view').open) { reel = null; $('viewin').replaceChildren(); } render(); });
+addEventListener('beforeunload', e => { if (pics.busy) e.preventDefault(); });
+const spot = () => location.hash.startsWith('#k=') ? '' : location.hash.slice(1); addEventListener('hashchange', () => open(spot()));
+wide.addEventListener('change', () => { closeBig(); render(); });
+
+let woke = false;
+async function boot() {
+  arrive = () => { const n = spot() ? null : nowTrip(); if (n) { go('t-' + n[0]); $('d' + (gap(n[1].from, today()) + 1))?.scrollIntoView(); } };
+  colours(); open(spot()); loadTW().then(render, () => { trouble = '地圖沒有載入，連上網路再打開一次'; render(); });
+  const k = await reload().catch(e => { console.error(e); return new Map(); }), link = location.hash.match(/^#k=(github_pat_\w+)$/)?.[1]; pinned = !!k.get('pinned'); woke = true; clean(); render();
+  if (link && link !== mykey && (!mykey || !k.get('seen')?.includes(link))) await enter(link); else sync();
+}
+if (inside === 'LINE' && !location.search.includes('openExternalBrowser')) location.replace(location.pathname + '?openExternalBrowser=1' + location.hash);
+if (!apple) document.head.append(Object.assign(document.createElement('link'), {rel: 'manifest', href: 'manifest.webmanifest'}));
+boot();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  let fresh = false; const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').then(r => { const ask = () => { if (r.active && !document.hidden) r.update().catch(() => {}); }; ask(); r.active?.postMessage('all'); addEventListener('focus', ask); document.addEventListener('visibilitychange', ask); }, () => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { fresh = had; navigator.serviceWorker.controller?.postMessage('all'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && fresh && !pics.busy && !document.querySelector('dialog[open]')) location.reload(); });
+}
+}
+</script>
+</body>
+</html>
