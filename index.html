@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4UVZWN9fILlAjfmaXnPmm+IBvL/C7lYXKGzjjppl5tI='; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AswU3CjyJG2sgaub+cWERSXmHeaNDBFd8nCHfKePAkA='; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>我的旅行</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -15,10 +15,10 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{color-scheme:light dark;
---sea:#2a7894;--deep:#0e3a4d;--land:#dcdbd2;--dim:#b9cbd0;--been:#f6c04a;--pass:#f5dfa0;--road:#ffffff;--edge:#8fa3a6;
+--sea:#2a7894;--deep:#0e3a4d;--land:#dcdbd2;--dim:#b9cbd0;--been:#f6c04a;--pass:#f5dfa0;--road:#ffffff;--edge:#8fa3a6;--rail:#5a6aa0;
 --bg:#ffffff;--ink:#17222a;--mute:#50626c;--line:#dfe5e7;--soft:#eef2f3;--link:#0e5a78;--bad:#b3261e;--tag:#0e3a4d;
 --gold:#f6c04a;--foot:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root{--sea:#164759;--land:#46565b;--dim:#2c4650;--been:#d9a23a;--pass:#85754a;--road:#93a3a8;--edge:#1b3a47;
+@media(prefers-color-scheme:dark){:root{--sea:#164759;--land:#46565b;--dim:#2c4650;--been:#d9a23a;--pass:#85754a;--road:#93a3a8;--edge:#1b3a47;--rail:#aebdf0;
 --bg:#0c2230;--ink:#eaf3f6;--mute:#a6bbc4;--line:#23414f;--soft:#173443;--link:#8fd0e8;--bad:#ffb4a8;--tag:#ffffff}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
@@ -122,6 +122,25 @@ button.say{display:block;width:100%;padding:0;text-align:start;border-radius:8px
 .pics img{width:100%;height:100%;object-fit:cover}
 .pics i{position:absolute;left:6px;bottom:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #17222a99}
 .more{margin:2px 0 0 32px}
+.title{display:block;width:100%;padding:2px 0;min-height:0;text-align:start;font-weight:700;font-size:18px;line-height:1.35;border-radius:8px}
+.name .time{color:var(--ink);font-weight:700;font-size:15px}.time em{font-style:normal;background:var(--gold);color:#17222a;border-radius:10px;padding:1px 9px;margin-right:8px}
+.up .dot{box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2.5px var(--c),0 0 0 7px var(--gold)}
+.hint{color:var(--mute);font-size:15px;line-height:1.55;margin:0 0 6px;max-width:36em;overflow-wrap:anywhere}.hint>*{display:block}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;margin:-4px 0 4px}
+.links a,.links button{display:inline-flex;align-items:center;min-height:40px;padding:0;border-radius:6px;color:var(--link);font-weight:700;font-size:15px;text-decoration:none}
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:8px 16px;margin-top:14px;box-shadow:0 1px 0 var(--line)}
+.jump button{flex:none;padding:4px 13px;background:var(--soft);font-weight:700;box-shadow:inset 0 -3px 0 var(--c)}
+.jump [aria-current]{background:var(--gold);color:#17222a}
+.long .day{scroll-margin-top:42px}.long .stops li{scroll-margin-top:70px}.long .next{scroll-margin-top:42px}
+.todo{margin:22px 16px 0}.todo ul{margin-top:6px}
+.todo li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.todo li button{flex:1;display:flex;align-items:flex-start;gap:12px;text-align:start;padding:10px 0;border-radius:8px}
+.todo li a{flex:none;font-weight:700;padding:10px 0;text-decoration:none}
+.todo li i{flex:none;width:26px;height:26px;margin-top:1px;border-radius:8px;border:2.5px solid var(--mute);display:grid;place-items:center}
+.todo li span{flex:1}.todo li b{display:block;line-height:1.4}.todo li small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.todo [aria-pressed=true] i{background:var(--gold);border-color:var(--gold)}.todo [aria-pressed=true] i::after{content:"";width:7px;height:13px;border:solid #17222a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.todo [aria-pressed=true] span{color:var(--mute)}.todo .more{margin-left:-10px}
+.huge{font-size:34px!important;font-weight:900!important;line-height:1.35!important;color:var(--ink)!important;white-space:pre-line;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .spare{margin-top:14px}.spare p{margin-bottom:6px}
 .loose{padding:26px 16px 0}
 .loose p{margin:4px 0 10px}
@@ -141,7 +160,7 @@ summary::-webkit-details-marker{display:none}
 summary span{flex:1}summary b{display:block;font-size:17px;line-height:1.35}summary small{color:var(--mute);font-size:14px}summary i{font-style:normal;color:var(--mute);font-size:14px;font-weight:700}
 summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);margin-inline:4px 6px}
 details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
-.key{flex:none;width:32px;height:32px;border-radius:50%;display:grid!important;place-items:center;font-weight:900;font-size:15px!important;border:2px dashed currentColor;color:var(--tag)}
+.key{flex:none;width:32px;height:32px;border-radius:50%;display:grid!important;place-items:center;font-weight:900;font-size:15px!important;border:2px dashed currentColor;color:var(--tag)}.key.on{background:var(--been);border:2px solid #17222a;color:#17222a}
 details li:last-child{border:0}
 .trip footer{padding:26px 16px calc(150px + var(--foot))}
 .dock{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:10px 12px calc(10px + var(--foot));background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -8px 24px #0002;display:grid;gap:8px}
@@ -260,9 +279,11 @@ const tripId = from => `${from || today()}-${Math.random().toString(36).slice(2,
 const same = s => s.replace(/\s/g, '').replace(/臺/g, '台').toLowerCase(), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const HOUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.5H5V20h5v-5h4v5h5v-8.500h2.500z" fill="currentColor"/></svg>';
 const RIDE = {plane: 'M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z', boat: 'M2 20.500c2 1.300 4 1.300 6 0 2 1.300 6 1.300 8 0 2 1.300 4 1.300 6 0v2c-2 1-4 1-6 0-2 1-6 1-8 0-2 1-4 1-6 0zM4 18.500 2.200 12 5 11V5h4V2h6v3h4v6l2.800 1L20 18.500c-1.500 0-3-.700-4-1.700-2 2-6 2-8 0-1 1-2.500 1.700-4 1.700zM7 7v3.300L12 9l5 1.300V7z', train: 'M12 2C8 2 4 2.500 4 6v9.500A3.500 3.500 0 0 0 7.500 19L6 20.500v.500h2.200l2-2h3.600l2 2H18v-.500L16.500 19a3.500 3.500 0 0 0 3.500-3.500V6c0-3.500-4-4-8-4zM7.500 17a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zM11 10H6V6h5zm2 0V6h5v4zm3.500 7a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'};
-const rideOf = n => RIDE[/機場|航空/.test(n) ? 'plane' : /碼頭|港$/.test(n) ? 'boat' : 'train'], isRide = n => /(機場|航空站|車站|高鐵站|碼頭|轉運站)$/.test(n.trim());
+const rideOf = (n, how) => RIDE[how === 'plane' || /機場|航空/.test(n) ? 'plane' : how === 'boat' || /碼頭|港$/.test(n) ? 'boat' : 'train'], isRide = n => /(機場|航空站|車站|高鐵站|碼頭|轉運站)$/.test(n.trim());
 const HUES = ['#e0482f', '#e38f00', '#3a3fb0', '#1c7f4b', '#9b2fae', '#7a4a1f', '#c2255c'], inkOn = c => c === '#e38f00' ? '#17222a' : '#fff';
-const HOW = {car: '開車', moto: '騎機車', walk: '走路', bike: '騎腳踏車', bus: '搭公車', metro: '搭捷運', train: '搭火車', hsr: '搭高鐵', boat: '搭船', plane: '搭飛機'};
+const HOW = {car: '開車', moto: '騎機車', taxi: '搭計程車', walk: '走路', bike: '騎腳踏車', bus: '搭公車', metro: '搭捷運', train: '搭火車', hsr: '搭高鐵', coach: '搭遊覽車', cable: '搭纜車', boat: '搭船', plane: '搭飛機'};
+const linkName = u => { const h = URL.canParse(u) ? new URL(u).hostname.replace(/^(www|m)\./, '').split('.') : [], n = h.length > 2 && h[0] === 'map' ? h[1] : h.includes('goo') || h.includes('google') ? 'google' : ''; return n ? n[0].toUpperCase() + n.slice(1) + ' 地圖' : '打開連結'; };
+const tagOf = n => { const s = n.replace(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]+/g, '').replace(/\s+/g, ' ').trim(), q = s.length > 1 ? s : n; return q.length > 11 ? q.split(/[→（(，、：]/)[0].trim() || q : q; };
 
 const utc = s => new Date(s + (s.length === 7 ? '-15' : '') + 'T12:00Z'), iso = d => d.toISOString().slice(0, 10);
 const plus = (s, n) => iso(new Date(+utc(s) + n * 864e5)), gap = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
@@ -299,7 +320,8 @@ const ordAt = (id, d, i, me) => { const l = stops(id, d).filter(([k]) => k !== m
 const over = t => !!t.from && (t.from.length === 7 ? t.from < today().slice(0, 7) : (t.to || t.from) < today()), begun = t => !t.from || t.from <= today();
 const ahead = (t, day) => day?.date ? day.date > today() : !begun(t);
 const rode = (t, km) => km < 1 || t.by && t.by !== 'car' && t.by !== 'moto' ? '' : `${{car: '開了', moto: '騎了'}[t.by] ?? '路線'}約 ${Math.round(km)} 公里`;
-const count = v => v.went === true && !v.via && !v.home;
+const counts = v => !v.via && !v.home && !v.bed && !v.open, count = v => v.went === true && counts(v);
+const until = t => t.from?.length === 10 ? gap(today(), t.from) : 0, soonText = t => { const n = until(t); return n > 1 ? `再 ${n} 天出發` : n === 1 ? '明天出發' : ''; };
 function daysOf(id) {
   const t = S.trips.get(id), dated = t.from?.length === 10; let n = dated ? gap(t.from, t.to || t.from) + 1 : 1;
   for (const [, v] of placesIn(id)) n = Math.max(n, +v.day || 0); for (const [, v] of S.photos) if (v.trip === id) n = Math.max(n, +v.day || 0);
@@ -344,11 +366,12 @@ function bin(trip, id) {
 }
 function unbin(trip, id) { let local = false; edits++; for (const p of both(trip, id)) { local ||= !!todo.get('rm/' + p)?.local; todo.delete('rm/' + p); later(() => disk.del('todo', 'rm/' + p)); } return local; }
 function project() {
-  const n = {trips: new Map(), places: new Map(), been: new Map(), photos: new Map()}; GUIDE.clear();
-  for (const [p, {data: d}] of kept) {
-    const id = p.slice(8, -5); if (id === 'been') { for (const k in d) n.been.set(k, d[k]); continue; } if (id.startsWith('guide-')) { GUIDE.set(id.slice(6), d); continue; }
+  const n = {trips: new Map(), places: new Map(), been: new Map(), photos: new Map()}, maps = new Set(); GUIDE.clear();
+  for (const [p, {sha, data: d}] of kept) {
+    const id = p.slice(8, -5); if (id.startsWith('map-')) { const k = id.slice(4); maps.add(k); if (FINE.get(k)?.sha !== sha) { FINE.set(k, {sha, d}); placed.clear(); } continue; } if (id === 'been') { for (const k in d) n.been.set(k, d[k]); continue; } if (id.startsWith('guide-')) { GUIDE.set(id.slice(6), d); continue; }
     if (d.trip) n.trips.set(id, d.trip); for (const c of ['places', 'photos']) for (const k in d[c] ?? {}) n[c].set(k, {...d[c][k], trip: id});
   }
+  for (const k of [...FINE.keys()]) if (!maps.has(k)) FINE.delete(k);
   for (const [k, w] of todo) { const [c, id] = cut(k); if (c === 'rm') continue; const v = merge(w.was, n[c].get(id), w.v); v ? n[c].set(id, v) : n[c].delete(id); }
   Object.assign(S, n); turn++;
 }
@@ -538,8 +561,9 @@ function locate(at) {
     if (t) out = {zone: 'TWN', town: t.code, unit: t, county: t.par};
   }
   if (!out) {
-    if (!WORLD) { loadWorld().then(render, () => {}); return null; } const l = nations(at), miss = l.filter(c => !PACK.has(c)); if (!l.length) out = {zone: null};
+    if (!WORLD) { loadWorld().then(render, () => {}); return null; } const sure = realUnit(at), l = sure ? [sure[0]] : nations(at), miss = l.filter(c => !PACK.has(c)); if (!l.length) out = {zone: null};
     else if (miss.length) { Promise.all(miss.map(loadNation)).then(render, () => {}); return {zone: l[0]}; }
+    else if (sure && PACK.get(sure[0]).list.some(u => u.code === sure[1])) out = {zone: sure[0], town: sure[1], unit: PACK.get(sure[0]).list.find(u => u.code === sure[1])};
     else { const size = b => (b[2] - b[0]) * (b[3] - b[1]), best = l.map(c => { const n = PACK.get(c), q = n.z.xy(at), u = hitUnit(n.list, q) ?? (n.slack && Math.min(rim(n.list[0].rings, q), far(n.list[0].p, q)) < n.slack ? n.list[0] : null); return u ? [0, size(n.box), c, u] : [...n.list.map(u => [rim(u.rings, q), 0, c, u]).sort((a, b) => a[0] - b[0])[0]]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0]; out = {zone: best[2], town: best[3].code, unit: best[3]}; }
   }
   placed.set(k, out); return out;
@@ -561,8 +585,11 @@ function beenTo(s) {
 }
 const SIDE = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'], side = (a, b) => SIDE[Math.round(Math.atan2(b[0] - a[0], a[1] - b[1]) / Math.PI * 4 + 8) % 8];
 const short = n => n.length > 2 ? n.replace(/[縣市府]$/, '') : n;
+function areaOf(at, land, z) {
+  const p = z.xy(at); return (land?.guide?.names ?? []).filter(x => x[3]?.km).map(([n, lo, la, o]) => [far(z.xy([lo, la]), p) / o.km, n]).sort((a, b) => a[0] - b[0]).find(x => x[0] < 1)?.[1] ?? '';
+}
 function where(at, land) {
-  if (!at) return '還沒標位置'; const l = locate(at); if (!l?.unit) return ''; const z = zone(l.zone), p = z.xy(at), m = land?.guide?.center;
+  if (!at) return '還沒標位置'; const l = locate(at); if (!l?.unit) return ''; const z = zone(l.zone), p = z.xy(at), m = land?.guide?.center, a = areaOf(at, land, z); if (a) return a;
   if (m) { const c = z.xy(m.at), km = far(c, p); return km < m.km ? m.n + '市區裡' : `${m.n}${side(c, p)}邊 ${Math.round(km)} 公里`; }
   if (l.county) { const c = TW.county.get(l.county), b = c.box, mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; return `${l.unit.n}，在${short(c.n)}${far(mid, p) < Math.max(b[2] - b[0], b[3] - b[1]) * .13 ? '中間' : side(mid, p) + '邊'}`; }
   return l.unit.n;
@@ -576,44 +603,81 @@ async function terrain(box) {
   out.sea = own ? TW.seas({id: own.id, coast: parts[0].coast.map(s => unpack(s).map(p => TW.z.xy([p[0] / 1e5, p[1] / 1e5])))}) : TW.sea;
   LAND.set(key, out); return out;
 }
-const COST = [.6, .75, 1, 1.12, 1.35, 1.7, 2.3, 3.3], KMH = [88, 62, 44, 41, 36, 30, 21, 12];
-function net(rows) {
+const FINE = new Map();
+function realUnit(at) {
+  for (const o of FINE.values()) if (o.d.units && inBox(at, o.d.box)) { o.units ??= Object.entries(o.d.units).map(([k, l]) => [k, l.map(s => unpack(s).map(p => [p[0] / 1e5, p[1] / 1e5]))]); const hit = o.units.find(([, l]) => l.filter(r => inRing(at, r)).length % 2); if (hit) return [o.d.zone, hit[0]]; } return null;
+}
+function fineLand(code, spots) {
+  const m = [...FINE].find(([, {d}]) => d.zone === code && spots.filter(p => inBox(p, d.box)).length * 2 > spots.length); if (!m) return null; const [id, o] = m, {d} = o; if (o.land) return o.land;
+  const z = zone(code), box = boxOf([z.xy([d.box[0], d.box[3]]), z.xy([d.box[2], d.box[1]])]), frame = new Path2D(), rail = new Path2D(), dots = [];
+  const line = s => unpack(s).map(p => z.xy([p[0] / 1e5, p[1] / 1e5])), area = l => { const p = new Path2D(); for (const s of l) { trace(p, line(s)); p.closePath(); } return p; };
+  const lines = d.lines.map(l => ({n: l.n, st: l.st.map(([n, x, y]) => ({n, p: z.xy([x, y])})), path: l.path.map(line)})); frame.rect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+  for (const l of lines) { for (const p of l.path) trace(rail, p); for (const s of l.st) if (!dots.some(q => q.n === s.n && far(q.p, s.p) < .5)) dots.push(s); }
+  return o.land = {key: id, names: d.names, pace: d.pace ?? 1, lines, get guide() { return GUIDE.get(id) ?? null; }, ...net(d.roads, z), reach: 1.2, fine: {box, frame, land: area(d.land), water: area(d.water), rail, dots}};
+}
+const COST = [.6, .75, 1, 1.12, 1.35, 1.7, 2.3, 3.3, 3.3], KMH = [88, 62, 44, 41, 36, 30, 21, 12, 5], CELL = .5;
+function net(rows, z = zone('TWN')) {
   const ids = new Map(), P = [], next = [], segs = [], path = COST.map(() => new Path2D()), fine = rows.some(r => r[0] > 4);
-  const node = q => { const k = q[0] * 1e7 + q[1]; let i = ids.get(k); if (i === undefined) { ids.set(k, i = P.length); P.push(zone('TWN').xy([q[0] / 1e5, q[1] / 1e5])); next.push([]); } return i; };
-  for (const [c, one, s] of rows) { let u = -1; for (const q of unpack(s)) { const v = node(q); u < 0 ? path[c].moveTo(...P[v]) : path[c].lineTo(...P[v]); if (u >= 0 && u !== v) { const w = far(P[u], P[v]) * COST[c]; next[u].push([v, w, c]); if (!one || !fine) next[v].push([u, w, c]); segs.push([u, v, c]); } u = v; } }
+  const node = q => { const k = q[0] * 1e7 + q[1]; let i = ids.get(k); if (i === undefined) { ids.set(k, i = P.length); P.push(z.xy([q[0] / 1e5, q[1] / 1e5])); next.push([]); } return i; };
+  for (const [c, one, s] of rows) { let u = -1; for (const q of unpack(s)) { const v = node(q); u < 0 ? path[c].moveTo(...P[v]) : path[c].lineTo(...P[v]); if (u >= 0 && u !== v) { const w = far(P[u], P[v]) * COST[c]; next[u].push([v, w, c]); next[v].push([u, w, c, one && fine]); segs.push([u, v, c]); } u = v; } }
   return {P, next, segs, path, memo: new Map(), reach: fine ? .6 : 5};
 }
+function parts(N, key, bar) {
+  if (N[key]) return N[key]; const up = Int32Array.from(N.P, (_, i) => i), top = a => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; }; for (const [u, v, c] of N.segs) if (bar(c)) up[top(u)] = top(v);
+  const n = new Map(); let most = 0; for (let i = 0; i < up.length; i++) { const t = top(i), k = (n.get(t) ?? 0) + 1; n.set(t, k); if (k > (n.get(most) ?? 0)) most = t; } return N[key] = {top, most};
+}
+function snap(N, p, bar, only) {
+  const at = v => Math.floor(v / CELL), cell = (x, y) => (x + 4000) * 8192 + y + 4000, cx = at(p[0]), cy = at(p[1]); let m = {d: 1e9};
+  if (!N.grid) { N.grid = new Map(); N.segs.forEach(([u, v], i) => { const A = N.P[u], B = N.P[v]; for (let x = at(Math.min(A[0], B[0])); x <= at(Math.max(A[0], B[0])); x++) for (let y = at(Math.min(A[1], B[1])); y <= at(Math.max(A[1], B[1])); y++) { const k = cell(x, y), l = N.grid.get(k); l ? l.push(i) : N.grid.set(k, [i]); } }); }
+  for (let r = 0; r < 15 && m.d > (r - 1) * CELL; r++) for (let x = cx - r; x <= cx + r; x++) for (let y = cy - r; y <= cy + r; y++) if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) === r) for (const i of N.grid.get(cell(x, y)) ?? []) {
+    const [u, v, c] = N.segs[i]; if (!bar(c) || only && !only(u)) continue; const A = N.P[u], B = N.P[v], dx = B[0] - A[0], dy = B[1] - A[1], t = Math.max(0, Math.min(1, ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) / (dx * dx + dy * dy))), q = [A[0] + dx * t, A[1] + dy * t], d = far(p, q) + (c < 2 ? .4 : 0); if (d < m.d) m = {d, u, v, c, q};
+  }
+  return m;
+}
+function ride(N, a, b) {
+  const key = a + '|' + b + 'm'; if (N.memo.has(key)) return N.memo.get(key); const S = N.stops ??= N.lines.flatMap((l, i) => l.st.map((s, j) => ({...s, i, j}))), walk = p => { const d = far(p[0], p[1]); return d < 2.5 ? d * 17 : 1e9; };
+  const best = S.map(s => walk([a, s.p])), from = S.map(() => -1), left = new Set(S.keys());
+  while (left.size) { let m = -1; for (const i of left) if (m < 0 || best[i] < best[m]) m = i; left.delete(m); if (best[m] > 1e8) break; for (const i of left) { const s = S[m], t = S[i], d = far(s.p, t.p), w = s.i === t.i ? Math.abs(s.j - t.j) === 1 ? d * 1.9 : 0 : d < .6 && (s.n === t.n || d < .15) ? 6 + d * 17 : 0; if (w && best[m] + w < best[i]) { best[i] = best[m] + w; from[i] = m; } } }
+  let end = -1, top = 1e8; S.forEach((s, i) => { const w = best[i] + walk([s.p, b]); if (from[i] >= 0 && w < top) { top = w; end = i; } }); let out = null;
+  if (end >= 0) {
+    const way = []; for (let i = end; i >= 0; i = from[i]) way.unshift(S[i]); const pts = [a, way[0].p], runs = []; let km = 0;
+    for (let i = 1; i < way.length; i++) { const s = way[i - 1], t = way[i]; if (s.i !== t.i) { pts.push(t.p); continue; } const p = N.lines[s.i].path[Math.min(s.j, t.j)], q = t.j > s.j ? p : p.slice().reverse(), r = runs.at(-1); pts.push(...q); q.forEach((x, j) => { if (j) km += far(q[j - 1], x); }); r?.i === s.i ? (r.to = t.n, r.n++) : runs.push({i: s.i, n: 1, from: s.n, to: t.n}); }
+    if (runs.length) out = {pts: [...pts, b], km, min: top + 3, rail: true, text: '搭' + runs.map((r, i) => i ? `轉${N.lines[r.i].n}到${r.to}，${r.n} 站` : `${N.lines[r.i].n}，${r.from}到${r.to}，${r.n} 站`).join('，')};
+  }
+  N.memo.set(key, out); return out;
+}
+const ROAD = ['car', 'moto', 'taxi', 'bus', 'coach', 'bike', 'walk'];
 function leg(N, a, b, how) {
-  const road = !how || ['car', 'moto', 'bus', 'bike', 'walk'].includes(how); if (far(a, b) < .03) return {pts: [], km: 0};
-  if (!N?.segs.length || !road) return {pts: [a, b], km: far(a, b), air: true};
-  const key = a + '|' + b + (how === 'car' || how === 'bus' || !how ? '' : 's'); if (N.memo.has(key)) return N.memo.get(key);
-  const bar = key.endsWith('s') ? c => c > 0 : () => true;
-  const snap = p => { let m = {d: 1e9}; for (const [u, v, c] of N.segs) { if (!bar(c)) continue; const A = N.P[u], B = N.P[v], dx = B[0] - A[0], dy = B[1] - A[1], t = Math.max(0, Math.min(1, ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) / (dx * dx + dy * dy))), q = [A[0] + dx * t, A[1] + dy * t], d = far(p, q); if (d + (c < 2 ? .4 : 0) < m.d) m = {d: d + (c < 2 ? .4 : 0), u, v, c, q}; } return m; };
-  const s = snap(a), e = snap(b); let out = {pts: [a, b], km: far(a, b), air: true};
+  if (far(a, b) < .03) return {pts: [], km: 0}; if (N?.lines && ['metro', 'train', 'hsr'].includes(how)) { const r = ride(N, a, b); if (r) return r; }
+  if (!N?.segs.length || how && !ROAD.includes(how)) return {pts: [a, b], km: far(a, b), air: true};
+  const foot = how === 'walk', slow = how === 'moto' || how === 'bike', key = a + '|' + b + (foot ? 'w' : slow ? 's' : ''); if (N.memo.has(key)) return N.memo.get(key);
+  const bar = foot ? c => c > 0 : slow ? c => c > 0 && c < 8 : c => c < 8, rate = foot ? () => 1 : c => COST[c];
+  let s = snap(N, a, bar), e = snap(N, b, bar), out = {pts: [a, b], km: far(a, b), air: true};
+  if (s.c >= 0 && e.c >= 0) { const {top, most} = parts(N, foot ? 'foot' : slow ? 'slow' : 'road', bar), A = top(s.u), B = top(e.u); if (A !== B) [s, e] = [[s, snap(N, b, bar, u => top(u) === A)], [snap(N, a, bar, u => top(u) === B), e], [snap(N, a, bar, u => top(u) === most), snap(N, b, bar, u => top(u) === most)]].sort((x, y) => x[0].d + x[1].d - y[0].d - y[1].d)[0]; }
   if (s.d < N.reach && e.d < N.reach) {
-    const g = new Float64Array(N.P.length).fill(1e9), from = new Int32Array(N.P.length).fill(-1), by = new Uint8Array(N.P.length), heap = [], h = p => far(p, e.q) * .6;
+    const g = new Float64Array(N.P.length).fill(1e9), from = new Int32Array(N.P.length).fill(-1), by = new Uint8Array(N.P.length), heap = [], h = p => far(p, e.q) * (foot ? 1 : .6);
     const push = (f, n) => { let i = heap.push([f, n]) - 1; while (i) { const j = i - 1 >> 1; if (heap[j][0] <= heap[i][0]) break; [heap[i], heap[j]] = [heap[j], heap[i]]; i = j; } };
     const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { let j = 2 * i + 1; if (j >= heap.length) break; if (j + 1 < heap.length && heap[j + 1][0] < heap[j][0]) j++; if (heap[i][0] <= heap[j][0]) break; [heap[i], heap[j]] = [heap[j], heap[i]]; i = j; } } return top; };
-    for (const n of [s.u, s.v]) { g[n] = far(s.q, N.P[n]) * COST[s.c]; by[n] = s.c; push(g[n] + h(N.P[n]), n); }
-    let goal = 1e9, end = -1; if (s.u === e.u && s.v === e.v) { goal = far(s.q, e.q) * COST[s.c]; end = -2; }
+    for (const n of [s.u, s.v]) { g[n] = far(s.q, N.P[n]) * rate(s.c); by[n] = s.c; push(g[n] + h(N.P[n]), n); }
+    let goal = 1e9, end = -1; if (s.u === e.u && s.v === e.v) { goal = far(s.q, e.q) * rate(s.c); end = -2; }
     while (heap.length) {
       const [f, n] = pop(); if (f >= goal) break; if (f - h(N.P[n]) > g[n] + 1e-9) continue;
-      if (n === e.u || n === e.v) { const c = g[n] + far(N.P[n], e.q) * COST[e.c]; if (c < goal) { goal = c; end = n; } }
-      for (const [m, w, c] of N.next[n]) if (bar(c) && g[n] + w < g[m]) { g[m] = g[n] + w; from[m] = n; by[m] = c; push(g[m] + h(N.P[m]), m); }
+      if (n === e.u || n === e.v) { const c = g[n] + far(N.P[n], e.q) * rate(e.c); if (c < goal) { goal = c; end = n; } }
+      for (const [m, w0, c, no] of N.next[n]) { if (!bar(c) || no && !foot) continue; const w = foot ? w0 / COST[c] : w0; if (g[n] + w < g[m]) { g[m] = g[n] + w; from[m] = n; by[m] = c; push(g[m] + h(N.P[m]), m); } }
     }
     if (end !== -1) {
       const pts = [e.q]; let km = 0, min = 0, last = e.q, c = e.c; const step = (p, c) => { const d = far(p, last); km += d; min += d / KMH[c] * 60; last = p; pts.push(p); };
       for (let n = end; n >= 0; n = from[n]) { step(N.P[n], c); c = by[n]; } step(s.q, s.c);
       const off = (far(a, s.q) + far(b, e.q)) * 1.3; pts.reverse(); if (far(a, s.q) > .25) pts.unshift(a); if (far(b, e.q) > .25) pts.push(b);
-      out = {pts, km: km + off, min: min + off / 24 * 60 + 1};
+      out = {pts, km: km + off, min: (min + off / 24 * 60) * (N.pace ?? 1) + 1};
     }
   }
   N.memo.set(key, out); return out;
 }
-const howLong = (l, how) => { const k = l.km < 1 ? Math.max(100, Math.round(l.km * 10) * 100) + ' 公尺' : (l.km < 10 ? +l.km.toFixed(1) : Math.round(l.km)) + ' 公里', m = how === 'walk' ? l.km / 4.5 * 60 : how === 'bike' ? l.km / 14 * 60 : l.min; if (l.air) return how ? HOW[how] : ''; return `${how ? HOW[how] + ' ' : ''}${k}` + (m && how && how !== 'bus' ? `，約 ${m >= 60 ? Math.floor(m / 60) + ' 小時' + (Math.round(m % 60) ? ' ' + Math.round(m % 60) + ' 分' : '') : Math.max(1, Math.round(m)) + ' 分'}` : ''); };
+const howLong = (l, how, name = h => HOW[h]) => { if (l.text) return `${l.text}，約 ${Math.round(l.min)} 分`; const k = l.km < 1 ? Math.max(100, Math.round(l.km * 10) * 100) + ' 公尺' : (l.km < 10 ? +l.km.toFixed(1) : Math.round(l.km)) + ' 公里', m = how === 'walk' ? l.km / 4.5 * 60 : how === 'bike' ? l.km / 14 * 60 : l.min; if (l.air) return how ? name(how) : ''; return `${how ? name(how) + ' ' : ''}${k}` + (m && how && how !== 'bus' && how !== 'coach' ? `，約 ${m >= 60 ? Math.floor(m / 60) + ' 小時' + (Math.round(m % 60) ? ' ' + Math.round(m % 60) + ' 分' : '') : Math.max(1, Math.round(m)) + ' 分'}` : ''); };
 
 const INK = {}, probe = document.body.appendChild(document.createElement('i')); probe.hidden = true;
-function colours() { for (const c of ['sea', 'land', 'dim', 'been', 'pass', 'road', 'edge']) { probe.style.color = `var(--${c})`; INK[c] = getComputedStyle(probe).color; } for (const c of charts) c.draw(); }
+function colours() { for (const c of ['sea', 'land', 'dim', 'been', 'pass', 'road', 'edge', 'rail']) { probe.style.color = `var(--${c})`; INK[c] = getComputedStyle(probe).color; } for (const c of charts) c.draw(); }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', colours);
 const pen = document.createElement('canvas').getContext('2d'), wide1 = new Map(), charts = new Set();
 const width = (s, size) => { const k = size + s; if (!wide1.has(k)) { pen.font = `700 ${size}px system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`; wide1.set(k, pen.measureText(s).width); } return wide1.get(k); };
@@ -624,15 +688,15 @@ const clash = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]
 function chart(host, live) {
   const base = document.createElement('canvas'), top = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), g = base.getContext('2d'), cam = {x: 0, y: 0, k: 1};
   host.prepend(base, top); top.setAttribute('aria-hidden', 'true');
-  let W = 0, H = 0, D = 1, sc = null, hits = [], tick = 0, run = 0, boxes = [];
+  let W = 0, H = 0, D = 1, sc = null, hits = [], tick = 0, run = 0, boxes = [], aways = [];
   const o = host._c = {host, cam, seen: live, get scene() { return sc; }, size, draw, fly, show, home: () => fly(frame()), at: () => sc?.z.ll([cam.x, cam.y]), zoom: f => fly(zoomBy(f)), near: (p, k) => fly({x: p[0], y: p[1], k: Math.max(cam.k, k)})};
   charts.add(o); sizes.observe(host); if (!live) eyes.observe(host);
   function size() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || (w === W && h === H)) return; const first = !W; W = w; H = h; if (sc) first || !live ? fly(frame(), true) : draw(); }
   function show(next) { if (!host.isConnected) { charts.delete(o); return; } if (!next) { sc = null; return; } const fit = !sc || sc.key !== next.key || !live && sc.box.join() !== next.box.join(), news = !sc || sc.sig !== next.sig, z = sc?.z !== next.z; sc = next; if (W && fit) fly(frame(), !live || z); else if (news) draw(); }
   function frame() {
-    const b = sc.box, [l, t, r, d] = sc.pad ?? [42, 38, 42, 38], m = sc.min ?? 1.2;
-    const k = Math.min((W - l - r) / Math.max(b[2] - b[0], m), (H - t - d) / Math.max(b[3] - b[1], m), sc.max ?? 170);
-    return {x: (b[0] + b[2]) / 2 + (r - l) / 2 / k, y: (b[1] + b[3]) / 2 + (d - t) / 2 / k, k};
+    const b = sc.box, m = sc.min ?? 1.2, fit = ([l, t, r, d]) => { const k = Math.min((W - l - r) / Math.max(b[2] - b[0], m), (H - t - d) / Math.max(b[3] - b[1], m), sc.max ?? 170); return {x: (b[0] + b[2]) / 2 + (r - l) / 2 / k, y: (b[1] + b[3]) / 2 + (d - t) / 2 / k, k}; };
+    const to = fit(sc.pad ?? [42, 38, 42, 38]), under = ({p}) => { const x = (p[0] - to.x) * to.k + W / 2, y = (p[1] - to.y) * to.k + H / 2; return sc.busy(W, H).some(q => x > q[0] - 14 && x < q[2] + 14 && y > q[1] - 14 && y < q[3] + 14); };
+    return sc.busy && sc.pins?.some(under) ? fit([42, 74, 42, 38]) : to;
   }
   function fly(to, now) {
     const from = {...cam}, t0 = performance.now(), me = ++run, k = Math.log(to.k / from.k);
@@ -649,26 +713,31 @@ function chart(host, live) {
   function ground(c) {
     const k = c.k, tw = sc.z.code === 'TWN', wash = (p, col) => { g.fillStyle = col; g.fill(p, 'evenodd'); }, rule = (p, w, a) => { g.globalAlpha = a; g.lineWidth = w / k; g.stroke(p); g.globalAlpha = 1; };
     const been = () => {
-      g.strokeStyle = INK.pass; g.lineWidth = Math.max(1.8, 9 / k); for (const d of sc.pass ?? sc.days ?? []) for (const l of d.legs) if (!l.air) { g.beginPath(); l.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
+      g.strokeStyle = INK.pass; g.lineWidth = Math.max(1.8, 9 / k); for (const d of sc.pass ?? sc.days ?? []) for (const l of d.legs) if (!l.air && !l.rail && !l.soon) { g.beginPath(); l.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
       g.fillStyle = INK.been; for (const p of sc.spots ?? []) { g.beginPath(); g.arc(p[0], p[1], Math.max(1.3, 11 / k), 0, 7); g.fill(); }
     };
+    const streets = () => { g.strokeStyle = INK.road; [[2.6, 0, .95], [2.2, 0, .95], [1.9, 1.2, .9], [1.4, 4, .85], [1.2, 6, .8], [.9, 20, .75], [.8, 46, .65], [.6, 105, .5], [.7, 60, .45]].forEach(([w, min, a], i) => { if (k >= min && sc.roads[i]) rule(sc.roads[i], w * (k > 100 ? 2 : k < 3 ? .6 : 1), a); }); };
     world(c); g.lineCap = g.lineJoin = 'round';
     if (tw) {
       if (!TW) return; g.fillStyle = sc.focus ? INK.dim : INK.land; g.fillRect(-900, -900, 1800, 1800);
       for (const [path, col] of sc.fill ?? []) wash(path, INK[col]); been(); wash(sc.sea ?? TW.sea, INK.sea);
       g.save(); if (sc.lines !== false) { g.strokeStyle = INK.edge; g.globalCompositeOperation = 'source-over'; const land = sc.clip ??= landPath(sc.sea ?? TW.sea); g.clip(land, 'evenodd'); if (sc.lines === 'town' || k > 5) rule(TW.lines.town, k > 5 ? 1 : .7, .7); rule(TW.lines.county, sc.lines === 'town' ? 1.6 : 1.1, .95); } g.restore();
-      if (sc.roads) { g.strokeStyle = INK.road; world(c); [[2.6, 0, .95], [2.2, 0, .95], [1.9, 1.2, .9], [1.4, 4, .85], [1.2, 6, .8], [.9, 20, .75], [.8, 46, .65], [.6, 105, .5]].forEach(([w, min, a], i) => { if (k >= min) rule(sc.roads[i], w * (k > 100 ? 2 : k < 3 ? .6 : 1), a); }); }
+      if (sc.roads) { world(c); streets(); }
     } else {
       screen(); g.fillStyle = INK.sea; g.fillRect(0, 0, W, H); world(c); const soil = INK[sc.focus ? 'dim' : 'land']; if (sc.seam) { g.save(); g.clip(sc.seam.clip); wash(sc.seam.land, soil); g.restore(); } for (const p of [sc.land].flat()) wash(p, soil); for (const [path, col] of sc.fill ?? []) wash(path, INK[col]);
-      if (sc.days) { g.save(); const all = new Path2D(); for (const p of [sc.land].flat()) all.addPath(p); g.clip(all); been(); g.restore(); }
+      if (sc.days && !sc.fine) { g.save(); const all = new Path2D(); for (const p of [sc.land].flat()) all.addPath(p); g.clip(all); been(); g.restore(); }
       g.strokeStyle = INK.edge; for (const [p, w] of sc.rules ?? []) rule(p, w, .9);
+      const f = sc.fine; if (f && k > 2.2) {
+        const coat = (p, col) => { g.fillStyle = col; g.fill(p); }; g.save(); g.clip(f.frame); coat(f.frame, INK.sea); coat(f.land, soil); g.save(); g.clip(f.land); been(); g.restore(); coat(f.water, INK.sea); streets();
+        g.strokeStyle = INK.rail; rule(f.rail, k < 9 ? 1.1 : k < 30 ? 1.8 : 2.6, .9); if (k > 15) { g.fillStyle = INK.road; g.lineWidth = 1.6 / k; for (const s of f.dots) { g.beginPath(); g.arc(s.p[0], s.p[1], (k > 40 ? 4 : 3) / k, 0, 7); g.fill(); g.stroke(); } } g.restore();
+      }
     }
   }
   function paint() {
     const dpr = Math.min(3, devicePixelRatio || 1); if (base.width !== Math.round(W * dpr) || base.height !== Math.round(H * dpr) || D !== dpr) { D = dpr; base.width = Math.round(W * D); base.height = Math.round(H * D); }
     const main = {x: cam.x, y: cam.y, k: cam.k, ox: W / 2, oy: H / 2}; ground(main);
     if (sc.insets) { world(main); g.fillStyle = INK.sea; for (const {box: b} of sc.insets) g.fillRect(b[0] - 3, b[1] - 3, b[2] - b[0] + 6, b[3] - b[1] + 6); }
-    screen(); boxes = [];
+    screen(); boxes = []; aways = [];
     const k = cam.k, parts = {low: [], arrow: [], pin: [], tag: []}, track = [], heads = [], busy = [], days = sc.days ?? [], one = days.length === 1;
     for (const n of sc.insets ?? []) {
       const [x, y, w, h] = n.at(W, H, px), b = n.box, kk = Math.min((w - 10) / (b[2] - b[0]), (h - 10) / (b[3] - b[1])), c = {x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, k: kk, ox: x + w / 2, oy: y + h / 2};
@@ -676,10 +745,11 @@ function chart(host, live) {
       boxes.push({n, x, y, w, h}); busy.push([x - 2, y - 2, x + w + 2, y + h + 18]); parts.low.push(`<text x="${x + w / 2}" y="${y + h + 11}" font-size="${n.on ? 16 : 13}" font-weight="${n.on ? 900 : 700}" text-anchor="middle" dominant-baseline="central" fill="#fff">${n.n}</text>`);
     }
     const shift = (pts, by) => { const q = []; for (const p of pts) { const s = px(p); if (!q.length || far(s, q.at(-1)) > 1.6) q.push(s); } return !by || q.length < 2 ? q : q.map((p, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = far(a, b) || 1; return [p[0] - (b[1] - a[1]) / l * by, p[1] + (b[0] - a[0]) / l * by]; }); };
+    const mixed = days.some(d => d.legs.some(l => !l.soon && l.pts.length));
     days.forEach((d, i) => {
       const w = one ? 3.4 : 2 + Math.min(3, days.length - 1 - i) * 1.7, cut = d.legs.filter(l => l.pts.length).map(l => [l, shift(l.pts, one && !l.air ? 2.8 : 0)]);
-      for (const [c, lw] of one || !i ? [['#fff', w + 2.4], [d.c, w]] : [[d.c, w]]) for (const [l, q] of cut) { if (q.length < 2) continue; g.setLineDash(l.air ? [5, 7] : []); g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); q.forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); }
-      g.setLineDash([]); const ends = d.way.map(w => px(w.p));
+      for (const [c, lw] of one || !i ? [['#fff', w + 2.4], [d.c, w]] : [[d.c, w]]) for (const [l, q] of cut) { if (q.length < 2) continue; g.globalAlpha = l.soon && mixed ? .5 : 1; g.setLineDash(l.air ? [5, 7] : []); g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); q.forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); }
+      g.setLineDash([]); g.globalAlpha = 1; const ends = d.way.map(w => px(w.p));
       for (const [l, q] of cut) { let sum = 0, mark = 34; for (let j = 1; j < q.length; j++) { const s = far(q[j], q[j - 1]); while (sum + s >= mark && track.length < 4000) { const f = (mark - sum) / s, x = q[j - 1][0] + (q[j][0] - q[j - 1][0]) * f, y = q[j - 1][1] + (q[j][1] - q[j - 1][1]) * f; mark += 12; track.push([x, y]);
         if (one && Math.round((mark - 46) / 12) % 7 === 0 && x > 0 && x < W && y > 0 && y < H && !ends.some(p => far(p, [x, y]) < 26)) { const a = q[Math.max(0, j - 2)], b = q[Math.min(q.length - 1, j + 1)]; heads.push([x, y]); parts.arrow.push(`<path d="M-5.500-5.500 6.500 0-5.500 5.500-2.500 0Z" fill="${d.c}" stroke="#fff" stroke-width="1.500" paint-order="stroke" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI).toFixed(0)}) scale(.86)"/>`); } } sum += s; } }
     });
@@ -698,9 +768,14 @@ function chart(host, live) {
         : small ? `<circle ${at} r="${q.id === sc.sel ? 8 : 5}" fill="${q.kind === 'no' ? '#dcdbd2' : '#fff'}" stroke="${q.kind === 'no' ? '#50626c' : dark}" stroke-width="2"/>`
         : q.kind === 'home' ? `<rect x="${x - 10}" y="${y - 10}" width="20" height="20" rx="6" fill="#17222a" stroke="#fff" stroke-width="2"/><path transform="translate(${x - 7} ${y - 7.4}) scale(.58)" d="M12 3 2.500 11.500H5V20h5v-5h4v5h5v-8.500h2.500z" fill="#fff"/>`
         : q.kind === 'corner' ? `<circle ${at} r="12" fill="${q.old ? '#f6c04a' : '#fff'}" stroke="${dark}" stroke-width="2" stroke-dasharray="${q.old ? '' : '4 2.500'}"/><text x="${x}" y="${y + .5}" font-size="13.500" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${dark}">${q.t}</text>`
+        : q.kind === 'plan' ? `${q.up || q.id === sc.sel ? `<circle ${at} r="17" fill="none" stroke="${q.up ? '#f6c04a' : '#fff'}" stroke-width="${q.up ? 5 : 3}"/>` : ''}<circle ${at} r="11.500" fill="#fff" stroke="${q.c}" stroke-width="3"/>${q.ride ? `<path transform="translate(${x - 6.5} ${y - 6.5}) scale(.54)" d="${q.ride}" fill="${q.c}"/>` : `<text x="${x}" y="${y + .5}" font-size="${q.t > 9 ? 12 : 13.5}" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#17222a">${q.t ?? ''}</text>`}`
         : q.ride ? `<circle ${at} r="11.500" fill="${q.c}" stroke="#fff" stroke-width="2.200"/><path transform="translate(${x - 7} ${y - 7}) scale(.583)" d="${q.ride}" fill="${inkOn(q.c)}"/>`
-        : q.kind === 'plan' ? `<circle ${at} r="11" fill="#fff" stroke="${q.c}" stroke-width="3" stroke-dasharray="4 2.500"/>`
         : `${q.id === sc.sel ? `<circle ${at} r="17" fill="none" stroke="#fff" stroke-width="3"/>` : ''}<circle ${at} r="12" fill="${q.c}" stroke="#fff" stroke-width="2.200"/><text x="${x}" y="${y + .5}" font-size="13.500" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${inkOn(q.c)}">${q.t ?? ''}</text>`);
+    }
+    for (const a of sc.away ?? []) {
+      const [x, y] = px(a.p); if (x > 0 && x < W && y > 0 && y < H) continue; const s = `${a.n} ${a.km} 公里`, w = width(s, 13) + 32, dx = x - W / 2, dy = y - H / 2, fx = (W / 2 - w / 2 - 6) / Math.abs(dx || 1e-6), fy = (H / 2 - 44) / Math.abs(dy || 1e-6), f = Math.min(fx, fy), spin = Math.atan2(dy, dx) * 180 / Math.PI;
+      const at = [0, 40, -40, 80, -80, 120, -120].map(m => [W / 2 + dx * f + (fy < fx ? m : 0), H / 2 + dy * f + (fy < fx ? 0 : m)]), fits = ([x, y]) => x - w / 2 > 3 && x + w / 2 < W - 3 && y > 30 && y < H - 30, [cx, cy] = at.find(p => fits(p) && !busy.some(b => clash([p[0] - w / 2, p[1] - 14, p[0] + w / 2, p[1] + 14], b))) ?? at.find(fits) ?? at[0], b = [cx - w / 2, cy - 14, cx + w / 2, cy + 14];
+      busy.push(b); aways.push({b, p: a.p}); parts.tag.push(`<rect x="${b[0].toFixed(1)}" y="${b[1].toFixed(1)}" width="${w.toFixed(1)}" height="28" rx="14" fill="${dark}" stroke="#fff" stroke-width="1.500"/><text x="${(b[0] + 10).toFixed(1)}" y="${(cy + .5).toFixed(1)}" font-size="13" font-weight="700" dominant-baseline="central" fill="#fff">${esc(s)}</text><path transform="translate(${(b[2] - 12).toFixed(1)} ${cy.toFixed(1)}) rotate(${spin.toFixed(0)})" d="M-5-5.500 6 0-5 5.500-2.500 0Z" fill="#f6c04a"/>`);
     }
     for (const q of full) {
       if (!q.big || !q.n || q.tagAt > k && q.id !== sc.sel) continue; const small = q.kind === 'sight' || q.kind === 'no', size = small ? 13 : 13.5, w = width(q.n, size) + 15, h = size + 9.5, [x, y] = q.xy, r = q.r + 3; let best;
@@ -711,9 +786,9 @@ function chart(host, live) {
       if (!best) continue; const [bx, by] = best.b; busy.push(best.b); q.tag = best.b;
       parts.tag.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="#fff" stroke="${q.c ?? dark}" stroke-width="${q.id === sc.sel ? 3 : 1.8}" ${!q.c && !q.old ? 'stroke-dasharray="3 2"' : ''}/><text x="${(bx + 7.5).toFixed(1)}" y="${(by + h / 2 + .5).toFixed(1)}" font-size="${size}" font-weight="700" dominant-baseline="central" fill="#17222a">${esc(q.n)}</text>`);
     }
-    for (const {n, p, size = 14, from = 0, to = 1e9, soft, move} of sc.names ?? []) {
+    for (const {n, p, size = 14, from = 0, to = 1e9, soft, move, dot} of sc.names ?? []) {
       if (k < from || k > to) continue; const [x0, y0] = px(p), w = width(n, size) + 4; if (x0 < -40 || y0 < -40 || x0 > W + 40 || y0 > H + 40) continue; let best;
-      for (const [dx, dy] of move ? [[0, 0], [0, -20], [0, 20], [-28, 0], [28, 0], [-28, 18], [28, 18], [-28, -18], [28, -18], [-48, 0], [48, 0]] : [[0, 0], [0, -9], [0, 9]]) {
+      for (const [dx, dy] of dot ? [[0, -14], [0, 14], [w / 2 + 6, 0], [-w / 2 - 6, 0]] : move ? [[0, 0], [0, -20], [0, 20], [-28, 0], [28, 0], [-28, 18], [28, 18], [-28, -18], [28, -18], [-48, 0], [48, 0]] : [[0, 0], [0, -9], [0, 9]]) {
         const x = x0 + dx, y = y0 + dy, b = [x - w / 2, y - size * .62, x + w / 2, y + size * .62]; if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || busy.some(q => clash(b, q))) continue;
         const cost = Math.hypot(dx, dy) / 20 + track.filter(t => t[0] > b[0] - 5 && t[0] < b[2] + 5 && t[1] > b[1] - 5 && t[1] < b[3] + 5).length * 2; if (!best || cost < best.cost) best = {cost, x, y, b};
       }
@@ -736,6 +811,7 @@ function chart(host, live) {
   function tap(p) {
     if (!sc) return; const hit = hits.map(q => [q.tag && p[0] > q.tag[0] && p[0] < q.tag[2] && p[1] > q.tag[1] && p[1] < q.tag[3] ? 0 : far(q.xy, p) - q.r, q]).sort((a, b) => a[0] - b[0])[0]; if (hit && hit[0] < 16 && sc.onPin) return sc.onPin(hit[1]) ?? true;
     const small = boxes.find(b => p[0] > b.x && p[0] < b.x + b.w && p[1] > b.y && p[1] < b.y + b.h + 18); if (small) return sc.onLand?.(null, small.n.n) ?? true;
+    const a = live && aways.find(({b}) => p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]); if (a) return fly({x: a.p[0], y: a.p[1], k: cam.k}) ?? true;
     if (sc.onLand) { sc.onLand([(p[0] - W / 2) / cam.k + cam.x, (p[1] - H / 2) / cam.k + cam.y], null, cam.k); return true; }
   }
   const zoomBy = (f, x = W / 2, y = H / 2) => { const k = Math.max(sc?.far ?? .02, Math.min(900, cam.k * f)); return {x: cam.x + (x - W / 2) * (1 / cam.k - 1 / k), y: cam.y + (y - H / 2) * (1 / cam.k - 1 / k), k}; };
@@ -762,7 +838,7 @@ const tales = new Map(), lands = new Map();
 function spotsOf(id) { const t = S.trips.get(id), l = placesIn(id).filter(([, v]) => v.at && v.went !== 'before').map(([, v]) => v.at); if (t.home?.at) l.push(t.home.at); if (!l.length && t.at) l.push(t.at); return l; }
 function tale(id) {
   const was = tales.get(id); if (was?.turn === turn) return was;
-  const t = S.trips.get(id), spots = spotsOf(id), days = daysOf(id), first = spots[0], T = {id, t, days, turn, km: 0, nums: new Map(), land: null, z: null};
+  const t = S.trips.get(id), spots = spotsOf(id), days = daysOf(id), first = spots[0], T = {id, t, days, turn, km: 0, plan: 0, up: null, nums: new Map(), land: null, z: null, way: k => k === 'metro' && T.zone && T.zone !== 'TWN' ? '搭地鐵' : HOW[k]};
   if (first) {
     const tw = spots.filter(inTW).length * 2 >= spots.length; if (tw) { if (TW) T.z = TW.z; T.zone = 'TWN'; } else { const l = locate(spots.find(p => !inTW(p))); T.zone = l?.zone ?? null; if (T.zone && PACK.has(T.zone)) { T.nation = PACK.get(T.zone); T.z = T.nation.z; } }
     T.spots = spots.filter(p => inTW(p) === tw);
@@ -771,44 +847,71 @@ function tale(id) {
     const b = boxOf(T.spots), key = b.map(v => v.toFixed(2)).join(), L = lands.get(id);
     if (L?.key !== key) { const now = {key, land: L?.land ?? null}; lands.set(id, now); terrain(b).then(l => { if (lands.get(id) === now) { now.land = l; turn++; render(); } }, () => { if (lands.get(id) === now) lands.delete(id); }); }
     T.land = lands.get(id).land;
-  }
-  let bed = null, n = 0; const last = days.length - 1, done = over(t);
+  } else if (T.z) T.land = fineLand(T.zone, T.spots);
+  const last = days.length - 1, done = over(t), nights = new Map(), xy = at => T.z.xy(at), home = t.home?.at && T.z ? {p: xy(t.home.at), n: t.home.n, fresh: !placesIn(id).some(([, v]) => v.went === true)} : null; let n = 0;
   days.forEach((day, i) => {
     day.all = stops(id, day.d); day.list = day.all.filter(([, v]) => v.went === true || v.went !== false && !done);
-    const night = day.list.filter(([, v]) => v.bed).at(-1), home = t.home?.at && T.z ? {home: true, p: T.z.xy(t.home.at), n: t.home.n} : null, way = [], on = day.list.some(([, v]) => v.went === true);
-    const link = i && !bed && on ? days[i - 1].way.at(-1) : null;
-    if (T.z && on) { if (i && bed) way.push(bed); else if (link) way.push({p: link.p, n: link.n ?? link.v?.n, link: true}); for (const [pid, v] of day.list) if (v.went === true && (v.at || v.home && home)) way.push({id: pid, v, p: v.home && home ? home.p : T.z.xy(v.at)}); }
-    const back = night?.[1].at && T.z ? {home: true, p: T.z.xy(night[1].at), n: night[1].n} : home;
-    day.from = i && bed && on ? bed : null; day.to = back && i < last && on && !night ? back : null; if (day.to) way.push(back); bed = back;
-    day.way = way; day.legs = T.zone === 'TWN' && !T.land ? [] : way.slice(1).map((w, j) => ({...leg(T.land, way[j].p, w.p, w.v?.how ?? t.by), to: w.id ?? 'home', how: w.v?.how ?? t.by}));
-    day.km = day.legs.reduce((k, l) => k + (l.air || !['car', 'moto', undefined].includes(l.how) ? 0 : l.km), 0); T.km += day.km;
-    for (const [pid, v] of day.list) if (count(v)) T.nums.set(pid, ++n);
+    day.rest = done ? day.all.filter(([, v]) => v.went == null && !v.open) : [];
+    for (const [, v] of day.list) if (v.bed && v.at && T.z) for (let k = i; k < i + (+v.bed || 1); k++) nights.set(k, {p: xy(v.at), n: v.n, fresh: v.went !== true});
+  });
+  days.forEach((day, i) => {
+    const did = day.list.findLastIndex(([, v]) => v.went === true), past = day.date && day.date < today(), use = day.list.filter(([, v], j) => v.went === true || j > did && !(past && did >= 0)), on = use.length > 0, way = []; day.use = use;
+    const back = nights.get(i) ?? home, from = i && on ? nights.get(i - 1) ?? home : null, link = i && !from && on ? days[i - 1].way.at(-1) : null;
+    if (T.z && on) {
+      if (from) way.push({...from, home: true}); else if (link) way.push({p: link.p, n: link.n ?? link.v?.n, link: true});
+      for (const [pid, v] of use) { const soon = v.went !== true, p = v.home && home ? home.p : v.at && xy(v.at), part = q => ({p: xy(q), how: q[2], soon, part: true}); if (p) way.push(...(v.pass ?? []).map(part), {id: pid, v, p, how: v.how, soon}, ...(v.tour ?? []).map(part)); }
+    }
+    const end = way.at(-1); day.from = from && T.z ? way[0] : null; day.to = back && end && i < last && far(end.p, back.p) > .03 ? {...back, home: true, soon: end.soon, ...t.back?.[day.d]} : null; if (day.to) way.push(day.to);
+    day.way = way; day.legs = T.zone === 'TWN' && !T.land ? [] : way.slice(1).map((w, j) => { const how = w.how ?? t.by; return {...leg(T.land, way[j].p, w.p, how), to: w.part ? '' : w.id ?? 'home', how, soon: !!w.soon}; });
+    day.km = day.legs.reduce((k, l) => k + (l.soon || l.air || !['car', 'moto', undefined].includes(l.how) ? 0 : l.km), 0); T.km += day.km;
+    for (const [pid, v] of day.list) if (counts(v)) { T.nums.set(pid, ++n); if (v.went !== true) T.plan++; }
+    if (day.date === today() && !done) T.up = use.find(([, v]) => v.went !== true)?.[0] ?? null;
   });
   T.count = placesIn(id).filter(([, v]) => count(v)).length;
-  T.left = placesIn(id).filter(([k, v]) => (v.went === false || v.went == null && done) && !beenTo({...v, id: k}));
+  const told = new Set(days.filter(d => d.all.some(([, v]) => v.went === true)).map(d => d.d)); T.left = placesIn(id).filter(([k, v]) => counts(v) && (v.went === false || v.went == null && done && v.at && (!v.day || told.has(v.day))) && !beenTo({...v, id: k}));
   if (T.zone === 'TWN' && TW) { const tally = {}; for (const p of T.spots) { const c = locate(p)?.county; if (c) tally[c] = (tally[c] || 0) + 1; } T.area = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0]; } else T.area = T.zone;
   tales.set(id, T); return T;
 }
 const view = {at: 'all', sel: null, atlas: 'tw', aim: null};
+function goes(list, i, x) {
+  const p = list[i - 1]; return x?.move && x.went !== true && (!x.after || x.after === (p?.[0] ?? 'home')) && !p?.[1].swapped ? x.move : '';
+}
+const moved = (legs, name) => {
+  const km = legs.reduce((k, l) => k + (l.how === 'walk' && !l.air ? l.km : 0), 0), n = {}; for (const l of legs) if (l.pts.length && l.how && l.how !== 'walk') n[l.how] = (n[l.how] ?? 0) + 1;
+  return [km > .3 ? `走路約 ${+km.toFixed(1)} 公里` : '', ...Object.entries(n).map(([k, c]) => name(k).replace(/^[搭騎]/, '') + (k === 'coach' || k === 'car' || k === 'moto' ? '' : ` ${c} 趟`))].filter(Boolean).join('、');
+};
 function townNames(T, box) {
-  if (T.land?.guide) return T.land.guide.names.map(([n, lo, la]) => ({n, p: T.z.xy([lo, la]), size: 17, from: 7, to: 75, move: true})).concat(T.land.names.filter(x => x[1] === '村' || x[1] === '島').map(([n, , lo, la]) => ({n, p: T.z.xy([lo, la]), size: 13, from: 30})));
+  const f = T.land?.fine, more = f ? [...f.dots.map(s => ({n: s.n, p: s.p, size: 12.5, from: 20, soft: true, dot: true})), ...T.nation.list.filter(u => !inBox(u.p, f.box)).map(u => ({n: u.n, p: u.p, size: 14, from: 1.2, to: 60, soft: true, move: true}))] : [];
+  if (T.land?.guide) return T.land.guide.names.map(([n, lo, la, o]) => ({n, p: T.z.xy([lo, la]), size: o?.size ?? 17, from: o?.from ?? 7, to: o?.to ?? 75, move: true})).concat(T.land.names.filter(x => x[1] === '村' || x[1] === '島').map(([n, , lo, la]) => ({n, p: T.z.xy([lo, la]), size: 13, from: 30})), more);
   if (T.zone === 'TWN') return [...TW.counties.map(c => ({n: c.n, p: c.p, size: 15, to: 3.2, move: true})), ...TW.towns.filter(t => t.p[0] > box[0] - 40 && t.p[0] < box[2] + 40 && t.p[1] > box[1] - 40 && t.p[1] < box[3] + 40).map(t => ({n: t.n, p: t.p, size: 15, from: 3.2, to: 90, move: true})), ...(T.land?.names ?? []).filter(x => x[1] === '村').map(([n, , lo, la]) => ({n, p: T.z.xy([lo, la]), size: 13, from: 34, soft: true}))];
-  return [...T.nation.list.map(u => ({n: u.n, p: u.p, size: 14, from: 1.2, to: 60, move: true})), ...(CITIES ?? []).filter(c => c[1] === T.zone).map(c => ({n: c[0], p: T.z.xy([c[2], c[3]]), size: 13, from: [.5, .8, 1.2, 2, 3, 4, 6, 8, 10, 12, 14][c[4]] ?? 14, soft: true, move: true}))];
+  return [...more, ...T.nation.list.map(u => ({n: u.n, p: u.p, size: 14, from: 1.2, to: 60, move: true})), ...(CITIES ?? []).filter(c => c[1] === T.zone).map(c => ({n: c[0], p: T.z.xy([c[2], c[3]]), size: 13, from: [.5, .8, 1.2, 2, 3, 4, 6, 8, 10, 12, 14][c[4]] ?? 14, soft: true, move: true}))];
 }
 let CITIES = null;
 function base(T) {
   if (T.zone === 'TWN') return {z: T.z, sea: T.land?.sea, roads: T.land?.path, signs: T.land?.guide?.signs.map(([n, lo, la]) => [n, T.z.xy([lo, la])]), far: .5};
   if (!CITIES) file('cities.json').then(c => { CITIES = c; turn++; render(); }, () => {});
-  return {z: T.z, land: T.nation.land, seam: T.nation.seam, rules: [[T.nation.edge, 1.4], [T.nation.line, .8]], far: .02};
+  return {z: T.z, land: T.nation.land, seam: T.nation.seam, rules: [[T.nation.edge, 1.4], [T.nation.line, .8]], fine: T.land?.fine, roads: T.land?.path, far: .02};
 }
 function pinsOf(T, days) {
   const out = [];
   for (const day of days) {
     if (days.length === 1 && day.way[0]?.link) out.push({id: 'link', p: day.way[0].p, pr: 12, kind: 'sight', n: day.way[0].n});
-    for (const w of [day.from, day.to]) if (w) out.push({id: 'home', p: w.p, pr: 50, kind: 'home', c: '#17222a', n: w.n});
-    for (const [id, v] of day.list) if (v.at && !v.home) out.push(v.went === true ? {id, p: T.z.xy(v.at), pr: v.via ? 30 : 40, t: T.nums.get(id), ride: v.via && rideOf(v.n), c: day.c, n: v.n} : {id, p: T.z.xy(v.at), pr: 35, kind: 'plan', c: day.c, n: v.n});
+    for (const w of [day.from, day.to]) if (w) out.push({id: 'home', p: w.p, pr: 50, kind: 'home', c: '#17222a', n: w.n, fresh: w.fresh});
+    for (const [id, v] of day.list) if (v.at && !v.home) out.push({id, p: T.z.xy(v.at), t: T.nums.get(id), ride: v.via && rideOf(v.n, v.how), c: day.c, n: tagOf(v.n), ...(v.bed && v.went === true ? {pr: 50, kind: 'home', c: '#17222a'} : v.went === true ? {pr: v.via ? 30 : 40} : v.bed ? {pr: 45, kind: 'home', c: '#17222a', fresh: true} : {pr: id === T.up ? 45 : v.via ? 28 : 35, kind: 'plan', up: id === T.up})});
   }
-  return out.filter((q, i) => q.id !== 'home' || out.findIndex(o => o.id === 'home' && far(o.p, q.p) < .05) === i);
+  return out.filter((q, i) => q.kind !== 'home' || out.findIndex(o => o.kind === 'home' && far(o.p, q.p) < .05) === i);
+}
+function apart(T, pins, most) {
+  if (pins.length < 5) return null; const size = b => Math.max(b[2] - b[0], b[3] - b[1], 6), all = boxOf(pins.map(q => q.p));
+  for (const R of [8, 25]) {
+    const main = pins.map(a => pins.filter(b => far(a.p, b.p) < R)).sort((a, b) => b.length - a.length)[0], rest = pins.filter(q => !main.includes(q)), b = boxOf(main.map(q => q.p)); if (!rest.length || main.length < pins.length * most || size(all) < size(b) * 2.5 || R < 25 && rest.some(q => !q.ride)) continue;
+    const mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], by = new Map(); for (const q of rest) { const n = cityOf(T, q.p); by.set(n, [...(by.get(n) ?? []), q]); }
+    return {box: [b[0] - .3, b[1] - .3, b[2] + .3, b[3] + .3], away: [...by].map(([n, l]) => { const p = [l.reduce((s, q) => s + q.p[0], 0) / l.length, l.reduce((s, q) => s + q.p[1], 0) / l.length]; return {n: l.length > 1 && n ? n : l[0].n, p, km: Math.round(far(p, mid))}; })};
+  }
+  return null;
+}
+function cityOf(T, p) {
+  const near = (T.land?.guide?.names ?? []).filter(x => x[3]?.to && !x[3].km).map(([n, lo, la]) => [far(T.z.xy([lo, la]), p), n]).sort((a, b) => a[0] - b[0])[0]; if (near?.[0] < 30) return near[1]; const l = locate(T.z.ll(p)); return l?.county ? short(TW.county.get(l.county).n) : l?.unit?.n ?? '';
 }
 function sightsOf(T, all) {
   return (T.land?.guide?.sights ?? []).map(s => [s, beenTo(s)]).filter(([, v]) => !(v?.went === true && tripOf(v) === T.id)).map(([s, v]) => ({id: s.id, p: T.z.xy(s.at), pr: v ? 20 : 15, kind: 'sight', old: !!v, n: s.n, zoom: all ? 0 : 30, tagAt: all ? 0 : 24}));
@@ -816,16 +919,16 @@ function sightsOf(T, all) {
 function tripScene(id, at, big) {
   const T = tale(id); if (!T.z || (T.zone !== 'TWN' && !T.nation)) return null; if (at === 'next') return nextScene(T, big);
   const days = at === 'all' ? T.days : T.days.filter(d => d.d === at), pins = pinsOf(T, days), pts = [...pins.map(p => p.p), ...days.flatMap(d => d.legs.flatMap(l => l.pts))];
-  if (!pts.length) { if (at !== 'all') return null; const l = locate(T.spots[0]); pts.push(...(l?.unit && T.zone !== 'TWN' ? corners(l.unit.box) : l?.unit ? corners(TW.county.get(l.county).box) : T.spots.map(T.z.xy))); }
-  const box = boxOf(pts), spots = pins.filter(p => p.kind !== 'plan').map(p => p.p), show = days.filter(d => d.legs.length || d.way.length);
-  return {...base(T), key: id + at + (big ? 'b' : ''), sig: [id, at, turn, view.sel, big].join(), box, min: T.zone === 'TWN' ? 1.2 : 6, max: T.land?.reach === .6 ? 170 : 90, days: show, spots: [...spots, ...placesIn(id).filter(([, v]) => v.went === 'before' && v.at).map(([, v]) => T.z.xy(v.at))], pins: [...pins, ...(big ? sightsOf(T) : [])], names: townNames(T, box), sel: big ? view.sel : null};
+  if (!pts.length) { if (at !== 'all') return null; const l = locate(T.spots[0]); pts.push(...(T.land?.fine ? T.spots.map(T.z.xy) : l?.unit && T.zone !== 'TWN' ? corners(l.unit.box) : l?.unit ? corners(TW.county.get(l.county).box) : T.spots.map(T.z.xy))); }
+  const split = apart(T, pins.filter(q => q.id !== 'link'), at === 'all' ? .75 : .6), box = split?.box ?? boxOf(pts), spots = pins.filter(p => p.kind !== 'plan' && !p.fresh).map(p => p.p), show = days.filter(d => d.legs.length || d.way.length);
+  return {...base(T), key: id + at + (big ? 'b' : ''), sig: [id, at, turn, view.sel, big].join(), box, away: split?.away, min: T.zone === 'TWN' || T.land ? 1.2 : 6, max: T.land?.reach < 5 ? 170 : 90, days: show, spots: [...spots, ...placesIn(id).filter(([, v]) => v.went === 'before' && v.at).map(([, v]) => T.z.xy(v.at))], pins: [...pins, ...(big ? sightsOf(T) : [])], names: townNames(T, box), sel: big ? view.sel : null};
 }
 function nextScene(T, big) {
   if (!T.z) return null;
   const g = T.land?.guide, sel = big ? view.sel : null;
-  if (g) { const around = boxOf(g.sights.map(s => T.z.xy(s.at))), mid = q => { const b = boxOf(g.sights.filter(s => s.k === q.k).map(s => T.z.xy(s.at))); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
-    const pins = !big ? g.groups.filter(q => q.k).map(q => ({id: q.k, p: mid(q), pr: 30, kind: 'corner', t: q.k, old: g.sights.some(s => s.k === q.k && beenTo(s)), n: q.n})) : [...sightsOf(T, true), ...T.left.filter(([, v]) => v.at).map(([id, v]) => ({id, p: T.z.xy(v.at), pr: 16, kind: 'no', n: v.n}))];
-    return {...base(T), key: T.id + 'next' + big, sig: ['next', T.id, turn, sel, big].join(), box: around, min: 1.2, spots: T.days.flatMap(d => d.way.map(w => w.p)).concat(visited().list.filter(v => inTW(v.at)).map(v => T.z.xy(v.at)).filter(p => p[0] > around[0] - 9 && p[0] < around[2] + 9 && p[1] > around[1] - 9 && p[1] < around[3] + 9)), days: [], pass: T.days, pins, names: big ? townNames(T) : [], sel, lines: false}; }
+  if (g) { const mid = q => { const b = boxOf(g.sights.filter(s => s.k === q.k).map(s => T.z.xy(s.at))); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
+    const pins = !big ? g.groups.filter(q => q.k).map(q => ({id: q.k, p: mid(q), pr: 30, kind: 'corner', t: q.k, old: g.sights.some(s => s.k === q.k && beenTo(s)), n: q.n})) : [...sightsOf(T, true), ...T.left.filter(([, v]) => v.at).map(([id, v]) => ({id, p: T.z.xy(v.at), pr: 16, kind: 'no', n: tagOf(v.n)}))], split = apart(T, g.groups.filter(q => q.k).map(q => ({p: mid(q), n: q.n})), .7), around = split?.box ?? boxOf(g.sights.map(s => T.z.xy(s.at)));
+    return {...base(T), key: T.id + 'next' + big, sig: ['next', T.id, turn, sel, big].join(), box: around, away: split?.away, min: 1.2, spots: T.days.flatMap(d => d.way.filter(w => !w.soon && !w.fresh).map(w => w.p)).concat(visited().list.filter(v => inTW(v.at) === (T.zone === 'TWN')).map(v => T.z.xy(v.at)).filter(p => p[0] > around[0] - 9 && p[0] < around[2] + 9 && p[1] > around[1] - 9 && p[1] < around[3] + 9)), days: [], pass: T.days, pins, names: big ? townNames(T) : [], sel, lines: false}; }
   return areaScene(T.area, big, T.left.filter(([, v]) => v.at).map(([id, v]) => ({id, p: T.z.xy(v.at), pr: 16, kind: 'no', n: v.n})));
 }
 function areaScene(code, big, pins = []) {
@@ -872,14 +975,15 @@ function kids(a, b) {
   while (cur) { const x = cur.nextSibling; cur.remove(); cur = x; }
 }
 const fill = (el, html) => { const t = document.createElement('div'); t.innerHTML = html; kids(el, t); };
-let queued = 0, pane = null, bigPane = null, arrive = null;
+let queued = 0, pane = null, bigPane = null, arrive = null, stay = null;
+for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, () => { stay = null; }, {passive: true, capture: true});
 function render() { queued ||= requestAnimationFrame(renderNow); }
 function renderNow() {
   cancelAnimationFrame(queued); queued = 0; const ok = ready; document.body.className = ok ? page.at : 'door';
   fill(app, ok ? {home: homePage, trip: tripPage, area: areaPage}[page.at]() : keyPage());
   const t = $('toast'), dock = app.querySelector('.dock'); t.style.bottom = dock && t.parentNode === document.body ? dock.offsetHeight + 8 + 'px' : '';
   if (ok && pane) fill($('sheetin'), pane()); if (ok && bigPane) fill($('bigin'), bigPane()); if (ok && reel) caption();
-  if (ok && arrive) { const f = arrive; arrive = null; f(); }
+  if (ok && arrive) { const f = arrive; arrive = null; f(); } else if (ok) stay?.();
   for (const el of document.querySelectorAll('[data-chart]')) { el._c ??= chart(el, 'live' in el.dataset); try { el._c.show(sceneOf(el.dataset.chart)); } catch (e) { console.error('地圖畫不出來', el.dataset.chart, e); } }
   pictures();
 }
@@ -911,13 +1015,14 @@ function status() {
 }
 
 function homePage() {
-  const l = trips(), v = visited(), now = nowTrip(), tw = view.atlas === 'tw', abroad = [...v.zones].filter(z => z !== 'TWN').length, gone = [...S.trips].filter(([, t]) => t.gone);
-  return `<header class="top"><div class="row"><h1>我的旅行</h1><div class="seg" role="group" aria-label="地圖看哪裡"><button data-do="atlas" data-v="tw" aria-pressed="${tw}">台灣</button><button data-do="atlas" data-v="w" aria-pressed="${!tw}">世界</button></div></div><p class="sum">${l.length ? `記了 ${l.length} 趟` : '從第一趟開始記'}${v.counties.size ? `，台灣去過 ${v.counties.size} 個縣市` : ''}${abroad ? `，國外 ${abroad} 個國家` : ''}</p></header>
+  const l = trips(), v = visited(), now = nowTrip(), tw = view.atlas === 'tw', abroad = [...v.zones].filter(z => z !== 'TWN').length, gone = [...S.trips].filter(([, t]) => t.gone), did = l.filter(([, t]) => begun(t)).length, next = l.filter(([, t]) => !begun(t)).at(-1)?.[1];
+  const sum = [did ? `記了 ${did} 趟` : '', v.counties.size ? `台灣去過 ${v.counties.size} 個縣市` : '', abroad ? `國外 ${abroad} 個國家` : '', next ? `下一趟${esc(next.n)}${soonText(next) ? '，' + soonText(next) : ''}` : ''].filter(Boolean).join('，');
+  return `<header class="top"><div class="row"><h1>我的旅行</h1><div class="seg" role="group" aria-label="地圖看哪裡"><button data-do="atlas" data-v="tw" aria-pressed="${tw}">台灣</button><button data-do="atlas" data-v="w" aria-pressed="${!tw}">世界</button></div></div><p class="sum">${sum || '從第一趟開始記'}</p></header>
 <section class="atlas"><div class="chart" data-chart="home" data-keep role="img" aria-label="去過的地方是黃色"></div><div class="under"><span>黃色是去過的，點一塊看裡面</span>${btn('tick', '標以前去過的')}</div></section>
 <div class="body">${trouble ? `<p class="warn">${esc(trouble)}</p>` : ''}${status()}${pinTip()}${now ? `<section class="now"><h2>正在玩：${esc(now[1].n)}，第 ${gap(now[1].from, today()) + 1} 天</h2>${btn('trip', '打開，記今天的', 'flat big', `data-id="${now[0]}"`)}</section>` : ''}
 ${btn('new', '＋ 新的一趟', 'go big')}
-${l.length ? `<section><h2>每一趟</h2><div class="cards">${l.map(([id, t]) => { const T = tale(id), n = T.days.length;
-    return `<button class="card" data-k="${id}" data-do="trip" data-id="${id}"><div class="face">${t.cover ? pic(coverOf(id, t), 'alt=""') : T.spots ? `<div class="chart" data-chart="card:${id}" data-keep></div>` : ''}</div><div class="words"><b>${esc(t.n)}</b><span>${when(t)}${t.from?.length === 10 && n > 1 ? `，${n} 天` : ''}</span>${T.count ? `<span>${begun(t) ? `去了 ${T.count} 個地方` : ''}</span>` : ''}${T.left.length ? `<span class="left">還有 ${T.left.length} 個地方留到下次</span>` : ''}</div></button>`; }).join('')}</div></section>` : `<p class="mute">以前的旅行也可以補：只記得年月也沒關係${SNAPS ? '，選幾張照片就好' : ''}。</p>`}
+${l.length ? `<section><h2>每一趟</h2><div class="cards">${l.map(([id, t]) => { const T = tale(id), n = T.days.length, todo = begun(t) ? 0 : (t.todo ?? []).filter(x => !x.done).length;
+    return `<button class="card" data-k="${id}" data-do="trip" data-id="${id}"><div class="face">${t.cover ? pic(coverOf(id, t), 'alt=""') : T.spots ? `<div class="chart" data-chart="card:${id}" data-keep></div>` : ''}</div><div class="words"><b>${esc(t.n)}</b><span>${when(t)}${t.from?.length === 10 && n > 1 ? `，${n} 天` : ''}</span>${begun(t) ? T.count ? `<span>去了 ${T.count} 個地方</span>` : '' : `<span>${[soonText(t), T.plan ? `排了 ${T.plan} 個地方` : ''].filter(Boolean).join('，')}</span>`}${todo ? `<span class="left">出發前還有 ${todo} 件事</span>` : ''}${T.left.length ? `<span class="left">還有 ${T.left.length} 個地方留到下次</span>` : ''}</div></button>`; }).join('')}</div></section>` : `<p class="mute">以前的旅行也可以補：只記得年月也沒關係${SNAPS ? '，選幾張照片就好' : ''}。</p>`}
 ${gone.length ? `<details><summary><span><b>拿掉的旅行</b></span></summary><ul class="next">${gone.map(([id, t]) => `<li><span><b>${esc(t.n)}</b><small>${when(t)}</small></span>${btn('bring', '放回來', 'flat', `data-id="${id}"`)}</li>`).join('')}</ul></details>` : ''}
 <div class="chips">${btn('phone', MOVE)}</div>
 <footer>紀錄${SNAPS ? '和照片' : ''}存在你私人的 GitHub 裡，沒有鑰匙的人打開這一頁是空的。海岸線、道路和地名 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a>，各國輪廓 Natural Earth</footer></div>`;
@@ -928,18 +1033,19 @@ const viewsBar = T => `<div role="group" aria-label="地圖看哪一天">${[['al
 const zoomers = `<div class="zoom">${btn('zin', '＋', '', 'aria-label="放大"')}${btn('zout', '－', '', 'aria-label="縮小"')}</div>`;
 function pinCard(T) {
   const id = view.sel, s = T.land?.guide?.sights.find(s => s.id === id), v = s && beenTo(s) || S.places.get(id), then = v?.went === true && tripOf(v) !== T.id; if (!v && !s) return ''; const p = v && photosAt(p => p.place === id)[0], mine = v && tripOf(v) === T.id && v.went !== 'before';
-  return `<div class="over" data-k="over">${p ? pic(pathOf(p[1].trip, p[0], true), 'alt=""') : ''}<span><b>${esc(v?.n ?? s.n)}</b><small>${mine ? v.went === true ? T.days.find(d => d.d === v.day)?.n ?? '' : '還沒去' : v?.went === 'before' ? '以前去過' : then ? '去過了' : '還沒去'}${where(v?.at ?? s.at, T.land) ? '，' + where(v?.at ?? s.at, T.land) : ''}</small></span>${mine && v.went === true ? btn('see', '看這一站', 'flat', `data-id="${id}"`) : mine ? btn('stop', '改', 'flat', `data-id="${id}"`) : then ? btn('trip', '看那一趟', 'flat', `data-id="${tripOf(v)}"`) : btn('sight', v?.went === 'before' ? '沒去過' : '去過', 'flat', `data-id="${id}"`)}</div>`;
+  return `<div class="over" data-k="over">${p ? pic(pathOf(p[1].trip, p[0], true), 'alt=""') : ''}<span><b>${esc(v?.n ?? s.n)}</b><small>${mine ? v.went === true ? T.days.find(d => d.d === v.day)?.n ?? '' : [v.went == null ? T.days.find(d => d.d === v.day)?.n : '', v.went == null && v.time ? v.time : '還沒去'].filter(Boolean).join('，') : v?.went === 'before' ? '以前去過' : then ? '去過了' : '還沒去'}${where(v?.at ?? s.at, T.land) ? '，' + where(v?.at ?? s.at, T.land) : ''}</small></span>${mine && (v.went === true || v.went == null && !over(T.t)) ? btn('see', '看這一站', 'flat', `data-id="${id}"`) : mine ? btn('stop', '改', 'flat', `data-id="${id}"`) : then ? btn('trip', '看那一趟', 'flat', `data-id="${tripOf(v)}"`) : btn('sight', v?.went === 'before' ? '沒去過' : '去過', 'flat', `data-id="${id}"`)}</div>`;
 }
 function tripPage() {
   const id = page.trip, t = S.trips.get(id); if (!t || t.gone) return `<nav class="bar">${btn('home', '我的旅行', 'back')}</nav><div class="load"><p>找不到這一趟</p></div>`;
   const T = tale(id), all = photosAt(v => v.trip === id), loose = all.filter(([, v]) => !v.day), map = !!T.spots, km = rode(t, T.km);
-  const words = `<h1>${esc(t.n)}</h1><p class="when">${when(t)}</p><p class="sum">${T.count ? `去了 ${T.count} 個地方` : begun(t) ? '還沒記地方' : '還沒出發'}${km ? '，' + km : ''}${all.length ? `，${all.length} 張照片` : ''}</p>`;
+  const words = `<h1>${esc(t.n)}</h1><p class="when">${when(t)}</p><p class="sum">${[T.count ? `去了 ${T.count} 個地方` : begun(t) ? T.plan ? '' : '還沒記地方' : soonText(t) || '還沒出發', T.plan ? T.count ? `還有 ${T.plan} 個` : `排了 ${T.plan} 個地方` : '', km, all.length ? `${all.length} 張照片` : ''].filter(Boolean).join('，')}</p>`, long = T.days.length > 3;
   return `<div class="wide">${mapPart(id)}</div>
-<div class="list"><nav class="bar">${btn('home', '我的旅行', 'back')}${btn('set', '改這一趟')}</nav>
+<div class="list${long ? ' long' : ''}"><nav class="bar">${btn('home', '我的旅行', 'back')}${btn('set', '改這一趟')}</nav>
 ${t.cover ? `<header class="head pic">${btn('photo', pic(coverOf(id, t), 'alt="封面照片"'), '', `data-id="${esc(t.cover.id)}" aria-label="看封面照片"`)}<div class="words">${words}</div></header>` : `<header class="head">${words}</header>`}
 ${trouble ? `<p class="tip warn">${esc(trouble)}</p>` : ''}${map ? `<div class="chart all narrow" data-chart="trip:${id}:all" data-keep role="img" aria-label="整趟的路線">${btn('map', '放大看', 'tap', `data-id="${id}"`)}</div>` : ''}
-<dl class="facts">${Object.entries(FACT).filter(([k]) => t[k]).map(([k, n]) => `<div><button data-do="fact" data-f="${k}"><span>${n}</span><b>${esc(k === 'by' ? HOW[t.by] : t[k])}</b></button></div>`).join('')}</dl>${Object.keys(FACT).some(k => !t[k]) && begun(t) ? `<div class="chips asks">${Object.entries(FACT).filter(([k]) => !t[k]).map(([k, n]) => btn('fact', '＋ ' + n, '', `data-f="${k}"`)).join('')}</div>` : ''}
-${!SNAPS && !T.count && begun(t) ? `<section class="tip"><b>先記去了哪裡</b><p>按下面的「加一個地方」，打店名或景點。或按「說一段」用講的，講到哪一站就會放到哪一站。</p></section>` : ''}${SNAPS && !all.length && begun(t) ? `<section class="tip"><b>把這趟拍的照片一次選進來</b><p>按下面的「放照片」，選很多張也可以。會照拍的時間排到每一天，照片裡有位置的，還會自己找到是哪一站。</p></section>` : ''}
+<dl class="facts">${Object.entries(FACT).filter(([k]) => t[k]).map(([k, n]) => `<div><button data-do="fact" data-f="${k}"><span>${n}</span><b>${esc(k === 'by' ? T.way(t.by) : t[k])}</b></button></div>`).join('')}</dl>${Object.keys(FACT).some(k => !t[k]) && begun(t) ? `<div class="chips asks">${Object.entries(FACT).filter(([k]) => !t[k]).map(([k, n]) => btn('fact', '＋ ' + n, '', `data-f="${k}"`)).join('')}</div>` : ''}
+${todoPart(T)}${!T.count && T.days.some(d => d.rest.length) ? `<section class="tip"><b>這幾天去了哪裡？</b><p>下面每一天都有當初排的地方，有去的點一下。整天都照著走，就按「都有去」。</p></section>` : !SNAPS && !T.count && !T.plan && begun(t) ? `<section class="tip"><b>先記去了哪裡</b><p>按下面的「加一個地方」，打店名或景點。或按「說一段」用講的，講到哪一站就會放到哪一站。</p></section>` : ''}${SNAPS && !all.length && begun(t) ? `<section class="tip"><b>把這趟拍的照片一次選進來</b><p>按下面的「放照片」，選很多張也可以。會照拍的時間排到每一天，照片裡有位置的，還會自己找到是哪一站。</p></section>` : ''}
+${long ? `<nav class="jump" data-k="jump" aria-label="跳到哪一天">${T.days.map(d => btn('jump', d.date ? md(d.date) : d.n, '', `data-d="${d.d}"${d.date === today() ? ' aria-current="date"' : ''} style="--c:${d.c}"`)).join('')}</nav>` : ''}
 ${T.days.map(d => dayPart(T, d)).join('')}
 ${loose.length ? `<section class="loose" data-k="loose"><h2>不知道是哪一天的</h2><p class="mute">${loose.length} 張照片沒有日期，或不是這幾天拍的。放到：</p><div class="chips">${T.days.map(d => btn('looseday', d.n, '', `data-d="${d.d}"`)).join('')}</div><br>${gallery(loose)}</section>` : ''}
 ${begun(t) && T.area ? nextPart(T) : ''}
@@ -952,39 +1058,46 @@ function gallery(l) {
   if (row.length) rows.push([row, l.length > 2 && sum < 1.7 ? 2.4 - sum : 0]);
   return `<div class="pics">${rows.map(([row, gapw]) => `<div>${row.map(([[id, v], r]) => `<button data-k="${id}" data-do="photo" data-id="${id}" style="flex:${r.toFixed(3)} ${r.toFixed(3)} 0;aspect-ratio:${r.toFixed(3)}" aria-label="${v.t ? v.t.slice(11, 16) + ' 的' : ''}照片${v.say ? '：' + esc(v.say) : ''}">${pic(pathOf(v.trip, id, l.length > 1), 'alt="" decoding="async"')}${v.say ? '<i></i>' : ''}</button>`).join('')}${gapw ? `<span style="flex:${gapw.toFixed(2)} ${gapw.toFixed(2)} 0"></span>` : ''}</div>`).join('')}</div>`;
 }
+function todoPart(T) {
+  const l = T.t.todo; if (!l?.length || over(T.t)) return ''; const left = l.filter(x => !x.done).length, text = left ? `出發前，還有 ${left} 件` : '出發前的事都做好了';
+  const list = `<ul>${l.map((x, i) => `<li><button data-do="todo" data-i="${i}" aria-pressed="${!!x.done}"><i></i><span><b>${esc(x.n)}</b>${x.say ? `<small>${esc(x.say)}</small>` : ''}</span></button>${/^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">打開</a>` : ''}</li>`).join('')}</ul>${btn('todos', '改清單', 'more text')}`;
+  return begun(T.t) || !left ? `<details class="todo" data-k="todo2"><summary><span><b>${text}</b></span></summary>${list}</details>` : `<section class="todo" data-k="todo"><h2>${text}</h2>${list}</section>`;
+}
+const backTo = n => `回${/^\w/.test(n) ? ' ' : ''}${esc(n)}`;
 function dayPart(T, d) {
-  const {id, t} = T, seen = d.list.filter(([, v]) => count(v) && v.at), center = T.land?.guide?.center ?? (T.spots && T.z ? {at: T.z.ll((b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])(boxOf(T.spots.map(T.z.xy))))} : null);
-  const out = T.land?.guide && seen.map(([, v]) => [far(T.z.xy(v.at), T.z.xy(center.at)), v]).sort((a, b) => b[0] - a[0])[0]?.[1], loose = photosAt(v => v.trip === id && v.day === d.d && !S.places.has(v.place));
+  const {id, t} = T, name = t.titles?.[d.d], zoned = T.land?.guide?.names.some(x => x[3]?.km), trail = zoned && !name ? d.list.filter(([, v]) => v.at && !v.home).map(([, v]) => areaOf(v.at, T.land, T.z)).filter((n, i, l) => n && n !== l[i - 1]).join(' → ') : '', dots = d.list.filter(([, v]) => v.at).length, way = rode(t, d.km) || moved(d.legs, T.way), todo = d.list.filter(([, v]) => v.went !== true).length, seen = d.list.filter(([, v]) => count(v) && v.at), center = T.land?.guide?.center ?? (T.spots && T.z ? {at: T.z.ll((b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])(boxOf(T.spots.map(T.z.xy))))} : null);
+  const out = T.land?.guide && !zoned && seen.map(([, v]) => [far(T.z.xy(v.at), T.z.xy(center.at)), v]).sort((a, b) => b[0] - a[0])[0]?.[1], loose = photosAt(v => v.trip === id && v.day === d.d && !S.places.has(v.place));
   const title = T.days.length === 1 && !d.date ? '去過的地方' : `第 ${d.d} 天`, rows = [];
   if (d.from) rows.push(`<li data-k="from"><div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>${esc(d.from.n)}</b><small>出發</small></div></div></li>`);
   for (const [pid, v] of d.list) rows.push(stopRow(T, d, pid, v));
-  if (d.to) { const l = d.legs.find(l => l.to === 'home'); rows.push(`<li data-k="to">${l && !l.air ? `<span class="how">${howLong(l, l.how)}</span>` : ''}<div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>回${esc(d.to.n)}</b></div></div></li>`); }
-  return `<section class="day" data-k="day${d.d}" id="d${d.d}" style="--c:${d.c};--t:${inkOn(d.c)}"><h2>${title}${d.date ? ` <small>${d.n}</small>` : ''}</h2>
-<p class="far">${out ? `<span>${far(T.z.xy(out.at), T.z.xy(center.at)) < center.km ? `都在${center.n}市區裡` : `最遠到${esc(out.n)}，${where(out.at, T.land)}`}</span>` : ''}${rode(t, d.km) ? `<span>${rode(t, d.km)}</span>` : ''}${!d.list.length && !loose.length ? `<span>${ahead(t, d) ? '還沒排' : '這天還沒記'}</span>` : ''}</p>
-${T.days.length > 1 && d.way.length > 1 ? `<div class="chart mini narrow" data-chart="day:${id}:${d.d}" data-keep role="img" aria-label="這天的路線"></div>` : ''}
+  if (d.to) { const l = d.legs.find(l => l.to === 'home'), how = !(d.date < today()) && goes(d.use, d.use.length, d.to) || l && !l.air && howLong(l, l.how, T.way); rows.push(`<li data-k="to" class="${d.to.soon ? 'plan' : ''}">${how ? btn('howback', esc(how), 'how', `data-d="${d.d}"`) : ''}<div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>${backTo(d.to.n)}</b></div></div></li>`); }
+  return `<section class="day" data-k="day${d.d}" id="d${d.d}" style="--c:${d.c};--t:${inkOn(d.c)}"><h2>${title}${d.date ? ` <small>${d.n}</small>` : ''}</h2>${name ? btn('title', esc(name), 'title', `data-d="${d.d}"`) : ''}
+<p class="far">${trail ? `<span>${esc(trail)}</span>` : ''}${out ? `<span>${far(T.z.xy(out.at), T.z.xy(center.at)) < center.km ? `都在${center.n}市區裡` : `最遠到${esc(out.n)}，${where(out.at, T.land)}`}</span>` : ''}${way ? `<span>${way}</span>` : ''}${!d.list.length && !d.rest.length && !loose.length ? `<span>${ahead(t, d) ? '還沒排' : '這天還沒記'}</span>` : ''}</p>
+${T.days.length > 1 && dots && (dots > 1 || d.way.length > 1) ? `<div class="chart mini narrow" data-chart="day:${id}:${d.d}" data-keep role="img" aria-label="這天的路線"></div>` : ''}
 ${t.notes?.[d.d] ? btn('note', esc(t.notes[d.d]), 'say', `data-d="${d.d}"`) : ''}${rows.length ? `<ol class="stops">${rows.join('')}</ol>` : ''}${loose.length ? `<div class="spare">${rows.length ? '<p class="mute">這天的其他照片，點一張可以搬到某一站</p>' : ''}${gallery(loose)}</div>` : ''}
-${btn('add', '＋ 加一個地方', 'more text', `data-d="${d.d}"`)}</section>`;
+${d.rest.length ? `<div class="spare"><p class="mute">這天還排了這些，有去的點一下</p><div class="chips">${d.rest.map(([k, v]) => btn('did', esc(tagOf(v.n)), '', `data-id="${k}"`)).join('')}${d.rest.length > 1 ? btn('dayall', '都有去', 'go', `data-d="${d.d}"`) : ''}</div></div>` : ''}${todo > 1 && d.date && (d.date < today() || d.date === today() && new Date().getHours() > 17) ? btn('dayall', d.date === today() ? '剩下的都去了' : '這天排的都有去', 'more text', `data-d="${d.d}"`) : ''}${btn('add', '＋ 加一個地方', 'more text', `data-d="${d.d}"`)}</section>`;
 }
 function stopRow(T, d, id, v) {
-  const on = v.went === true, l = d.legs.find(l => l.to === id), p = photosAt(p => p.place === id), at = p.map(([, p]) => p.t?.slice(11, 16)).filter(Boolean), how = l && (l === d.legs[0] && d.way[0].link ? `從${d.way[0].n}過來，` : '') + howLong(l, l.how), small = [v.home ? '中間回去一趟' : where(v.at, T.land), at.length ? at[0] + (at.at(-1) > at[0] ? ' 到 ' + at.at(-1) : '') : '', v.guess ? '名字是猜的' : ''].filter(Boolean).join('，');
-  return `<li data-k="${id}" id="s-${id}" class="${on ? '' : 'plan'}">${l ? btn('how', how || '怎麼去的？', 'how', `data-id="${id}"`) : ''}<div class="at"><i class="dot${v.home ? ' home' : ''}">${v.home || v.bed ? HOUSE : v.via ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${rideOf(v.n)}" fill="currentColor"/></svg>` : on ? T.nums.get(id) : ''}</i><div class="row">${btn('stop', `<b>${esc(v.n)}</b><small>${esc(small)}</small>`, 'name', `data-id="${id}"`)}${on ? '' : btn('here', '到了', 'go', `data-id="${id}"`)}</div></div>${v.say ? `<p class="say">${esc(v.say)}</p>` : ''}${gallery(p)}</li>`;
+  const on = v.went === true, live = !over(T.t), up = T.up === id, l = d.legs.find(l => l.to === id), p = photosAt(p => p.place === id), at = p.map(([, p]) => p.t?.slice(11, 16)).filter(Boolean), L = d.use.some(([k]) => k === id) ? d.use : d.list, move = goes(L, L.findIndex(([k]) => k === id), v), how = move || l && (l === d.legs[0] && d.way[0].link ? `從${d.way[0].n}過來，` : '') + howLong(l, l.how, T.way) + (l.how || l.text || l.air ? '' : `，怎麼去${on ? '的' : ''}？`), spot = v.at || on ? where(v.at, T.land) : '', zoned = T.land?.fine, prev = zoned && d.list[d.list.findIndex(([k]) => k === id) - 1]?.[1], small = [v.home ? '中間回去一趟' : zoned && (v.n.includes(spot) || prev?.at && where(prev.at, T.land) === spot) ? '' : spot, v.open ? '還沒決定，點這裡找店' : '', at.length ? at[0] + (at.at(-1) > at[0] ? ' 到 ' + at.at(-1) : '') : '', v.guess ? '名字是猜的' : ''].filter(Boolean).join('，');
+  const hint = s => `<p class="hint">${s.split('\n').map(x => x.startsWith('⚠') ? `<b class="warn">${esc(x)}</b>` : `<span>${esc(x)}</span>`).join('')}</p>`, web = (u, n) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : '', alt = !on && v.alt, links = live ? web(v.url, linkName(v.url)) + (v.local ? btn('local', '給司機看', '', `data-id="${id}"`) : '') : '';
+  return `<li data-k="${id}" id="s-${id}" class="${on ? '' : 'plan'}${up ? ' up' : ''}">${l || move ? btn('how', esc(how || (on ? '怎麼去的？' : '怎麼去？')), 'how', `data-id="${id}"`) : ''}<div class="at"><i class="dot${v.home || v.bed ? ' home' : ''}">${v.home || v.bed ? HOUSE : v.via ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${rideOf(v.n, v.how)}" fill="currentColor"/></svg>` : T.nums.get(id) ?? ''}</i><div class="row">${btn(v.open ? 'fill' : 'stop', `${up || live && v.time ? `<small class="time">${up ? '<em>下一站</em>' : ''}${esc(live && v.time || '')}</small>` : ''}<b>${esc(v.n)}</b>${small ? `<small>${esc(small)}</small>` : ''}`, 'name', `data-id="${id}"`)}${on || v.open || !begun(T.t) || d.date > today() ? '' : btn('here', '到了', 'go', `data-id="${id}"`)}</div></div>${v.say ? `<p class="say">${esc(v.say)}</p>` : ''}${live && v.tip ? hint(v.tip) : ''}${links ? `<p class="links">${links}</p>` : ''}${alt && live ? hint(`備案：${alt.n}${alt.tip ? '，' + alt.tip : ''}`) + `<p class="links">${web(alt.url, '備案的 ' + linkName(alt.url))}${btn('swap', '改去備案', '', `data-id="${id}"`)}</p>` : ''}${gallery(p)}</li>`;
 }
 function nextPart(T) {
   const g = T.land?.guide, c = T.zone === 'TWN' ? TW?.county.get(T.area) : null, v = visited(), n = c ? c.towns.filter(t => !v.towns.has(t.code)) : [], name = c ? short(c.n) : WORLD?.by.get(T.area)?.n ?? '';
   return `<section class="next" id="next"><h2>下次去哪個角落</h2><p class="mute">黃色是去過的，其他還沒去。</p><div class="chart" data-chart="next:${T.id}" data-keep role="img" aria-label="去過和還沒去的地方">${btn('map', '放大看', 'tap', `data-id="${T.id}" data-v="next"`)}</div>
 ${T.left.length ? `<ul>${T.left.map(([id, v]) => `<li data-k="${id}"><span><b>${esc(v.n)}</b><small>這次沒去，${where(v.at, T.land)}</small></span>${btn('did', '其實有去', 'flat', `data-id="${id}"`)}</li>`).join('')}</ul>` : ''}
 ${g ? g.groups.map(q => { const l = g.sights.filter(s => s.k === q.k), k = l.filter(beenTo).length;
-    return `<details data-k="g${q.k}" name="corner"><summary><i class="key">${q.k || q.n[0]}</i><span><b>${esc(q.n)}</b><small>${esc(q.how)}</small></span><i>${k ? `去過 ${k} 個` : `${l.length} 個`}</i></summary><ul>${l.map(s => `<li data-k="${s.id}"><span><b>${esc(s.n)}</b><small>${where(s.at, T.land)}</small></span><span class="chips" style="flex:none">${beenTo(s)?.went === true ? `<button aria-pressed="true" disabled>${tripOf(beenTo(s)) === T.id ? '這次去了' : '去過了'}</button>` : btn('sight', '去過', '', `data-id="${s.id}" aria-pressed="${!!beenTo(s)}"`)}</span></li>`).join('')}</ul></details>`; }).join('')
+    return `<details data-k="g${q.k}" name="corner"><summary><i class="key${k ? ' on' : ''}">${q.k || q.n[0]}</i><span><b>${esc(q.n)}</b><small>${esc(q.how)}</small></span><i>${k ? `去過 ${k} 個` : `${l.length} 個`}</i></summary><ul>${l.map(s => `<li data-k="${s.id}"><span><b>${esc(s.n)}</b><small>${where(s.at, T.land)}</small></span><span class="chips" style="flex:none">${S.places.get(s.id)?.went == null && tripOf(S.places.get(s.id) ?? {}) === T.id && !over(T.t) ? '<button disabled>這次排了</button>' : beenTo(s)?.went === true ? `<button aria-pressed="true" disabled>${tripOf(beenTo(s)) === T.id ? '這次去了' : '去過了'}</button>` : btn('sight', '去過', '', `data-id="${s.id}" aria-pressed="${!!beenTo(s)}"`)}</span></li>`).join('')}</ul></details>`; }).join('')
     : `<p class="mute">${n.length ? `${esc(name)}還有 ${n.length} 個鄉鎮區沒去過。` : ''}</p>${btn('area', `看${esc(name)}去過哪裡`, 'flat big', `data-id="${T.area}"`)}`}</section>`;
 }
 
 function areaPage() {
   const code = page.area, tw = code.startsWith('TW-'), c = tw ? TW?.county.get(code) : PACK.get(code), bar = `<nav class="bar">${btn('home', '我的旅行', 'back')}</nav>`; if (!c) return bar + '<div class="load"><p>打開地圖…</p></div>';
   const v = visited(), name = tw ? c.n : WORLD.by.get(code).n, all = (tw ? c.towns : c.list.length > 1 ? c.list : []).filter(u => u.n), yes = all.filter(u => v.towns.has(u.code)), no = all.filter(u => !v.towns.has(u.code)), own = tw ? v.own.has(code) : v.own.has(code), mark = S.been.has(code), kind = tw ? '個鄉鎮區' : '個省縣';
-  const here = trips().filter(([id]) => { const T = tale(id); return T.area === code || (T.spots ?? []).some(p => { const l = locate(p); return l?.county === code || l?.zone === code; }); });
+  const here = trips().filter(([id]) => { const T = tale(id); return T.area === code || (T.spots ?? []).some(p => { const l = locate(p); return l?.county === code || l?.zone === code; }); }), old = here.filter(([, t]) => begun(t)), soon = here.filter(([, t]) => !begun(t)), links = (n, l) => l.length ? `<section><h2>${n}</h2><div class="chips" style="margin-top:10px">${l.map(([id, t]) => btn('trip', `${esc(t.n)}，${when(t)}`, '', `data-id="${id}"`)).join('')}</div></section>` : '';
   return `${bar}<header class="head"><h1>${esc(name)}</h1><p class="sum">${yes.length ? `${all.length} ${kind}，去過 ${yes.length} 個` : own || mark ? '去過' : '還沒去過'}</p></header>
 <div class="chart" data-chart="area:${code}" data-keep role="img" aria-label="${esc(name)}的地圖，去過的是黃色">${btn('bigarea', '放大看', 'tap', `data-id="${code}"`)}</div>
-<div class="body">${here.length ? `<section><h2>來過這裡</h2><div class="chips" style="margin-top:10px">${here.map(([id, t]) => btn('trip', `${esc(t.n)}，${when(t)}`, '', `data-id="${id}"`)).join('')}</div></section>` : ''}
+<div class="body">${links('要去這裡', soon)}${links('來過這裡', old)}
 ${btn('new', '＋ 記一趟這裡的旅行', 'go big', `data-id="${code}" data-n="${esc(short(name))}"`)}
 ${own ? '' : `<div class="chips">${btn('been', mark ? '以前去過' : '標成以前去過', '', `data-id="${code}" data-n="${esc(name)}" aria-pressed="${mark}"`)}</div>`}
 ${yes.length ? `<section><h2>去過</h2><div class="chips" style="margin-top:10px">${yes.map(u => v.own.has(u.code) ? `<button aria-pressed="true" disabled>${esc(u.n)}</button>` : btn('been', esc(u.n), '', `data-id="${u.code}" data-n="${esc(u.n)}" aria-pressed="true"`)).join('')}</div></section>` : ''}
@@ -1195,8 +1308,8 @@ function shut() { const s = $('sheet'); keep(); if (s.open) s.close(); pane = fo
 let typing = 0, draft = null;
 function keep() {
   clearTimeout(typing); const d = draft; draft = null; if (!d) return; const {c, id, f, value} = d, was = S[c].get(id), v = value.trim(); if (!was) return;
-  if (f === 'n' && !v) return; const next = {...was}; if (f === 'home') { if (v) next.home = {...was.home, n: v}; else delete next.home; } else if (f.startsWith('note')) next.notes = {...was.notes, [f.slice(4)]: v}; else next[f] = v;
-  if (c === 'places' && f === 'n') delete next.guess; if (JSON.stringify(next) !== JSON.stringify(was)) { put(c, id, next); render(); }
+  if (f === 'n' && !v) return; const next = {...was}; if (f === 'home') { if (v) next.home = {...was.home, n: v}; else delete next.home; } else if (/^(note|title)\w/.test(f)) { const [, k, d] = f.match(/^(note|title)(.+)$/); next[k + 's'] = {...was[k + 's'], [d]: v}; } else next[f] = v;
+  if (c === 'places' && f === 'n') { delete next.guess; delete next.open; } if (JSON.stringify(next) !== JSON.stringify(was)) { put(c, id, next); render(); }
 }
 document.addEventListener('input', e => { const {doc: c, id, f} = e.target.dataset ?? {}; if (!c) return; if (draft && (draft.id !== id || draft.f !== f)) keep(); draft = {c, id, f, value: e.target.value}; clearTimeout(typing); typing = setTimeout(keep, 1200); });
 document.addEventListener('change', e => { if (e.target.dataset?.doc) keep(); });
@@ -1206,18 +1319,22 @@ function choose(text, list) {
 }
 
 function stopPane() {
-  const {id} = form, v = S.places.get(id); if (!v) return head('這一站拿掉了'); const trip = tripOf(v), T = tale(trip), list = T.days.find(d => d.d === v.day)?.list ?? [], i = list.findIndex(([k]) => k === id), on = v.went === true, how = v.how ?? T.t.by, first = !T.days.some(d => d.legs.some(l => l.to === id));
+  const {id} = form, v = S.places.get(id); if (!v) return head('這一站拿掉了'); const trip = tripOf(v), T = tale(trip), list = T.days.find(d => d.d === v.day)?.list ?? [], i = list.findIndex(([k]) => k === id), on = v.went === true, plan = v.went == null && !over(T.t), nights = T.days.length - 1 - T.days.findIndex(d => d.d === v.day), how = v.how ?? T.t.by, first = !T.days.some(d => d.legs.some(l => l.to === id));
   const near = v.guess && v.at ? nearby(v.at, T.land).map(s => s[0]).filter(n => n !== v.n) : [];
-  return `${head(esc(v.n))}<label>記一句${words('places', id, 'say', v.say, '好吃嗎？好玩嗎？發生什麼事？')}</label>
+  return `${head(esc(v.n))}${plan ? `<label>幾點${field('places', id, 'time', v.time, '13:00–14:30')}</label><label>提醒自己${words('places', id, 'tip', v.tip, '要先訂位、下午休息')}</label>` : `<label>記一句${words('places', id, 'say', v.say, '好吃嗎？好玩嗎？發生什麼事？')}</label>`}
 ${v.home ? '' : `<label>這裡叫什麼${field('places', id, 'n', v.n)}</label>${near.length ? `<div class="line"><span>是不是這裡</span><div class="chips">${near.map(n => btn('rename', esc(n), '', `data-n="${esc(n)}"`)).join('')}</div></div>` : ''}`}
 ${SNAPS ? btn('pickto', '放照片到這一站', 'flat big', `data-id="${id}"`) : ''}
 <div class="line"><span>有去嗎</span><div class="chips">${chip('went', '有去', on, 'data-v="1"')}${chip('went', '這次沒去', v.went === false, 'data-v=""')}</div></div>
 ${T.days.length > 1 ? `<div class="line"><span>哪一天</span><div class="chips">${T.days.map(d => chip('today', d.n, d.d === v.day, `data-d="${d.d}"`)).join('')}</div></div>` : ''}
-${on && list.length > 1 ? `<div class="line"><span>這天的第 ${i + 1} 個，共 ${list.length} 個</span><div class="chips">${btn('move', '往前', '', `data-v="-1" ${i < 1 ? 'disabled' : ''}`)}${btn('move', '往後', '', `data-v="1" ${i > list.length - 2 ? 'disabled' : ''}`)}</div></div>` : ''}
-${on && !first ? `<div class="line"><span>怎麼到這裡的</span><div class="chips">${Object.entries(HOW).map(([k, n]) => chip('sethow', n, k === how, `data-v="${k}"`)).join('')}</div></div>` : ''}
-<div class="line"><span>${v.home ? '' : esc(v.at ? where(v.at, T.land) : '地圖上還沒有位置')}</span><div class="chips">${v.home ? '' : btn('aim', v.at ? '改位置' : '在地圖上標位置')}${on && !v.home ? chip('bed', '那晚住這裡', v.bed) + chip('via', '只是經過', v.via) : ''}${v.at ? `<a href="${esc(/^https:\/\//.test(v.url) ? v.url : `https://www.google.com/maps/search/?api=1&query=${v.at[1]},${v.at[0]}`)}" target="_blank" rel="noopener">Google 地圖</a>` : ''}${btn('drop', '拿掉這一站')}</div></div>`;
+${(on || plan) && list.length > 1 ? `<div class="line"><span>這天的第 ${i + 1} 個，共 ${list.length} 個</span><div class="chips">${btn('move', '往前', '', `data-v="-1" ${i < 1 ? 'disabled' : ''}`)}${btn('move', '往後', '', `data-v="1" ${i > list.length - 2 ? 'disabled' : ''}`)}</div></div>` : ''}
+${(on || plan) && !first ? `<div class="line"><span>${on ? '怎麼到這裡的' : '怎麼去'}</span><div class="chips">${Object.keys(HOW).map(k => chip('sethow', T.way(k), k === how, `data-v="${k}"`)).join('')}</div></div>` : ''}
+<div class="line"><span>${v.home ? '' : esc(v.at ? where(v.at, T.land) : '地圖上還沒有位置')}</span><div class="chips">${v.home ? '' : btn('aim', v.at ? '改位置' : '在地圖上標位置')}${(on || plan) && !v.home ? chip('bed', '那晚住這裡', v.bed) + chip('via', '只是經過', v.via) : ''}${/^https:\/\//.test(v.url) ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${linkName(v.url)}</a>` : v.at ? `<a href="https://www.google.com/maps/search/?api=1&query=${v.at[1]},${v.at[0]}" target="_blank" rel="noopener">Google 地圖</a>` : ''}${v.local ? btn('local', '給司機看', '', `data-id="${id}"`) : ''}${btn('drop', '拿掉這一站')}</div></div>${v.bed && nights > 1 ? `<div class="line"><span>住幾晚</span><div class="chips">${Array.from({length: Math.min(30, nights)}, (_, k) => chip('nights', `${k + 1} 晚`, (+v.bed || 1) === k + 1, `data-v="${k + 1}"`)).join('')}</div></div>` : ''}`;
 }
-const howPane = () => { const v = S.places.get(form.id); return `${head(`怎麼到「${esc(v.n)}」`)}<div class="chips">${Object.entries(HOW).map(([k, n]) => chip('sethow', n, k === (v.how ?? S.trips.get(tripOf(v)).by), `data-v="${k}"`)).join('')}</div>`; };
+const localPane = () => `${head('給司機看')}<p class="huge">${esc(S.places.get(form.id).local)}</p>${btn('copylocal', '複製', 'flat big')}`;
+function todoPane() {
+  const l = S.trips.get(page.trip).todo ?? []; return `${head('出發前要做的事')}<label>再加一件<input data-in="n" value="${esc(form.n)}" placeholder="換錢、辦漫遊" autocomplete="off" enterkeyhint="done"></label>${btn('todoadd', '加進去', 'go big')}<ul class="told">${l.map((x, i) => `<li><span>${esc(x.n)}</span>${btn('tododrop', '✕', 'close', `data-i="${i}" aria-label="拿掉「${esc(x.n)}」"`)}</li>`).join('')}</ul>`;
+}
+const howPane = () => { if (form.back) { const t = S.trips.get(page.trip); return `${head('怎麼回去的')}<div class="chips">${Object.keys(HOW).map(k => chip('sethow', tale(page.trip).way(k), k === (t.back?.[form.back]?.how ?? t.by), `data-v="${k}"`)).join('')}</div>`; } const v = S.places.get(form.id), T = tale(tripOf(v)), l = v.move && T.days.flatMap(d => d.legs).find(l => l.to === form.id); return `${head(`怎麼到「${esc(v.n)}」`)}${l && !l.air ? `<p>照地圖算是${esc(howLong(l, l.how, T.way))}</p>` : ''}<div class="chips">${Object.keys(HOW).map(k => chip('sethow', tale(tripOf(v)).way(k), k === (v.how ?? S.trips.get(tripOf(v)).by), `data-v="${k}"`)).join('')}</div>`; };
 
 const partly = (q, s) => { const n = same(s[0]); q = same(q); return n.length < q.length && q.startsWith(n); };
 function findSpots(q, T, here) {
@@ -1227,11 +1344,11 @@ function findSpots(q, T, here) {
   const l = all.map(s => [rate(s[0]) + (s[4] ? -.2 : 0) + s[0].length / 100, s]).filter(x => x[0] < 8).sort((a, b) => a[0] - b[0]).map(x => x[1]).filter((s, i, l) => l.findIndex(o => same(o[0]) === same(s[0]) && kmTo([o[2], o[3]], [s[2], s[3]]) < .5) === i), rough = l.find(s => partly(q, s)); return l.filter(s => s === rough || !partly(q, s)).slice(0, 7);
 }
 function addPane() {
-  const T = tale(page.trip), {at, near = [], land} = form, q = (form.q ?? '').trim(), d = T.days.find(d => d.d === form.d), plan = ahead(T.t, d), left = plan ? [] : T.left.filter(([, v]) => v.went === false).slice(0, 8), row = (a, b, more = '') => `<li>${btn('addthis', `<b>${esc(a)}</b><small>${esc(b)}</small>`, '', more)}</li>`;
-  return `${head(`${d.n}，${plan ? '想去哪裡' : T.count ? '還去了哪裡' : '去了哪裡'}`)}${form.ask && T.days.length > 1 ? `<div class="chips" role="group" aria-label="哪一天">${T.days.map(x => chip('addday', x.n, x === d, `data-d="${x.d}"`)).join('')}</div>` : ''}<label>名字<input data-in="q" value="${esc(form.q)}" placeholder="店名、景點、什麼都可以" autocomplete="off" enterkeyhint="done"></label>
+  const T = tale(page.trip), {at, near = [], land} = form, open = form.fill && S.places.get(form.fill), q = (form.q ?? '').trim(), d = T.days.find(d => d.d === form.d), plan = ahead(T.t, d), left = plan || open ? [] : T.left.filter(([, v]) => v.went === false).slice(0, 8), row = (a, b, more = '') => `<li>${btn('addthis', `<b>${esc(a)}</b><small>${esc(b)}</small>`, '', more)}</li>`;
+  return `${head(open ? `${esc(open.n)}去哪一家` : `${d.n}，${plan ? '想去哪裡' : T.count ? '還去了哪裡' : '去了哪裡'}`)}${form.ask && T.days.length > 1 ? `<div class="chips" role="group" aria-label="哪一天">${T.days.map(x => chip('addday', x.n, x === d, `data-d="${x.d}"`)).join('')}</div>` : ''}<label>名字<input data-in="q" value="${esc(form.q)}" placeholder="店名、景點、什麼都可以" autocomplete="off" enterkeyhint="done"></label>
 ${q ? `<ul class="pick">${findSpots(q, T, land).map((s, i) => partly(q, s) ? row(`就叫「${q}」`, `先放在${s[0]}`, `data-i="${i}"`) : row(s[0], [s[1], where([s[2], s[3]], T.land)].filter(Boolean).join('，'), `data-i="${i}"`)).join('')}${row(`就叫「${q}」`, at ? '放在你現在的位置' : '位置之後再標')}</ul>`
   : at ? `<p>${near.length ? '是不是這裡？都不是的話，在上面打名字。' : '找到你的位置了，在上面打這裡的名字。'}</p><ul class="pick">${near.map((s, i) => row(s[0], s[1], `data-near="${i}"`)).join('')}</ul>`
-  : `${d.date === today() && navigator.geolocation ? form.wait ? '<p role="status"><b>找你的位置…</b></p>' : btn('hereat', '我現在在這裡', 'flat big') : ''}${form.err ? `<p class="warn" role="alert">${esc(form.err)}</p>` : ''}${left.length ? `<div class="line"><span>原本想去的，後來有去？</span><div class="chips">${left.map(([k, v]) => btn('did', esc(v.n), '', `data-id="${k}" data-d="${form.d}"`)).join('')}</div></div>` : ''}`}`;
+  : `${d.date === today() && navigator.geolocation ? form.wait ? '<p role="status"><b>找你的位置…</b></p>' : btn('hereat', '我現在在這裡', 'flat big') : ''}${form.err ? `<p class="warn" role="alert">${esc(form.err)}</p>` : ''}${left.length ? `<div class="line"><span>原本想去的，後來有去？</span><div class="chips">${left.map(([k, v]) => btn('did', esc(v.n), '', `data-id="${k}" data-d="${form.d}"`)).join('')}</div></div>` : ''}`}${open ? btn('stop', '改時間，或拿掉這一站', 'text', `data-id="${form.fill}"`) : ''}`;
 }
 
 const NEXT = /^(然後|接著|後來|再來|再去|最後|之後|隔天|早上|上午|中午|下午(?!茶)|傍晚|晚上|半夜|回程|回來)/;
@@ -1261,9 +1378,10 @@ function tellAll() {
   act('', () => { for (const x of told) {
     const say = x.say.trim(), join = old => [old, say].filter(Boolean).join('\n'); if (!say) continue; const t = S.trips.get(trip), d = x.day === 'all' ? '1' : x.day, plan = ahead(t, T.days.find(q => q.d === d)) ? {} : {went: true}, v = x.id && S.places.get(x.id);
     if (v) put('places', x.id, {...v, ...plan, day: v.day ?? d, say: join(v.say)}); else if (!x.n) put('trips', trip, said === 'all' ? {...t, memo: join(t.memo)} : {...t, notes: {...t.notes, [said]: join(t.notes?.[said])}});
-    else { const s = findSpots(x.n, T).find(s => same(s[0]) === same(x.n)), id = s?.[4] && !S.places.has(s[4]) ? s[4] : uid('x'); made++; put('places', id, {trip, n: x.n, at: s ? [s[2], s[3]] : null, ...plan, day: d, ord: tailOrd(trip, d), say, ...(isRide(x.n) ? {via: true} : {})}); }
+    else { const s = findSpots(x.n, T).find(s => same(s[0]) === same(x.n)), id = s?.[4] && !S.places.has(s[4]) ? s[4] : uid('x'); made++; put('places', id, {trip, n: x.n, at: s ? [s[2], s[3]] : null, ...plan, day: d, ord: (plan.went ? nextOrd : tailOrd)(trip, d), say, ...(isRide(x.n) ? {via: true} : {})}); }
   } }); toast(made ? `記好了，新加了 ${made} 個地方` : '記好了', '復原', () => undo(past.at(-1)));
 }
+const nextOrd = (trip, d) => { const l = stops(trip, d), k = l.findLastIndex(([, v]) => v.went === true) + 1; return k < l.length && !over(S.trips.get(trip)) ? ordAt(trip, d, k) : tailOrd(trip, d); };
 const tailOrd = (trip, d) => { const l = stops(trip, d), k = l.length && l.at(-1)[1].via && l.length > 1 ? l.length - 1 : l.length; return ordAt(trip, d, k); };
 
 function factPane() {
@@ -1363,10 +1481,17 @@ const DO = {
   untold: d => { form.told.splice(+d.i, 1); form.at = null; if (!form.told.length) form.told = null; $('sheetin').replaceChildren(); render(); },
   sayall: () => { const f = form, text = (f.text ?? '').trim(), t = S.trips.get(page.trip); if (!text) { f.err = '先說一段'; return render(); } shut(); f.d === 'all' ? edit('trips', page.trip, '記好了', {memo: [t.memo, text].filter(Boolean).join('\n')}) : edit('trips', page.trip, '記好了', {notes: {...t.notes, [f.d]: [t.notes?.[f.d], text].filter(Boolean).join('\n')}}); },
   note: d => sheet(notePane, {d: d.d}, 'textarea'), stop: d => { closeBig(); sheet(stopPane, {id: d.id}); }, how: d => sheet(howPane, {id: d.id}),
-  sethow: d => { const v = S.places.get(form.id), only = pane && !$('sheetin').querySelector('label'); edit('places', form.id, only ? '改好了' : '', {how: d.v === S.trips.get(tripOf(v)).by ? undefined : d.v}); if (only) shut(); },
+  howback: d => sheet(howPane, {back: d.d}), title: d => sheet(() => `${head('這天叫什麼')}<label>名字${field('trips', page.trip, 'title' + d.d, S.trips.get(page.trip).titles?.[d.d])}</label>`), jump: d => $('d' + d.d)?.scrollIntoView({behavior: still.matches ? 'auto' : 'smooth'}),
+  sethow: d => { const t = S.trips.get(page.trip), {back} = form; if (back) { shut(); return edit('trips', page.trip, '改好了', {back: {...t.back, [back]: {how: d.v}}}); } const v = S.places.get(form.id), only = pane && !$('sheetin').querySelector('label'); edit('places', form.id, only ? '改好了' : '', {how: d.v === S.trips.get(tripOf(v)).by ? undefined : d.v, move: undefined}); if (only) shut(); },
+  fill: d => sheet(addPane, {d: S.places.get(d.id).day, q: '', fill: d.id}, 'input'), nights: d => edit('places', form.id, '', {bed: +d.v}), local: d => sheet(localPane, {id: d.id}), copylocal: () => navigator.clipboard.writeText(S.places.get(form.id).local).then(() => { shut(); toast('複製好了'); }, () => toast('這個瀏覽器不能複製，長按上面的字')),
+  swap: d => { const v = S.places.get(d.id), a = v.alt, side = ['n', 'at', 'tip', 'url', 'local', 'move']; edit('places', d.id, `改去${tagOf(a.n)}`, {...Object.fromEntries(side.map(k => [k, a[k]])), at: a.at ?? null, swapped: v.swapped ? undefined : true, alt: Object.fromEntries(side.filter(k => v[k] != null).map(k => [k, v[k]]))}); },
+  dayall: d => { const T = tale(page.trip), day = T.days.find(x => x.d === d.d), l = [...day.rest, ...day.list].filter(([, v]) => v.went == null && !v.open); act(`${l.length} 個地方都有去`, () => { for (const [k, v] of l) put('places', k, {...v, went: true}); }); },
+  todo: d => { const t = S.trips.get(page.trip); edit('trips', page.trip, '', {todo: t.todo.map((x, i) => { if (i !== +d.i) return x; const {done, ...y} = x; return done ? y : {...y, done: true}; })}); }, todos: () => sheet(todoPane, {n: ''}),
+  todoadd: () => { const n = (form.n ?? '').trim(); if (!n) return; form.n = ''; edit('trips', page.trip, '', {todo: [...S.trips.get(page.trip).todo ?? [], {n}]}); }, tododrop: d => { const l = S.trips.get(page.trip).todo; edit('trips', page.trip, `拿掉${l[+d.i].n}`, {todo: l.filter((_, i) => i !== +d.i)}); },
   went: d => { const v = S.places.get(form.id); edit('places', form.id, d.v ? `有去${v.n}` : `${v.n}留到下次`, {went: !!d.v, day: v.day ?? '1'}); }, here: d => { const v = S.places.get(d.id), l = stops(tripOf(v), v.day).filter(([k, w]) => k !== d.id && w.went === true); edit('places', d.id, `到了${v.n}`, {went: true, ord: l.length ? Math.max(v.ord ?? 0, l.at(-1)[1].ord + .01) : v.ord}); },
-  did: d => { const v = S.places.get(d.id), day = d.d ?? v.day ?? '1'; shut(); edit('places', d.id, `${v.n}有去`, {went: true, day, ord: d.d && d.d !== v.day ? tailOrd(tripOf(v), day) : v.ord}); },
-  today: d => { const v = S.places.get(form.id); act('', () => { put('places', form.id, {...v, day: d.d, ord: tailOrd(tripOf(v), d.d)}); for (const [k, p] of photosAt(p => p.place === form.id)) put('photos', k, {...p, day: d.d}); }); },
+  did: d => { const v = S.places.get(d.id), day = d.d ?? v.day ?? '1'; shut(); edit('places', d.id, `${v.n}有去`, {went: true, day, ord: d.d && d.d !== v.day ? nextOrd(tripOf(v), day) : v.ord}); },
+  today: d => { const v = S.places.get(form.id); act('', () => { const {time, ...w} = v; put('places', form.id, {...v.went == null ? w : v, day: d.d, ord: tailOrd(tripOf(v), d.d)});
+     for (const [k, p] of photosAt(p => p.place === form.id)) put('photos', k, {...p, day: d.d}); }); },
   move: d => { const v = S.places.get(form.id), T = tale(tripOf(v)), all = T.days.find(x => x.d === v.day).list.map(([k]) => k), i = all.indexOf(form.id), rest = stops(tripOf(v), v.day).filter(([k]) => k !== form.id), next = all[i + +d.v], j = rest.findIndex(([k]) => k === next); if (j >= 0) edit('places', form.id, '', {ord: ordAt(tripOf(v), v.day, +d.v > 0 ? j + 1 : j, form.id)}); },
   via: () => { const v = S.places.get(form.id); edit('places', form.id, '', {via: v.via ? undefined : true}); },
   bed: () => { const v = S.places.get(form.id); edit('places', form.id, '', {bed: v.bed ? undefined : true}); }, rename: d => { const {id} = form; $('sheetin').replaceChildren(); edit('places', id, '', {n: d.n, guess: undefined}); },
@@ -1377,13 +1502,15 @@ const DO = {
   addon: () => { const T = tale(page.trip), seen = T.days.findLast(d => ($('d' + d.d)?.getBoundingClientRect().top ?? 1e9) < innerHeight / 2); sheet(addPane, {d: (T.days.find(d => d.date === today()) ?? seen ?? T.days[0]).d, q: '', ask: true}, 'input'); },
   addthis: d => {
     const T = tale(page.trip), f = form, q = (f.q ?? '').trim(), s = d.near ? f.near[+d.near] : d.i ? findSpots(q, T, f.land)[+d.i] : null, own = !s || !d.near && partly(q, s), day = f.d, n = own ? q : s[0], at = s ? [s[2], s[3]] : f.at ?? null, had = !own && s[4] && S.places.get(s[4]), id = !own && s[4] && (!had || tripOf(had) === page.trip && had.went !== true) ? s[4] : uid('x'); if (!n) return;
-    shut(); act('', () => put('places', id, {trip: page.trip, n, at, ...(ahead(T.t, T.days.find(x => x.d === day)) ? {} : {went: true}), day, ord: tailOrd(page.trip, day), ...(isRide(n) ? {via: true} : {})}));
+    if (f.fill) { const v = S.places.get(f.fill), day = T.days.find(x => x.d === v.day); shut(); return edit('places', f.fill, `${v.n}：${n}`, {n, at, time: [v.time, v.n].filter(Boolean).join(' '), open: undefined, ...(ahead(T.t, day) ? {} : {went: true})}); }
+    const {time, move, how, pass, tour, after, went, ...kept} = had && tripOf(had) === page.trip && id === s[4] ? had : {};
+    shut(); act('', () => put('places', id, {...kept, trip: page.trip, n, at, ...(ahead(T.t, T.days.find(x => x.d === day)) ? {ord: tailOrd(page.trip, day)} : {went: true, ord: nextOrd(page.trip, day)}), day, ...(isRide(n) ? {via: true} : {})}));
     at && !(own && s) ? toast(`加了${n}`, '寫一句', () => sheet(stopPane, {id}, 'textarea')) : toast(`加了${n}`, '在地圖上標', () => openBig(page.trip, 'all', {c: 'places', id, n})); $('s-' + id)?.scrollIntoView({block: 'center', behavior: still.matches ? 'auto' : 'smooth'});
   },
   hereat: () => {
     const f = form, stop = err => { if (form === f) { f.wait = false; f.err = err; render(); } }; Object.assign(f, {wait: true, err: ''}); render();
     navigator.geolocation.getCurrentPosition(async p => {
-      if (p.coords.accuracy > 800) return stop('手機給的位置不夠準。先打名字，位置之後再標'); const at = [+p.coords.longitude.toFixed(5), +p.coords.latitude.toFixed(5)], land = inTW(at) ? await terrain(boxOf([at])).catch(() => null) : null;
+      if (p.coords.accuracy > 800) return stop('手機給的位置不夠準。先打名字，位置之後再標'); const at = [+p.coords.longitude.toFixed(5), +p.coords.latitude.toFixed(5)], land = inTW(at) ? await terrain(boxOf([at])).catch(() => null) : fineLand(locate(at)?.zone, [at]);
       if (form === f) { Object.assign(f, {wait: false, at, land, near: nearby(at, land)}); render(); }
     }, e => stop(e.code === 1 ? '手機沒有讓這一頁看位置。先打名字，位置之後再標' : '現在抓不到位置。到外面再按一次，或先打名字'), {enableHighAccuracy: true, timeout: 15000, maximumAge: 30000});
   },
@@ -1392,7 +1519,8 @@ const DO = {
   fact: d => sheet(factPane, {f: d.f}, d.f === 'by' ? null : 'input,textarea'), fact2: d => { const {f} = form; shut(); edit('trips', page.trip, '記好了', {[f]: d.v}); }, set: () => sheet(setPane), month: () => { form.month = !(form.month ?? S.trips.get(page.trip)?.from?.length === 7); render(); },
   dates: () => {
     const id = page.trip, t = S.trips.get(id), d = dates(); if (!d?.from) return toast(d ? '還沒選日期' : '一趟最多 90 天'); const move = t.from?.length === 10 && d.from.length === 10 && d.to === t.to ? gap(d.from, t.from) : 0, n = d.from.length === 10 ? gap(d.from, d.to) + 1 : 90;
-    act('日期改好了', () => { put('trips', id, {...t, from: d.from, to: d.to ?? null}); if (move) for (const c of ['places', 'photos']) for (const [k, v] of [...S[c]]) if (tripOf(v) === id && v.day) put(c, k, {...v, day: String(Math.min(n, Math.max(1, +v.day + move)))}); });
+    const slip = k => String(Math.min(n, Math.max(1, +k + move))), slide = o => Object.entries(o).reduce((m, [k, v]) => { const d = slip(k); m[d] = typeof v === 'string' && m[d] ? m[d] + '\n' + v : v; return m; }, {}), own = move ? Object.fromEntries(['notes', 'titles', 'back'].filter(k => t[k]).map(k => [k, slide(t[k])])) : {};
+    act('日期改好了', () => { put('trips', id, {...t, ...own, from: d.from, to: d.to ?? null}); if (move) for (const c of ['places', 'photos']) for (const [k, v] of [...S[c]]) if (tripOf(v) === id && v.day) put(c, k, {...v, day: slip(v.day)}); });
   },
   dropall: () => { const id = page.trip, t = S.trips.get(id); shut(); go(''); act(`拿掉「${t.n}」，在首頁最下面可以找回來`, () => put('trips', id, {...t, gone: true})); }, bring: d => edit('trips', d.id, '放回來了', {gone: undefined}),
   new: d => { loadWorld().then(render, () => {}); file('cities.json').then(c => { CITIES = c; render(); }, () => {}); sheet(newPane, {n: d.n ?? '', code: d.id}); }, newat: d => { form.i = +d.i; render(); },
@@ -1426,7 +1554,8 @@ wide.addEventListener('change', () => { closeBig(); render(); });
 
 let woke = false;
 async function boot() {
-  arrive = () => { const n = spot() ? null : nowTrip(); if (n) { go('t-' + n[0]); $('d' + (gap(n[1].from, today()) + 1))?.scrollIntoView(); } };
+  arrive = () => { const n = spot() ? null : nowTrip(); if (!n) return; go('t-' + n[0]); const end = Date.now() + 6000;
+    stay = () => { if (Date.now() > end || page.trip !== n[0]) { stay = null; return; } const T = tale(n[0]), d = T.days.find(d => d.date === today()), up = d?.list.some(([, v]) => v.went === true) && $('s-' + T.up); up ? up.scrollIntoView({block: 'center'}) : $('d' + d?.d)?.scrollIntoView(); }; stay(); };
   colours(); open(spot()); loadTW().then(render, () => { trouble = '地圖沒有載入，連上網路再打開一次'; render(); });
   const k = await reload().catch(e => { console.error(e); return new Map(); }), link = location.hash.match(/^#k=(github_pat_\w+)$/)?.[1]; pinned = !!k.get('pinned'); woke = true; clean(); render();
   if (link && link !== mykey && (!mykey || !k.get('seen')?.includes(link))) await enter(link); else sync();
