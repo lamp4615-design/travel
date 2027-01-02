@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gG3LnwziFAm/uA9ydSj3Me5Rj6Nntu3XzFpbrlEkX/0='; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JVULFAzEwKdt4b/Ei5MFdkXj1UJyDCTsGoy/nqQI3KQ='; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>我的旅行</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -131,6 +131,23 @@ button.say{display:block;width:100%;padding:0;text-align:start;border-radius:8px
 .hint{color:var(--mute);font-size:15px;line-height:1.55;margin:0 0 6px;max-width:36em;overflow-wrap:anywhere}.hint>*{display:block}
 .links{display:flex;flex-wrap:wrap;gap:0 18px;margin:-4px 0 4px}
 .links a,.links button{display:inline-flex;align-items:center;min-height:40px;padding:0;border-radius:6px;color:var(--link);font-weight:700;font-size:15px;text-decoration:none}
+
+button.ride{display:block;width:100%;max-width:36em;margin:6px 0 2px;padding:9px 30px 9px 12px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none;position:relative}
+button.ride::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.ride small,.way summary small{display:block;color:var(--mute);font-size:14px;line-height:1.4}.ride small:empty,.way small:empty{display:none}.way summary .strip span{flex:none}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-weight:500}.strip i{font-style:normal;color:var(--mute)}.strip small{display:inline}
+.no{display:inline-block;background:var(--l,var(--ink));color:var(--on,var(--bg));border-radius:6px;padding:0 8px;font-weight:700;line-height:1.6}
+.nav{display:grid;gap:8px}.nav a.go{display:grid;place-items:center;text-decoration:none}.nav p{text-align:center}
+.way h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:20px;line-height:1.35}.way em{font-style:normal;font-weight:700;font-size:14px;background:var(--gold);color:#17222a;border-radius:10px;padding:1px 9px;margin-inline-start:8px}
+.way em{flex:none;white-space:nowrap}.way h3 em{margin:0}details.way{border-bottom:1px solid var(--line);padding-bottom:4px}details.way[open]{padding-bottom:16px}.way summary>span{flex:1}
+.trek{margin-top:12px;display:grid;max-width:36em}[lang=und]{word-break:keep-all}.trek li{position:relative;padding:0 0 14px 28px}
+.trek li::before{content:"";position:absolute;left:9px;top:12px;bottom:-12px;border-left:4px dotted var(--mute)}.trek li:last-child::before{bottom:14px}
+.trek li.on::before{left:7px;border-left:8px solid var(--l,var(--ink));border-radius:4px;top:4px;bottom:10px}
+.trek .stay::before{display:none}.pane .trek p{color:var(--ink);font-size:17px;line-height:1.5}.pane .trek p.far,.pane .trek p.by{color:var(--mute);font-size:15px;margin:0}
+.trek .get{display:flex;gap:10px;font-weight:700}.trek small{color:var(--mute);font-weight:400;font-size:14px}.trek .get>small{flex:none;line-height:1.85}.trek .get span small{white-space:nowrap}.trek .no{margin-inline-end:2px}
+.traffic{margin-bottom:-6px}.traffic li{padding:10px 0}.traffic li a{display:inline-block;padding:8px 0 2px}.traffic summary small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.rails{display:block;width:100%;max-width:440px;margin:4px auto 10px;height:auto;font-family:inherit}.rails polyline{fill:none;stroke:var(--l);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.rails circle{fill:#fff;stroke:#17222a;stroke-width:2.5}.rails text{fill:var(--ink);font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.rails .a{font-weight:700}.rails .b{font-size:11px}.rails .c{font-size:11px;fill:var(--link);font-weight:700}.rails .g{font-size:11px;fill:var(--mute)}.rails rect{fill:var(--l)}.rails .n{fill:var(--on);stroke:none;font-weight:700}
 .jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:8px 16px;margin-top:14px;box-shadow:0 1px 0 var(--line)}
 .jump button{flex:none;padding:4px 13px;background:var(--soft);font-weight:700;box-shadow:inset 0 -3px 0 var(--c)}
 .jump [aria-current]{background:var(--gold);color:#17222a}
@@ -851,21 +868,24 @@ function tale(id) {
     if (L?.key !== key) { const now = {key, land: L?.land ?? null}; lands.set(id, now); terrain(b).then(l => { if (lands.get(id) === now) { now.land = l; turn++; render(); } }, () => { if (lands.get(id) === now) lands.delete(id); }); }
     T.land = lands.get(id).land;
   } else if (T.z) T.land = fineLand(T.zone, T.spots);
-  const last = days.length - 1, done = over(t), nights = new Map(), xy = at => T.z.xy(at), home = t.home?.at && T.z ? {p: xy(t.home.at), n: t.home.n, fresh: !placesIn(id).some(([, v]) => v.went === true)} : null; let n = 0;
+  const last = days.length - 1, done = over(t), nights = new Map(), xy = at => T.z.xy(at), home = t.home?.at && T.z ? {p: xy(t.home.at), n: t.home.n, at: t.home.at, fresh: !placesIn(id).some(([, v]) => v.went === true)} : null; let n = 0;
   days.forEach((day, i) => {
     const all = stops(id, day.d), wet = !!t.wet?.[day.d], swap = new Set(all.filter(([, v]) => v.went !== false).map(([, v]) => v.rain)), on = ([k, v]) => v.went === true || (v.rain ? wet && S.places.get(v.rain)?.went !== true : !(wet && (v.dry || swap.has(k))));
     Object.assign(day, {wet, rain: all.filter(([, v]) => v.rain || v.dry), all: all.filter(on), off: all.filter(x => !on(x) && x[1].went == null)}); day.list = day.all.filter(([, v]) => v.went === true || v.went !== false && !done);
     day.rest = done ? [...day.all, ...day.off].filter(([, v]) => v.went == null && !v.open).sort(byOrd) : [];
-    for (const [, v] of day.list) if (v.bed && v.at && T.z) for (let k = i; k < i + (+v.bed || 1); k++) nights.set(k, {p: xy(v.at), n: v.n, fresh: v.went !== true});
+    for (const [bid, v] of day.list) if (v.bed && v.at && T.z) for (let k = i; k < i + (+v.bed || 1); k++) nights.set(k, {p: xy(v.at), n: v.n, at: v.at, local: v.local, bid, fresh: v.went !== true});
   });
   days.forEach((day, i) => {
     const did = day.list.findLastIndex(([, v]) => v.went === true), past = day.date && day.date < today(), use = day.list.filter(([, v], j) => v.went === true || j > did && !(past && did >= 0)), on = use.length > 0, way = []; day.use = use;
     const back = nights.get(i) ?? home, from = i && on ? nights.get(i - 1) ?? home : null, link = i && !from && on ? days[i - 1].way.at(-1) : null;
     if (T.z && on) {
       if (from) way.push({...from, home: true}); else if (link) way.push({p: link.p, n: link.n ?? link.v?.n, link: true});
-      for (const [pid, v] of use) { const soon = v.went !== true, p = v.home && home ? home.p : v.at && xy(v.at), part = q => ({p: xy(q), how: q[2], soon, part: true}); if (p) way.push(...(v.pass ?? []).map(part), {id: pid, v, p, how: v.how, soon}, ...(v.tour ?? []).map(part)); }
+      use.forEach(([pid, v], j) => {
+        const soon = v.went !== true, p = v.home && home ? home.p : v.at && xy(v.at), w = wayOf(v, use[j - 1], day.wet), hows = w?.path ? [...w.path] : [...(v.pass ?? []).map(q => q[2]), w?.by ?? v.how, ...(v.tour ?? []).map(q => q[2])];
+        const part = q => ({p: xy(q), how: hows.shift(), soon, part: true}); if (p) way.push(...(v.pass ?? []).map(part), {id: pid, v, p, how: hows.shift(), soon}, ...(v.tour ?? []).map(part));
+      });
     }
-    const end = way.at(-1); day.from = from && T.z ? way[0] : null; day.to = back && end && i < last && far(end.p, back.p) > .03 ? {...back, home: true, soon: end.soon, ...t.back?.[day.d]} : null; if (day.to) way.push(day.to);
+    const end = way.at(-1); day.from = from && T.z ? way[0] : null; day.to = back && end && i < last && far(end.p, back.p) > .03 ? {...back, home: true, soon: end.soon, ...t.back?.[day.d]} : null; if (day.to) { const w = wayOf(day.to, use.at(-1), day.wet); if (w) day.to.how = w.by; way.push(day.to); }
     day.way = way; day.legs = T.zone === 'TWN' && !T.land ? [] : way.slice(1).map((w, j) => { const how = w.how ?? t.by; return {...leg(T.land, way[j].p, w.p, how), to: w.part ? '' : w.id ?? 'home', how, soon: !!w.soon}; });
     day.km = day.legs.reduce((k, l) => k + (l.soon || l.air || !['car', 'moto', undefined].includes(l.how) ? 0 : l.km), 0); T.km += day.km;
     for (const [pid, v] of day.list) if (counts(v)) { T.nums.set(pid, ++n); if (v.went !== true) T.plan++; }
@@ -1048,7 +1068,7 @@ function tripPage() {
 ${t.cover ? `<header class="head pic">${btn('photo', pic(coverOf(id, t), 'alt="封面照片"'), '', `data-id="${esc(t.cover.id)}" aria-label="看封面照片"`)}<div class="words">${words}</div></header>` : `<header class="head">${words}</header>`}
 ${trouble ? `<p class="tip warn">${esc(trouble)}</p>` : ''}${map ? `<div class="chart all narrow" data-chart="trip:${id}:all" data-keep role="img" aria-label="整趟的路線">${btn('map', '放大看', 'tap', `data-id="${id}"`)}</div>` : ''}
 <dl class="facts">${Object.entries(FACT).filter(([k]) => t[k]).map(([k, n]) => `<div><button data-do="fact" data-f="${k}"><span>${n}</span><b>${esc(k === 'by' ? T.way(t.by) : t[k])}</b></button></div>`).join('')}</dl>${Object.keys(FACT).some(k => !t[k]) && begun(t) ? `<div class="chips asks">${Object.entries(FACT).filter(([k]) => !t[k]).map(([k, n]) => btn('fact', '＋ ' + n, '', `data-f="${k}"`)).join('')}</div>` : ''}
-${todoPart(T)}${!T.count && T.days.some(d => d.rest.length) ? `<section class="tip"><b>這幾天去了哪裡？</b><p>下面每一天都有當初排的地方，有去的點一下。整天都照著走，就按「都有去」。</p></section>` : !SNAPS && !T.count && !T.plan && begun(t) ? `<section class="tip"><b>先記去了哪裡</b><p>按下面的「加一個地方」，打店名或景點。或按「說一段」用講的，講到哪一站就會放到哪一站。</p></section>` : ''}${SNAPS && !all.length && begun(t) ? `<section class="tip"><b>把這趟拍的照片一次選進來</b><p>按下面的「放照片」，選很多張也可以。會照拍的時間排到每一天，照片裡有位置的，還會自己找到是哪一站。</p></section>` : ''}
+${ridePart(T)}${todoPart(T)}${!T.count && T.days.some(d => d.rest.length) ? `<section class="tip"><b>這幾天去了哪裡？</b><p>下面每一天都有當初排的地方，有去的點一下。整天都照著走，就按「都有去」。</p></section>` : !SNAPS && !T.count && !T.plan && begun(t) ? `<section class="tip"><b>先記去了哪裡</b><p>按下面的「加一個地方」，打店名或景點。或按「說一段」用講的，講到哪一站就會放到哪一站。</p></section>` : ''}${SNAPS && !all.length && begun(t) ? `<section class="tip"><b>把這趟拍的照片一次選進來</b><p>按下面的「放照片」，選很多張也可以。會照拍的時間排到每一天，照片裡有位置的，還會自己找到是哪一站。</p></section>` : ''}
 ${long ? `<nav class="jump" data-k="jump" aria-label="跳到哪一天">${T.days.map(d => btn('jump', d.date ? md(d.date) : d.n, '', `data-d="${d.d}"${d.date === today() ? ' aria-current="date"' : ''} style="--c:${d.c}"`)).join('')}</nav>` : ''}
 ${T.days.map(d => dayPart(T, d)).join('')}
 ${loose.length ? `<section class="loose" data-k="loose"><h2>不知道是哪一天的</h2><p class="mute">${loose.length} 張照片沒有日期，或不是這幾天拍的。放到：</p><div class="chips">${T.days.map(d => btn('looseday', d.n, '', `data-d="${d.d}"`)).join('')}</div><br>${gallery(loose)}</section>` : ''}
@@ -1080,7 +1100,7 @@ function dayPart(T, d) {
   const title = T.days.length === 1 && !d.date ? '去過的地方' : `第 ${d.d} 天`, rows = [];
   if (d.from) rows.push(`<li data-k="from"><div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>${esc(d.from.n)}</b><small>出發</small></div></div></li>`);
   for (const [pid, v] of d.list) rows.push(stopRow(T, d, pid, v));
-  if (d.to) { const l = d.legs.find(l => l.to === 'home'), how = !(d.date < today()) && goes(d.use, d.use.length, d.to) || l && !l.air && howLong(l, l.how, T.way); rows.push(`<li data-k="to" class="${d.to.soon ? 'plan' : ''}">${how ? btn('howback', esc(how), 'how', `data-d="${d.d}"`) : ''}<div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>${backTo(d.to.n)}</b></div></div></li>`); }
+  if (d.to) { const l = d.legs.find(l => l.to === 'home'), how = !(d.date < today()) && goes(d.use, d.use.length, d.to) || l && !l.air && howLong(l, l.how, T.way), w = wayOf(d.to, d.use.at(-1), d.wet), nav = d.date < today() ? '' : navRow(T, d.to); rows.push(`<li data-k="to" class="${d.to.soon ? 'plan' : ''}">${w ? rideRow(w, 'howback', `data-d="${d.d}"`) : how ? btn('howback', esc(how), 'how', `data-d="${d.d}"`) : ''}<div class="at"><i class="dot home">${HOUSE}</i><div class="name"><b>${backTo(d.to.n)}</b></div></div>${nav ? `<p class="links">${nav}${d.to.local ? btn('local', '給司機看', '', `data-id="${d.to.bid}"`) : ''}</p>` : ''}</li>`); }
   return `<section class="day" data-k="day${d.d}" id="d${d.d}" style="--c:${d.c};--t:${inkOn(d.c)}"><h2>${title}${d.date ? ` <small>${d.n}</small>` : ''}</h2>${name ? btn('title', esc(name), 'title', `data-d="${d.d}"`) : ''}
 <p class="far">${trail ? `<span>${esc(trail)}</span>` : ''}${out ? `<span>${far(T.z.xy(out.at), T.z.xy(center.at)) < center.km ? `都在${center.n}市區裡` : `最遠到${esc(out.n)}，${where(out.at, T.land)}`}</span>` : ''}${way ? `<span>${way}</span>` : ''}${!d.list.length && !d.rest.length && !loose.length ? `<span>${ahead(t, d) ? '還沒排' : '這天還沒記'}</span>` : ''}</p>
 ${T.days.length > 1 && dots && (dots > 1 || d.way.length > 1) ? `<div class="chart mini narrow" data-chart="day:${id}:${d.d}" data-keep role="img" aria-label="這天的路線"></div>` : ''}
@@ -1088,9 +1108,9 @@ ${rainPart(T, d)}${t.notes?.[d.d] ? btn('note', esc(t.notes[d.d]), 'say', `data-
 ${d.rest.length ? `<div class="spare"><p class="mute">這天還排了這些，有去的點一下</p><div class="chips">${d.rest.map(([k, v]) => btn('did', esc(tagOf(v.n)), '', `data-id="${k}"`)).join('')}${d.rest.length > 1 ? btn('dayall', '都有去', 'go', `data-d="${d.d}"`) : ''}</div></div>` : ''}${todo > 1 && d.date && (d.date < today() || d.date === today() && new Date().getHours() > 17) ? btn('dayall', d.date === today() ? '剩下的都去了' : '這天排的都有去', 'more text', `data-d="${d.d}"`) : ''}${btn('add', '＋ 加一個地方', 'more text', `data-d="${d.d}"`)}</section>`;
 }
 function stopRow(T, d, id, v) {
-  const on = v.went === true, live = !over(T.t), up = T.up === id, l = d.legs.find(l => l.to === id), p = photosAt(p => p.place === id), at = p.map(([, p]) => p.t?.slice(11, 16)).filter(Boolean), L = d.use.some(([k]) => k === id) ? d.use : d.list, move = goes(L, L.findIndex(([k]) => k === id), v), how = move || l && (l === d.legs[0] && d.way[0].link ? `從${d.way[0].n}過來，` : '') + howLong(l, l.how, T.way) + (l.how || l.text || l.air ? '' : `，怎麼去${on ? '的' : ''}？`), spot = v.at || on ? where(v.at, T.land) : '', zoned = T.land?.fine, prev = zoned && d.list[d.list.findIndex(([k]) => k === id) - 1]?.[1], small = [v.home ? '中間回去一趟' : zoned && (v.n.includes(spot) || prev?.at && where(prev.at, T.land) === spot) ? '' : spot, v.open ? '還沒決定，點這裡找店' : '', v.rain && !on ? '雨天備案' : '', at.length ? at[0] + (at.at(-1) > at[0] ? ' 到 ' + at.at(-1) : '') : '', v.guess ? '名字是猜的' : ''].filter(Boolean).join('，');
-  const hint = s => `<p class="hint">${s.split('\n').map(x => x.startsWith('⚠') ? `<b class="warn">${esc(x)}</b>` : `<span>${esc(x)}</span>`).join('')}</p>`, web = (u, n) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : '', alt = !on && v.alt, links = live ? web(v.url, linkName(v.url)) + (v.local ? btn('local', '給司機看', '', `data-id="${id}"`) : '') : '';
-  return `<li data-k="${id}" id="s-${id}" class="${on ? '' : 'plan'}${up ? ' up' : ''}">${l || move ? btn('how', esc(how || (on ? '怎麼去的？' : '怎麼去？')), 'how', `data-id="${id}"`) : ''}<div class="at"><i class="dot${v.home || v.bed ? ' home' : ''}">${v.home || v.bed ? HOUSE : v.via ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${rideOf(v.n, v.how)}" fill="currentColor"/></svg>` : T.nums.get(id) ?? ''}</i><div class="row">${btn(v.open ? 'fill' : 'stop', `${up || live && v.time ? `<small class="time">${up ? '<em>下一站</em>' : ''}${esc(live && v.time || '')}</small>` : ''}<b>${esc(v.n)}</b>${small ? `<small>${esc(small)}</small>` : ''}`, 'name', `data-id="${id}"`)}${on || v.open || !begun(T.t) || d.date > today() ? '' : btn('here', '到了', 'go', `data-id="${id}"`)}</div></div>${v.say ? `<p class="say">${esc(v.say)}</p>` : ''}${live && v.tip ? hint(v.tip) : ''}${links ? `<p class="links">${links}</p>` : ''}${alt && live ? hint(`${v.open ? '建議' : '備案'}：${alt.n}${alt.tip ? '，' + alt.tip : ''}`) + `<p class="links">${web(alt.url, (v.open ? '' : '備案的 ') + linkName(alt.url))}${btn('swap', v.open ? '就去這家' : '改去備案', '', `data-id="${id}"`)}</p>` : ''}${gallery(p)}</li>`;
+  const on = v.went === true, live = !over(T.t), up = T.up === id, l = d.legs.find(l => l.to === id), p = photosAt(p => p.place === id), at = p.map(([, p]) => p.t?.slice(11, 16)).filter(Boolean), L = d.use.some(([k]) => k === id) ? d.use : d.list, i = L.findIndex(([k]) => k === id), w = wayOf(v, L[i - 1], d.wet), move = goes(L, i, v), how = move || l && (l === d.legs[0] && d.way[0].link ? `從${d.way[0].n}過來，` : '') + howLong(l, l.how, T.way) + (l.how || l.text || l.air ? '' : `，怎麼去${on ? '的' : ''}？`), spot = v.at || on ? where(v.at, T.land) : '', zoned = T.land?.fine, prev = zoned && d.list[d.list.findIndex(([k]) => k === id) - 1]?.[1], small = [v.home ? '中間回去一趟' : zoned && (v.n.includes(spot) || prev?.at && where(prev.at, T.land) === spot) ? '' : spot, v.open ? '還沒決定，點這裡找店' : '', v.rain && !on ? '雨天備案' : '', at.length ? at[0] + (at.at(-1) > at[0] ? ' 到 ' + at.at(-1) : '') : '', v.guess ? '名字是猜的' : ''].filter(Boolean).join('，');
+  const hint = s => `<p class="hint">${s.split('\n').map(x => x.startsWith('⚠') ? `<b class="warn">${esc(x)}</b>` : `<span>${esc(x)}</span>`).join('')}</p>`, web = (u, n) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : '', alt = !on && v.alt, links = live ? (on ? '' : navRow(T, v, w?.by)) + web(v.url, T.t.nav ? '詳細資料' : linkName(v.url)) + (v.local ? btn('local', '給司機看', '', `data-id="${id}"`) : '') : '';
+  return `<li data-k="${id}" id="s-${id}" class="${on ? '' : 'plan'}${up ? ' up' : ''}">${w ? rideRow(w, 'how', `data-id="${id}"`) : l || move ? btn('how', esc(how || (on ? '怎麼去的？' : '怎麼去？')), 'how', `data-id="${id}"`) : ''}<div class="at"><i class="dot${v.home || v.bed ? ' home' : ''}">${v.home || v.bed ? HOUSE : v.via ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${rideOf(v.n, v.how)}" fill="currentColor"/></svg>` : T.nums.get(id) ?? ''}</i><div class="row">${btn(v.open ? 'fill' : 'stop', `${up || live && v.time ? `<small class="time">${up ? '<em>下一站</em>' : ''}${esc(live && v.time || '')}</small>` : ''}<b>${esc(v.n)}</b>${small ? `<small>${esc(small)}</small>` : ''}`, 'name', `data-id="${id}"`)}${on || v.open || !begun(T.t) || d.date > today() ? '' : btn('here', '到了', 'go', `data-id="${id}"`)}</div></div>${v.say ? `<p class="say">${esc(v.say)}</p>` : ''}${live && v.tip ? hint(v.tip) : ''}${links ? `<p class="links">${links}</p>` : ''}${alt && live ? hint(`${v.open ? '建議' : '備案'}：${alt.n}${alt.tip ? '，' + alt.tip : ''}`) + `<p class="links">${web(alt.url, (v.open ? '' : '備案的 ') + linkName(alt.url))}${btn('swap', v.open ? '就去這家' : '改去備案', '', `data-id="${id}"`)}</p>` : ''}${gallery(p)}</li>`;
 }
 function nextPart(T) {
   const g = T.land?.guide, c = T.zone === 'TWN' ? TW?.county.get(T.area) : null, v = visited(), n = c ? c.towns.filter(t => !v.towns.has(t.code)) : [], name = c ? short(c.n) : WORLD?.by.get(T.area)?.n ?? '';
@@ -1118,6 +1138,58 @@ function tapUnit(code, p) {
   if (visited().own.has(u.code)) return toast(`${u.n}去過了，有旅行紀錄`); toggleBeen(u.code, u.n);
 }
 function toggleBeen(code, n) { const on = S.been.has(code); act(on ? `${n}：還沒去過` : `${n}：以前去過`, () => put('been', code, on ? null : {went: true, n})); }
+const PHONE = (u => /Android/.test(u) ? 'android' : /iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : '')(navigator.userAgent);
+const opens = u => /^[a-z][a-z\d+.-]*:\/\//i.test(u ?? '') && !/^(javascript|data|vbscript|file|blob|about):/i.test(u);
+const ridesOf = (v, p) => v?.swapped || p?.[1].swapped ? null : v?.ride?.[p?.[0] ?? 'home'] ?? null;
+const adviceOf = (l, wet) => wet && l.find(w => w.wet) || l[0];
+const wayOf = (v, p, wet) => { const l = ridesOf(v, p); return !l?.length ? null : v.picked ? l.find(w => w.by === v.how) ?? null : adviceOf(l, wet); };
+function hop(T, id, back) {
+  const d = T.days.find(d => back ? d.d === back : d.list.some(([k]) => k === id)); if (!d) return {}; const L = back || d.use.some(([k]) => k === id) ? d.use : d.list, p = L[back ? L.length - 1 : L.findIndex(([k]) => k === id) - 1], v = back ? d.to ?? {} : S.places.get(id);
+  return {d, v, ways: ridesOf(v, p), way: wayOf(v, p, d.wet)};
+}
+
+const goalsOf = v => v.goals?.length ? v.goals.map(([n, lo, la, local]) => ({n, at: [lo, la], local})) : v.at && (v.ride || !/^(coach|plane)$/.test(v.how)) ? [{n: v.n, at: v.at, local: v.local}] : [];
+function navLink(nav, g, by) {
+  const s = nav?.[PHONE]; if (!opens(s) || !g.at) return ''; const f = {lat: g.at[1], lng: g.at[0], name: encodeURIComponent((g.local || g.n).split('\n')[0]), by: nav.by?.[by] ?? nav.by?.else ?? ''};
+  return s.replace(/\{(lat|lng|name|by)\}/g, (_, k) => f[k]);
+}
+const navLinks = (T, v, by) => over(T.t) ? [] : goalsOf(v).map((g, i, l) => [navLink(T.t.nav, g, by ?? v.how), l.length > 1 ? `帶路到 ${g.n}` : `${T.t.nav?.n} 帶路`]).filter(([u]) => u);
+const navRow = (T, v, by) => navLinks(T, v, by).map(([u, n]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
+function navPart(T, v, by) {
+  const nav = T.t.nav; if (!nav || over(T.t) || !goalsOf(v).length) return ''; const l = navLinks(T, v, by), get = nav.get?.[PHONE];
+  return l.length ? `<div class="nav">${l.map(([u, n]) => `<a class="go big" href="${esc(u)}">${esc(l.length > 1 ? n : `用 ${n}`)}</a>`).join('')}<p>從你站的地方開始帶。${/^https:\/\//.test(get) ? `按了沒反應，<a href="${esc(get)}" target="_blank" rel="noopener">先裝 ${esc(nav.n)}</a>` : ''}</p></div>` : `<p>用手機打開這一頁，這裡會有「用 ${esc(nav.n)} 帶路」。</p>`;
+}
+
+const paint = c => { if (!/^#[\da-f]{6}$/i.test(c ?? '')) return ''; const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v > .04 ? ((v + .055) / 1.055) ** 2.4 : v / 12.9); return ` style="--l:${c};--on:${r * .2126 + g * .7152 + b * .0722 > .18 ? '#17222a' : '#fff'}"`; };
+const badge = s => `<b class="no"${paint(s.c)}>${s.k === 'bus' && /^\d/.test(s.n) ? '公車 ' : ''}${esc(s.n ?? HOW[s.k]?.replace(/^搭/, '') ?? '')}</b>`, bothNames = l => `${esc(l[0])}${l[1] ? ` <span lang="und">${esc(l[1])}</span>` : ''}`;
+const strip = w => `<span class="strip">${w.steps.filter(s => s.k !== 'stay').map(s => s.k === 'walk' ? `<span>走 ${+s.m} 分</span>` : badge(s) + (s.s ? `<span>${+s.s} 站</span>` : '')).join('<i>›</i>')}</span>`;
+const cost = w => `約 ${w.min >= 60 ? `${Math.floor(w.min / 60)} 小時${w.min % 60 ? ` ${w.min % 60} 分` : ''}` : `${+w.min} 分`}${w.pay ? `，${esc(w.pay)}` : ''}`;
+const only = w => w.steps.length === 1 && w.steps[0].k === 'walk', rails = w => w.steps.filter(s => s.on && s.off), stands = w => rails(w).flatMap(s => [s.on[0], s.off[0]]).filter((n, i, l) => n !== l[i - 1]).map(esc).join(' → ');
+const rideRow = (w, act, more) => btn(act, w.steps.length === 1 && !only(w) ? `<span class="strip">${badge(w.steps[0])}<small>${cost(w)}</small></span>` : `${strip(w)}<small>${stands(w)}</small><small>${only(w) ? esc(w.say ?? '') : cost(w)}</small>`, 'how ride', more);
+function stepRow(s) {
+  const say = s.say ? `<p class="by">${esc(s.say)}</p>` : '', to = s.at ? `到 ${bothNames(s.at)}` : '';
+  if (s.k === 'stay') return `<li class="stay"><p><b>${esc(s.n)}</b></p>${say}</li>`;
+  if (s.k === 'walk') return `<li><p><b>走 ${+s.m} 分</b>${to ? '，' + to : ''}</p>${say}</li>`;
+  return `<li class="on"${paint(s.c)}><p>${badge(s)} ${s.to ? `往 ${bothNames(s.to)}` : to}</p>${s.on ? `<p class="get"><small>上車</small><span>${bothNames(s.on)}${s.on[2] ? ` <small>${esc(s.on[2])}</small>` : ''}</span></p>` : ''}<p class="far">${s.e ? `${esc(s.e)}<br>` : ''}${s.s ? `坐 ${+s.s} 站，` : ''}約 ${+s.m} 分</p>${s.off ? `<p class="get"><small>下車</small><span>${bothNames(s.off)}${s.off[2] ? ` <small>${esc(s.off[2])}</small>` : ''}</span></p>` : ''}${say}</li>`;
+}
+const wayBody = (w, id) => `${w.say ? `<p>${esc(w.say)}</p>` : ''}<ol class="trek">${w.steps.map(stepRow).join('')}</ol>${id && S.places.get(id)?.local && w.steps.some(s => s.k === 'taxi') ? btn('local', '給司機看', 'flat big', `data-id="${id}"`) : ''}`;
+function howPane() {
+  const T = tale(page.trip), {back} = form, {d, v, ways, way} = hop(T, form.id, back); if (!v) return head('這一站拿掉了');
+  const now = way?.by ?? v.how ?? T.t.by, on = back ? d?.date < today() : v.went === true, title = back ? `怎麼回${v.n ? `「${esc(v.n)}」` : '去的'}` : `怎麼到「${esc(v.n)}」`, l = !way && v.move && T.days.flatMap(d => d.legs).find(l => l.to === form.id), best = ways && adviceOf(ways, d.wet), id = back ? v.bid : form.id;
+  const chips = `<div class="chips">${Object.keys(HOW).map(k => chip('sethow', T.way(k), k === now, `data-v="${k}"`)).join('')}</div>`, tag = w => w === best && !on ? '<em>建議</em>' : '';
+  return `${head(title)}${on ? '' : navPart(T, v, now)}${l && !l.air ? `<p>照地圖算是${esc(howLong(l, l.how, T.way))}</p>` : ''}${way ? `<section class="way"><h3>${cost(way)}${tag(way)}</h3>${wayBody(way, id)}</section>` : ''}${ways?.length > 1 || ways && !way ? `<div class="line"><span>${way ? '也可以這樣去' : '行程上寫的走法'}</span>${ways.filter(w => w !== way).map(w => `<details class="way" data-k="w-${esc(w.by)}"><summary><span>${strip(w)}<small>${stands(w)}</small><small>${cost(w)}${tag(w)}</small></span></summary>${wayBody(w, id)}${btn('ride', on ? '那次是這樣去的' : '改成這樣去', 'flat big', `data-v="${esc(w.by)}"`)}</details>`).join('')}</div>` : ''}${ways ? `<details><summary><span>都不是，用別的方式</span></summary>${chips}</details>` : chips}`;
+}
+
+function railMap(m) {
+  const txt = (x, y, s, side, cls) => `<text x="${x}" y="${y}" text-anchor="${side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle'}" class="${cls}">${esc(s)}</text>`, num = a => a.every(Number.isFinite);
+  const spot = s => { const [x, y] = s.p, dx = s.side === 'l' ? -11 : s.side === 'r' ? 11 : 0, rows = [[s.n, 'a'], [s.local, 'b'], [s.say, 'c']].filter(r => r[0]), top = (s.side === 't' ? y - 12 - (rows.length - 1) * 13 : s.side === 'b' ? y + 23 : y + 5 - (rows.length - 1) * 6.5) + (+s.dy || 0); return `<circle cx="${x}" cy="${y}" r="${s.big ? 7.5 : 5.5}"/>${rows.map(([t, c], i) => txt(x + dx, top + i * 13, t, s.side, c)).join('')}`; };
+  const on = m.at.filter(s => num(s.p)), lines = m.lines.filter(l => l.d.every(num));
+  return `<svg class="rails" viewBox="0 0 ${+m.size[0]} ${+m.size[1]}" role="img" aria-label="${esc(m.n)}">${lines.map(l => `<polyline${paint(l.c)} points="${l.d.map(p => p.join()).join(' ')}"/>`).join('')}${lines.flatMap(l => (l.gap ?? []).filter(g => num(g.slice(1))).map(([t, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" class="g">${esc(t)}</text>`)).join('')}${on.map(spot).join('')}${lines.map(l => l.tag && num(l.tag) ? `<g${paint(l.c)}><rect x="${l.tag[0] - l.n.length * 6.6 - 6}" y="${l.tag[1] - 13}" width="${l.n.length * 13.2 + 12}" height="19" rx="5"/>${txt(l.tag[0], l.tag[1] + 1, l.n, '', 'n')}</g>` : '').join('')}</svg>`;
+}
+function ridePart(T) {
+  const q = T.t.traffic; if (!q || over(T.t)) return ''; const get = T.t.nav?.get?.[PHONE];
+  return `<details class="todo traffic" data-k="traffic"><summary><span><b>${esc(q.n ?? '怎麼搭車、怎麼付錢')}</b>${q.say ? `<small>${esc(q.say)}</small>` : ''}</span></summary>${q.map ? railMap(q.map) : ''}<ul>${(q.tips ?? []).map(x => `<li><span><b>${esc(x.n)}</b><small>${esc(x.say)}</small>${x.app && /^https:\/\//.test(get) ? `<a href="${esc(get)}" target="_blank" rel="noopener">裝 ${esc(T.t.nav.n)}</a>` : ''}</span></li>`).join('')}</ul></details>`;
+}
 
 const pics = {jobs: [], done: 0, all: 0, busy: false, bad: 0};
 const p2 = n => String(n).padStart(2, '0'), stamp = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
@@ -1338,13 +1410,12 @@ ${SNAPS ? btn('pickto', '放照片到這一站', 'flat big', `data-id="${id}"`) 
 ${T.days.length > 1 ? `<div class="line"><span>哪一天</span><div class="chips">${T.days.map(d => chip('today', d.n, d.d === v.day, `data-d="${d.d}"`)).join('')}</div></div>` : ''}
 ${(on || plan) && i >= 0 && list.length > 1 ? `<div class="line"><span>這天的第 ${i + 1} 個，共 ${list.length} 個</span><div class="chips">${btn('move', '往前', '', `data-v="-1" ${i < 1 ? 'disabled' : ''}`)}${btn('move', '往後', '', `data-v="1" ${i > list.length - 2 ? 'disabled' : ''}`)}</div></div>` : ''}
 ${(on || plan) && !first ? `<div class="line"><span>${on ? '怎麼到這裡的' : '怎麼去'}</span><div class="chips">${Object.keys(HOW).map(k => chip('sethow', T.way(k), k === how, `data-v="${k}"`)).join('')}</div></div>` : ''}
-<div class="line"><span>${v.home ? '' : esc(v.at ? where(v.at, T.land) : '地圖上還沒有位置')}</span><div class="chips">${v.home ? '' : btn('aim', v.at ? '改位置' : '在地圖上標位置')}${(on || plan) && !v.home ? chip('bed', '那晚住這裡', v.bed) + chip('via', '只是經過', v.via) : ''}${plan && !v.home && !v.bed && T.days.length > 1 ? chip('rain', '下雨才去', v.rain, 'data-v="rain"') + chip('rain', '下雨就不去', v.dry, 'data-v="dry"') : ''}${/^https:\/\//.test(v.url) ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${linkName(v.url)}</a>` : v.at ? `<a href="https://www.google.com/maps/search/?api=1&query=${v.at[1]},${v.at[0]}" target="_blank" rel="noopener">Google 地圖</a>` : ''}${v.local ? btn('local', '給司機看', '', `data-id="${id}"`) : ''}${btn('drop', '拿掉這一站')}</div></div>${v.bed && nights > 1 ? `<div class="line"><span>住幾晚</span><div class="chips">${Array.from({length: Math.min(30, nights)}, (_, k) => chip('nights', `${k + 1} 晚`, (+v.bed || 1) === k + 1, `data-v="${k + 1}"`)).join('')}</div></div>` : ''}`;
+<div class="line"><span>${v.home ? '' : esc(v.at ? where(v.at, T.land) : '地圖上還沒有位置')}</span><div class="chips">${v.home ? '' : btn('aim', v.at ? '改位置' : '在地圖上標位置')}${(on || plan) && !v.home ? chip('bed', '那晚住這裡', v.bed) + chip('via', '只是經過', v.via) : ''}${plan && !v.home && !v.bed && T.days.length > 1 ? chip('rain', '下雨才去', v.rain, 'data-v="rain"') + chip('rain', '下雨就不去', v.dry, 'data-v="dry"') : ''}${on ? '' : navRow(T, v)}${/^https:\/\//.test(v.url) ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${T.t.nav ? '詳細資料' : linkName(v.url)}</a>` : v.at && !T.t.nav ? `<a href="https://www.google.com/maps/search/?api=1&query=${v.at[1]},${v.at[0]}" target="_blank" rel="noopener">Google 地圖</a>` : ''}${v.local ? btn('local', '給司機看', '', `data-id="${id}"`) : ''}${btn('drop', '拿掉這一站')}</div></div>${v.bed && nights > 1 ? `<div class="line"><span>住幾晚</span><div class="chips">${Array.from({length: Math.min(30, nights)}, (_, k) => chip('nights', `${k + 1} 晚`, (+v.bed || 1) === k + 1, `data-v="${k + 1}"`)).join('')}</div></div>` : ''}`;
 }
 const localPane = () => `${head('給司機看')}<p class="huge">${esc(S.places.get(form.id).local)}</p>${btn('copylocal', '複製', 'flat big')}`;
 function todoPane() {
   const l = S.trips.get(page.trip).todo ?? []; return `${head('出發前要做的事')}<label>再加一件<input data-in="n" value="${esc(form.n)}" placeholder="換錢、辦漫遊" autocomplete="off" enterkeyhint="done"></label>${btn('todoadd', '加進去', 'go big')}<ul class="told">${l.map((x, i) => `<li><span>${esc(x.n)}</span>${btn('tododrop', '✕', 'close', `data-i="${i}" aria-label="拿掉「${esc(x.n)}」"`)}</li>`).join('')}</ul>`;
 }
-const howPane = () => { if (form.back) { const t = S.trips.get(page.trip); return `${head('怎麼回去的')}<div class="chips">${Object.keys(HOW).map(k => chip('sethow', tale(page.trip).way(k), k === (t.back?.[form.back]?.how ?? t.by), `data-v="${k}"`)).join('')}</div>`; } const v = S.places.get(form.id), T = tale(tripOf(v)), l = v.move && T.days.flatMap(d => d.legs).find(l => l.to === form.id); return `${head(`怎麼到「${esc(v.n)}」`)}${l && !l.air ? `<p>照地圖算是${esc(howLong(l, l.how, T.way))}</p>` : ''}<div class="chips">${Object.keys(HOW).map(k => chip('sethow', tale(tripOf(v)).way(k), k === (v.how ?? S.trips.get(tripOf(v)).by), `data-v="${k}"`)).join('')}</div>`; };
 
 const partly = (q, s) => { const n = same(s[0]); q = same(q); return n.length < q.length && q.startsWith(n); };
 function findSpots(q, T, here) {
@@ -1492,7 +1563,8 @@ const DO = {
   sayall: () => { const f = form, text = (f.text ?? '').trim(), t = S.trips.get(page.trip); if (!text) { f.err = '先說一段'; return render(); } shut(); f.d === 'all' ? edit('trips', page.trip, '記好了', {memo: [t.memo, text].filter(Boolean).join('\n')}) : edit('trips', page.trip, '記好了', {notes: {...t.notes, [f.d]: [t.notes?.[f.d], text].filter(Boolean).join('\n')}}); },
   note: d => sheet(notePane, {d: d.d}, 'textarea'), stop: d => { closeBig(); sheet(stopPane, {id: d.id}); }, how: d => sheet(howPane, {id: d.id}),
   howback: d => sheet(howPane, {back: d.d}), title: d => sheet(() => `${head('這天叫什麼')}<label>名字${field('trips', page.trip, 'title' + d.d, S.trips.get(page.trip).titles?.[d.d])}</label>`), jump: d => $('d' + d.d)?.scrollIntoView({behavior: still.matches ? 'auto' : 'smooth'}),
-  sethow: d => { const t = S.trips.get(page.trip), {back} = form; if (back) { shut(); return edit('trips', page.trip, '改好了', {back: {...t.back, [back]: {how: d.v}}}); } const v = S.places.get(form.id), only = pane && !$('sheetin').querySelector('label'); edit('places', form.id, only ? '改好了' : '', {how: d.v === S.trips.get(tripOf(v)).by ? undefined : d.v, move: undefined}); if (only) shut(); },
+  sethow: d => { const t = S.trips.get(page.trip), {back} = form; if (back) { const {ride} = t.back?.[back] ?? {}; shut(); return edit('trips', page.trip, '改好了', {back: {...t.back, [back]: {how: d.v, ...(ride && {ride, picked: true})}}}); } const v = S.places.get(form.id), only = pane && !$('sheetin').querySelector('label'); edit('places', form.id, only ? '改好了' : '', {how: d.v === S.trips.get(tripOf(v)).by ? undefined : d.v, move: undefined, ...(v.ride && {picked: true})}); if (only) shut(); },
+  ride: d => { const t = S.trips.get(page.trip), {id, back} = form, T = tale(page.trip), {d: day, ways} = hop(T, id, back), mine = adviceOf(ways, day.wet).by === d.v ? undefined : true; shut(); back ? edit('trips', page.trip, '改好了', {back: {...t.back, [back]: {...t.back[back], how: d.v, picked: mine}}}) : edit('places', id, '改好了', {how: d.v, picked: mine}); },
   fill: d => sheet(addPane, {d: S.places.get(d.id).day, q: '', fill: d.id}, 'input'), nights: d => edit('places', form.id, '', {bed: +d.v}), local: d => sheet(localPane, {id: d.id}), copylocal: () => navigator.clipboard.writeText(S.places.get(form.id).local).then(() => { shut(); toast('複製好了'); }, () => toast('這個瀏覽器不能複製，長按上面的字')),
   swap: d => { const v = S.places.get(d.id), a = v.alt; if (v.open) return edit('places', d.id, `${v.n}：${tagOf(a.n)}`, {...a, tip: [v.tip, a.tip].filter(Boolean).join('\n') || undefined, time: [v.time, v.n].filter(Boolean).join(' '), open: undefined, alt: undefined});
     const side = ['n', 'at', 'tip', 'url', 'local', 'move']; edit('places', d.id, `改去${tagOf(a.n)}`, {...Object.fromEntries(side.map(k => [k, a[k]])), at: a.at ?? null, swapped: v.swapped ? undefined : true, alt: Object.fromEntries(side.filter(k => v[k] != null).map(k => [k, v[k]]))}); },
